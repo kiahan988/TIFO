@@ -1168,8 +1168,11 @@ function confirmCODOrder(orderId){
  saveOrders();
  syncOrderToFirebase(ord);
  cart=[];saveCart();
- toast("COD order place ho gaya! Payment delivery par cash mein karein.");
+ toast("COD order place ho gaya! Order ID: "+ord.orderId);
  openPage("track");
+ const trackInput=document.getElementById("trackInput");
+ if(trackInput)trackInput.value=ord.orderId;
+ trackOrder();
 }
 function orderWhatsAppText(order){
  const lines=["NEW TIFO ORDER: "+order.orderId,"Customer: "+order.name+" | Mobile: "+order.phone,"Customer/Pickup address: "+order.address,"Total: "+money(order.total),"Payment proof attached; please verify manually."];
@@ -1203,7 +1206,7 @@ function confirmOrderPlaced(orderId){
  const ord=orders.find(o=>o.orderId===orderId);
  if(!ord||!paymentProofData){toast("Pehle payment screenshot upload karein.");return;}
  ord.paymentProof=paymentProofData;ord.paymentMethod="UPI Prepaid";ord.status="Payment Proof Submitted – Verification Pending";saveOrders();cart=[];saveCart();
- toast("Order save ho gaya. Payment verify hone ke baad confirm hoga.");openPage("track");
+ toast("Order save ho gaya. Payment verify hone ke baad confirm hoga.");openPage("track");const trackInput=document.getElementById("trackInput");if(trackInput)trackInput.value=ord.orderId;trackOrder();
 }
 
 function trackOrder(){
@@ -1214,17 +1217,21 @@ function trackOrder(){
   o.orderId.toLowerCase().includes(query) || String(o.phone).toLowerCase().includes(query)
  );
  if(!matches.length){
-  res.innerHTML='<div class="notice" style="margin-top:14px">Is ID ya number se koi order nahi mila.</div>';
+  res.innerHTML='<div class="notice" style="margin-top:14px">Is ID ya number se koi order nahi mila. Order usi phone/browser par dikh sakta hai jahan place kiya tha.</div>';
   return;
  }
- res.innerHTML=matches.map(o=>`<div class="cart-item" style="margin-top:14px">
-  <div style="display:flex;justify-content:space-between;gap:10px">
-   <b>Order #${escapeHTML(o.orderId)}</b>
-   <span class="badge">${escapeHTML(o.status)}</span>
-  </div>
-  <p class="muted">Date: ${escapeHTML(o.createdAt)}<br>Customer: ${escapeHTML(o.name)} (${escapeHTML(o.phone)})<br>Address: ${escapeHTML(o.address)}</p>
-  <div><b>Total Paid/Due:</b> <span class="price">${money(o.total)}</span></div>
- </div>`).join("");
+ res.innerHTML=matches.map(o=>{
+  const itemLines=(o.items||[]).map((item,n)=>`<div style="padding:9px 0;border-top:1px solid var(--border)"><b>${n+1}. ${escapeHTML(item.type)}</b> — ${money(item.total)}${item.sabzis?`<p class="muted">Sabzi: ${item.sabzis.map(escapeHTML).join(", ")}<br>Roti: ${escapeHTML(item.roti)} | Meal: ${escapeHTML(item.meal)}</p>`:item.type==="Send Anything / Parcel"?`<p class="muted">Category: ${escapeHTML(item.category||"Parcel")}<br>Receiver: ${escapeHTML(item.receiverName||"")}<br>Delivery: ${escapeHTML(item.drop||"")}</p>`:`<p class="muted">Plan: ${escapeHTML(item.plan||item.meal||"")}</p>`}</div>`).join("");
+  const method=o.paymentMethod||"UPI Prepaid";
+  const isCod=method==="Cash on Delivery";
+  return `<div class="cart-item" style="margin-top:14px">
+   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Order #${escapeHTML(o.orderId)}</b><span class="badge">${escapeHTML(o.status)}</span></div>
+   <p class="muted">Date: ${escapeHTML(o.createdAt)}<br>Customer: ${escapeHTML(o.name)} (${escapeHTML(o.phone)})<br>Delivery address: ${escapeHTML(o.address)}</p>
+   <div>${itemLines}</div>
+   <div class="rowline"><b>Payment</b><b>${escapeHTML(method)}</b></div>
+   <div class="rowline"><b>${isCod?"Cash to pay on delivery":"Order total"}</b><span class="price">${money(o.total)}</span></div>
+  </div>`;
+ }).join("");
 }
 
 updateCartCount();
