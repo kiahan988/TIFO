@@ -648,7 +648,7 @@ function updateCartCount(){
 }
 
 
-let parcelMapInstance=null,parcelMapMarker=null,parcelMapTarget=null,parcelMapAddressId=null,parcelMapStatusId=null,parcelMapChosen=null;
+let parcelMapInstance=null,parcelMapMarker=null,parcelMapTarget=null,parcelMapAddressId=null,parcelMapStatusId=null,parcelMapChosen=null,parcelMapResolvedAddress="",parcelMapLookupSeq=0;
 function openParcelMap(addressId,statusId){
  parcelMapAddressId=addressId;parcelMapStatusId=statusId;
  const existing=tifoLocations[addressId];
@@ -676,10 +676,46 @@ function openParcelMap(addressId,statusId){
 }
 function setParcelMapPin(lat,lon){
  parcelMapChosen={lat,lon};
+ parcelMapResolvedAddress="";
+ const lookupSeq=++parcelMapLookupSeq;
  if(parcelMapMarker)parcelMapMarker.setLatLng([lat,lon]);
  else parcelMapMarker=L.marker([lat,lon],{draggable:true}).addTo(parcelMapInstance);
+ parcelMapMarker.bindPopup("📍 Jagah ka naam dhoondh rahe hain...").openPopup();
  parcelMapMarker.off("dragend");
- parcelMapMarker.on("dragend",()=>{const p=parcelMapMarker.getLatLng();parcelMapChosen={lat:p.lat,lon:p.lng};});
+ parcelMapMarker.on("dragend",()=>{
+  const p=parcelMapMarker.getLatLng();
+  parcelMapChosen={lat:p.lat,lon:p.lng};
+  parcelMapResolvedAddress="";
+  const seq=++parcelMapLookupSeq;
+  parcelMapMarker.bindPopup("📍 Jagah ka naam dhoondh rahe hain...").openPopup();
+  lookupParcelPinAddress(p.lat,p.lng,seq);
+ });
+ const status=document.getElementById("parcelMapSearchStatus");
+ if(status)status.textContent="Pin set ho gaya. Is jagah ka naam aur address dhoondh rahe hain...";
+ lookupParcelPinAddress(lat,lon,lookupSeq);
+}
+async function lookupParcelPinAddress(lat,lon,seq){
+ try{
+  const url="https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&lat="+encodeURIComponent(lat)+"&lon="+encodeURIComponent(lon);
+  const response=await fetch(url,{headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("Address lookup unavailable");
+  const data=await response.json();
+  if(seq!==parcelMapLookupSeq||!parcelMapChosen||Math.abs(parcelMapChosen.lat-lat)>0.000001||Math.abs(parcelMapChosen.lon-lon)>0.000001)return;
+  const label=(data&&data.display_name)||"";
+  if(label){
+   parcelMapResolvedAddress=label;
+   if(parcelMapMarker)parcelMapMarker.bindPopup("<b>📍 "+escapeHTML((data.name||data.address?.suburb||data.address?.village||data.address?.town||data.address?.city||"Selected location"))+"</b><br><span style='font-size:12px'>"+escapeHTML(label)+"</span>").openPopup();
+   const status=document.getElementById("parcelMapSearchStatus");
+   if(status)status.textContent="Selected place: "+label;
+  }else{
+   if(parcelMapMarker)parcelMapMarker.bindPopup("📍 Jagah select ho gayi. Address manually check karein.").openPopup();
+  }
+ }catch(e){
+  if(seq!==parcelMapLookupSeq)return;
+  if(parcelMapMarker)parcelMapMarker.bindPopup("📍 Location selected. Address lookup abhi nahi ho paaya.").openPopup();
+  const status=document.getElementById("parcelMapSearchStatus");
+  if(status)status.textContent="Pin select ho gaya. Address lookup nahi hua; aap pin confirm karke address manually bhar sakte hain.";
+ }
 }
 function closeParcelMap(){document.getElementById("parcelMapOverlay").style.display="none";}
 async function searchParcelMap(){
@@ -793,17 +829,19 @@ function useMapCurrentLocation(){
 async function confirmParcelMapLocation(){
  if(!parcelMapChosen){toast("Map par receiver/pickup ki jagah par pin lagayein.");return;}
  const {lat,lon}=parcelMapChosen;
- tifoLocations[parcelMapAddressId]={lat,lon};
  const address=document.getElementById(parcelMapAddressId);
  const status=document.getElementById(parcelMapStatusId);
+ let resolved=parcelMapResolvedAddress;
+ if(!resolved){
+  try{
+   const response=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&lat="+encodeURIComponent(lat)+"&lon="+encodeURIComponent(lon),{headers:{Accept:"application/json"}});
+   if(response.ok){const data=await response.json();resolved=data.display_name||"";}
+  }catch(e){}
+ }
+ tifoLocations[parcelMapAddressId]={lat,lon};
  address.dataset.locationAllowed="true";
- address.value="Map Pin ("+lat.toFixed(6)+", "+lon.toFixed(6)+")";
- if(status)status.textContent="Map location selected. House/flat number aur landmark bhi add karein.";
- try{
-  const response=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+encodeURIComponent(lat)+"&lon="+encodeURIComponent(lon));
-  const data=await response.json();
-  if(data.display_name)address.value=data.display_name;
- }catch(e){}
+ address.value=resolved||("Map Pin ("+lat.toFixed(6)+", "+lon.toFixed(6)+")");
+ if(status)status.textContent=resolved?"Receiver location selected: "+resolved+" — House/flat number aur landmark zaroor check karein.":"Map pin selected. House/flat number, area aur landmark manually add karein.";
  closeParcelMap();
 }
 
