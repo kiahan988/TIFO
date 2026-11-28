@@ -1107,6 +1107,14 @@ function renderCart(){
  box.innerHTML=html;
 }
 
+function isCODAllowed(order){
+ const items=(order&&order.items)||[];
+ return items.length>0&&items.every(item=>
+  item.type==="Daily Tiffin"||
+  (item.type==="Send Anything / Parcel"&&(item.category==="documents"||item.category==="lunchbox"))
+ );
+}
+
 function proceedToPayment(){
  if(!cart.length){toast("Cart khali hai.");return;}
  paymentProofData=null;
@@ -1122,11 +1130,10 @@ function proceedToPayment(){
   address:first.address,
   items:[...cart],
   total,
-  status:"Pending Payment Confirmation"
+  status:"Payment Method Pending"
  };
  orders.unshift(newOrder);
  saveOrders();
- syncOrderToFirebase(newOrder);
  openPage("payment");
 }
 
@@ -1135,20 +1142,34 @@ function renderPayment(){
  const order=orders.find(o=>o.orderId===activeOrderId)||orders[0];
  if(!order){box.innerHTML='<div class="panel"><p class="muted">Koi active order nahi mila.</p></div>';return;}
  const upiLink=`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("TIFO Ghar Jaisa Khana")}&am=${order.total}&cu=INR&tn=${encodeURIComponent(order.orderId)}`;
+ const codAllowed=isCODAllowed(order);
  box.innerHTML=`<div class="panel">
   <div class="rowline"><span>Order ID</span><b>${escapeHTML(order.orderId)}</b></div>
   <div class="rowline"><span>Customer</span><b>${escapeHTML(order.name)} (${escapeHTML(order.phone)})</b></div>
-  <div class="rowline"><span>Amount to Pay</span><b class="total">${money(order.total)}</b></div>
-  <div class="payment-box"><span class="muted">UPI ID se pay karein:</span><strong>${escapeHTML(UPI_ID)}</strong><a class="btn" href="${upiLink}" style="display:inline-block;text-decoration:none;margin-top:8px">Pay via UPI App</a></div>
-  <div class="notice">Pehle UPI app se payment karein. Payment ke baad transaction screenshot upload karein. Screenshot upload hone ke baad hi neeche ke dono options khulenge.</div>
-  <label style="display:block;margin-top:14px">Payment Screenshot Upload Karein</label>
+  <div class="rowline"><span>Total Amount</span><b class="total">${money(order.total)}</b></div>
+  ${codAllowed?`<div class="payment-box"><strong>💵 Cash on Delivery (COD)</strong><p class="muted">Daily Tiffin, Documents aur Lunch Box ke liye delivery par cash de sakte hain.</p><button class="btn green" style="width:100%;margin-top:8px" onclick="confirmCODOrder('${escapeHTML(order.orderId)}')">Place Order with COD</button></div>`:''}
+  <div class="payment-box"><span class="muted">Online UPI Payment</span><strong>${escapeHTML(UPI_ID)}</strong><a class="btn" href="${upiLink}" style="display:inline-block;text-decoration:none;margin-top:8px">Pay via UPI App</a></div>
+  <div class="notice">UPI choose kiya hai to pehle payment karein, phir transaction screenshot upload karein.</div>
+  <label style="display:block;margin-top:14px">UPI Payment Screenshot Upload Karein</label>
   <input id="paymentProofFile" type="file" accept="image/*" onchange="handlePaymentProof(this)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fff">
-  <p id="paymentProofStatus" class="muted">Screenshot upload karne tak dono options locked rahenge.</p>
+  <p id="paymentProofStatus" class="muted">UPI screenshot upload karne ke baad WhatsApp aur Track options khulenge.</p>
   <div id="afterPaymentOptions" style="display:none;gap:10px;margin-top:14px">
    <button class="btn green" style="width:100%" onclick="sendOrderToWhatsApp('${escapeHTML(order.orderId)}')">Send Full Order Details on WhatsApp</button>
    <button class="btn dark" style="width:100%" onclick="confirmOrderPlaced('${escapeHTML(order.orderId)}')">Confirm Order & Track</button>
   </div>
  </div>`;
+}
+
+function confirmCODOrder(orderId){
+ const ord=orders.find(o=>o.orderId===orderId);
+ if(!ord||!isCODAllowed(ord)){toast("Is order ke liye COD available nahi hai.");return;}
+ ord.paymentMethod="Cash on Delivery";
+ ord.status="Order Placed – COD";
+ saveOrders();
+ syncOrderToFirebase(ord);
+ cart=[];saveCart();
+ toast("COD order place ho gaya! Payment delivery par cash mein karein.");
+ openPage("track");
 }
 function orderWhatsAppText(order){
  const lines=["NEW TIFO ORDER: "+order.orderId,"Customer: "+order.name+" | Mobile: "+order.phone,"Customer/Pickup address: "+order.address,"Total: "+money(order.total),"Payment proof attached; please verify manually."];
@@ -1167,7 +1188,7 @@ function orderWhatsAppText(order){
 async function sendOrderToWhatsApp(orderId){
  const ord=orders.find(o=>o.orderId===orderId);
  if(!ord||!paymentProofData){toast("Payment screenshot upload karein.");return;}
- ord.paymentProof=paymentProofData;ord.status="Payment Proof Submitted – Verification Pending";saveOrders();
+ ord.paymentProof=paymentProofData;ord.paymentMethod="UPI Prepaid";ord.status="Payment Proof Submitted – Verification Pending";saveOrders();syncOrderToFirebase(ord);
  const files=[];
  try{
   const proofBlob=await(await fetch(paymentProofData)).blob();files.push(new File([proofBlob],"tifo-payment-proof.jpg",{type:"image/jpeg"}));
@@ -1181,7 +1202,7 @@ async function sendOrderToWhatsApp(orderId){
 function confirmOrderPlaced(orderId){
  const ord=orders.find(o=>o.orderId===orderId);
  if(!ord||!paymentProofData){toast("Pehle payment screenshot upload karein.");return;}
- ord.paymentProof=paymentProofData;ord.status="Payment Proof Submitted – Verification Pending";saveOrders();cart=[];saveCart();
+ ord.paymentProof=paymentProofData;ord.paymentMethod="UPI Prepaid";ord.status="Payment Proof Submitted – Verification Pending";saveOrders();cart=[];saveCart();
  toast("Order save ho gaya. Payment verify hone ke baad confirm hoga.");openPage("track");
 }
 
