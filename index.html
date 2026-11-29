@@ -1231,7 +1231,7 @@ async function sendOrderToWhatsApp(orderId){
  window.open("https://wa.me/917599041129?text="+encodeURIComponent(orderWhatsAppText(ord)),"_blank");
  toast("WhatsApp khulne par photos attach karke Send dabayein.");
 }
-async async function confirmOrderPlaced(orderId){
+async function confirmOrderPlaced(orderId){
  const ord=orders.find(o=>o.orderId===orderId);
  if(!ord||!paymentProofData){toast("Pehle payment screenshot upload karein.");return;}
  ord.paymentProof=paymentProofData;ord.paymentMethod="UPI Prepaid";ord.status="Payment Proof Submitted – Verification Pending";saveOrders();await syncOrderToFirebase(ord);cart=[];saveCart();
