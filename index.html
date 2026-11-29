@@ -1186,7 +1186,7 @@ function confirmCODOrder(orderId){
  ord.paymentMethod="Cash on Delivery";
  ord.status="Order Placed – COD";
  saveOrders();
- syncOrderToFirebase(ord);
+ await syncOrderToFirebase(ord);
  cart=[];saveCart();
  toast("COD order place ho gaya! Order ID: "+ord.orderId);
  openPage("track");
@@ -1225,7 +1225,7 @@ async function sendOrderToWhatsApp(orderId){
 function confirmOrderPlaced(orderId){
  const ord=orders.find(o=>o.orderId===orderId);
  if(!ord||!paymentProofData){toast("Pehle payment screenshot upload karein.");return;}
- ord.paymentProof=paymentProofData;ord.paymentMethod="UPI Prepaid";ord.status="Payment Proof Submitted – Verification Pending";saveOrders();cart=[];saveCart();
+ ord.paymentProof=paymentProofData;ord.paymentMethod="UPI Prepaid";ord.status="Payment Proof Submitted – Verification Pending";saveOrders();await syncOrderToFirebase(ord);cart=[];saveCart();
  toast("Order save ho gaya. Payment verify hone ke baad confirm hoga.");openPage("track");const trackInput=document.getElementById("trackInput");if(trackInput)trackInput.value=ord.orderId;trackOrder();
 }
 
