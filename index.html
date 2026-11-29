@@ -477,10 +477,20 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
 
 <section class="page" id="track">
  <h1>My Orders & Tracking</h1>
+ <div class="panel" id="customerPhoneLogin">
+  <h3 style="margin-top:0">📱 Mobile OTP Login</h3>
+  <p class="muted">Apne mobile number se OTP verify karein. Isse aap kisi bhi phone par apne TIFO orders dekh sakenge.</p>
+  <label for="customerPhone">Mobile Number</label>
+  <input id="customerPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+  <div id="customerRecaptcha"></div>
+  <button class="btn" id="sendCustomerOtpBtn" type="button" style="width:100%;margin-top:10px" onclick="sendCustomerOtp()">Send OTP</button>
+  <div id="customerOtpArea" style="display:none"><label for="customerOtp">SMS OTP</label><input id="customerOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP"><button class="btn green" type="button" style="width:100%;margin-top:10px" onclick="verifyCustomerOtp()">Verify OTP & Login</button></div>
+  <p id="customerAuthStatus" class="muted" aria-live="polite">Abhi mobile verify nahi hua hai.</p>
+ </div>
  <div class="panel">
   <h3 style="margin-top:0">My Orders</h3>
-  <p class="muted">Aapke is device/account se kiye gaye orders yahan automatically dikhenge. Status admin update karte hi refresh hoga.</p>
-  <div id="myOrdersList"><div class="notice">Aapke orders load ho rahe hain...</div></div>
+  <p class="muted">Login ke baad aapke sabhi phones ke orders yahan dikhenge. Admin status badlega to yahan live update hoga.</p>
+  <div id="myOrdersList"><div class="notice">Mobile OTP login karein, phir orders yahan dikhenge.</div></div>
  </div>
  <div class="panel" style="margin-top:14px">
   <p class="muted">Agar zarurat ho to Order ID ya mobile number se bhi order dhoondh sakte hain.</p>
@@ -647,27 +657,23 @@ function saveOrders(){
 }
 
 async function syncOrderToFirebase(order){
- if(!tifoDb || !tifoAuth){toast("Firebase connect nahi hua. Order is device par save hai.");return false;}
+ if(!tifoDb||!tifoAuth){toast("Firebase connect nahi hua. Order Firebase mein save nahi hua.");return false;}
  try{
-  if(!tifoAuth.currentUser) await tifoAuth.signInAnonymously();
-  const customerUid=tifoAuth.currentUser.uid;
+  const user=tifoAuth.currentUser;
+  if(!user||user.isAnonymous||!user.phoneNumber){toast("Pehle Track Order mein mobile OTP verify karein.");return false;}
+  const customerUid=user.uid;
   order.customerUid=customerUid;
-  const safeOrder={...order,customerUid};
-  safeOrder.items=(order.items||[]).map(item=>{
-   const safeItem={...item};
-   delete safeItem.parcelPhoto;
-   return safeItem;
-  });
+  order.customerPhone=user.phoneNumber;
+  const safeOrder={...order,customerUid,customerPhone:user.phoneNumber};
+  safeOrder.items=(order.items||[]).map(item=>{const safeItem={...item};delete safeItem.parcelPhoto;return safeItem;});
   delete safeOrder.paymentProof;
   safeOrder.source="TIFO Website";
   safeOrder.createdAtISO=order.createdAtISO||new Date().toISOString();
   await tifoDb.collection("orders").doc(String(order.orderId)).set(safeOrder,{merge:true});
-  saveOrders();
-  renderMyOrders();
-  return true;
+  saveOrders();renderMyOrders();return true;
  }catch(error){
   console.error("Firebase order sync failed:",error);
-  toast("Order phone mein save hua, lekin Firebase sync nahi hua. Admin ko WhatsApp par bhejein.");
+  toast("Firebase order save nahi hua: "+(error.message||"Permission/network error"));
   return false;
  }
 }
@@ -1147,6 +1153,7 @@ function isCODAllowed(order){
 
 function proceedToPayment(){
  if(!cart.length){toast("Cart khali hai.");return;}
+ if(!tifoAuth||!tifoAuth.currentUser||tifoAuth.currentUser.isAnonymous||!tifoAuth.currentUser.phoneNumber){toast("Pehle Track Order mein mobile OTP login karein.");openPage("track");return;}
  paymentProofData=null;
  const total=cart.reduce((s,i)=>s+Number(i.total),0);
  const first=cart[0];
@@ -1193,10 +1200,12 @@ function renderPayment(){
 async function confirmCODOrder(orderId){
  const ord=orders.find(o=>o.orderId===orderId);
  if(!ord||!isCODAllowed(ord)){toast("Is order ke liye COD available nahi hai.");return;}
+ if(!tifoAuth||!tifoAuth.currentUser||tifoAuth.currentUser.isAnonymous||!tifoAuth.currentUser.phoneNumber){toast("Order place karne se pehle mobile OTP verify karein.");openPage("track");return;}
  ord.paymentMethod="Cash on Delivery";
  ord.status="Order Placed – COD";
  saveOrders();
- await syncOrderToFirebase(ord);
+ const synced=await syncOrderToFirebase(ord);
+ if(!synced){ord.status="Firebase Save Failed – Retry";saveOrders();return;}
  cart=[];saveCart();
  toast("COD order place ho gaya! Order ID: "+ord.orderId);
  openPage("track");
@@ -1235,7 +1244,11 @@ async function sendOrderToWhatsApp(orderId){
 async function confirmOrderPlaced(orderId){
  const ord=orders.find(o=>o.orderId===orderId);
  if(!ord||!paymentProofData){toast("Pehle payment screenshot upload karein.");return;}
- ord.paymentProof=paymentProofData;ord.paymentMethod="UPI Prepaid";ord.status="Payment Proof Submitted – Verification Pending";saveOrders();await syncOrderToFirebase(ord);cart=[];saveCart();
+ if(!tifoAuth||!tifoAuth.currentUser||tifoAuth.currentUser.isAnonymous||!tifoAuth.currentUser.phoneNumber){toast("Order confirm karne se pehle mobile OTP verify karein.");openPage("track");return;}
+ ord.paymentProof=paymentProofData;ord.paymentMethod="UPI Prepaid";ord.status="Payment Proof Submitted – Verification Pending";saveOrders();
+ const synced=await syncOrderToFirebase(ord);
+ if(!synced){ord.status="Firebase Save Failed – Retry";saveOrders();return;}
+ cart=[];saveCart();
  toast("Order save ho gaya. Payment verify hone ke baad confirm hoga.");openPage("track");const trackInput=document.getElementById("trackInput");if(trackInput)trackInput.value=ord.orderId;trackOrder();
 }
 
@@ -1280,27 +1293,83 @@ function renderMyOrders(){
 }
 
 let customerOrdersUnsubscribe=null;
+let customerRecaptchaVerifier=null;
+let customerConfirmationResult=null;
+function updateCustomerAuthUI(user){
+ const area=document.getElementById("customerPhoneLogin");if(!area)return;
+ if(user&&!user.isAnonymous&&user.phoneNumber){
+  area.innerHTML='<h3 style="margin-top:0">📱 Mobile Verified</h3><p class="muted">Login mobile: <b>'+escapeHTML(user.phoneNumber)+'</b></p><button type="button" class="btn light" onclick="customerLogout()" style="width:100%">Logout</button><p class="muted">Aapke orders isi mobile login se sync honge.</p>';
+ }else{
+  area.innerHTML='<h3 style="margin-top:0">📱 Mobile OTP Login</h3><p class="muted">Apne mobile number se OTP verify karein. Isse aap kisi bhi phone par apne TIFO orders dekh sakenge.</p><label for="customerPhone">Mobile Number</label><input id="customerPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"><div id="customerRecaptcha"></div><button class="btn" id="sendCustomerOtpBtn" type="button" style="width:100%;margin-top:10px" onclick="sendCustomerOtp()">Send OTP</button><div id="customerOtpArea" style="display:none"><label for="customerOtp">SMS OTP</label><input id="customerOtp" type="text" inputmode="numeric" maxlength="6" placeholder="6-digit OTP"><button class="btn green" type="button" style="width:100%;margin-top:10px" onclick="verifyCustomerOtp()">Verify OTP & Login</button></div><p id="customerAuthStatus" class="muted" aria-live="polite">Abhi mobile verify nahi hua hai.</p>';
+ }
+}
+function setCustomerAuthStatus(message){const el=document.getElementById("customerAuthStatus");if(el)el.textContent=message;}
+async function resetCustomerRecaptcha(){
+ if(customerRecaptchaVerifier){try{customerRecaptchaVerifier.clear();}catch(e){}customerRecaptchaVerifier=null;}
+ customerRecaptchaVerifier=new firebase.auth.RecaptchaVerifier("customerRecaptcha",{size:"normal"});
+ await customerRecaptchaVerifier.render();
+ return customerRecaptchaVerifier;
+}
+async function sendCustomerOtp(){
+ const input=document.getElementById("customerPhone"),btn=document.getElementById("sendCustomerOtpBtn");
+ const digits=(input&&input.value||"").replace(/\D/g,"");
+ if(!/^[6-9]\d{9}$/.test(digits)){setCustomerAuthStatus("Sahi 10-digit Indian mobile number enter karein.");return;}
+ if(!tifoAuth){setCustomerAuthStatus("Firebase Auth connect nahi hua.");return;}
+ if(btn)btn.disabled=true;
+ try{
+  const verifier=customerRecaptchaVerifier||await resetCustomerRecaptcha();
+  customerConfirmationResult=await tifoAuth.signInWithPhoneNumber("+91"+digits,verifier);
+  const area=document.getElementById("customerOtpArea");if(area)area.style.display="block";
+  setCustomerAuthStatus("OTP SMS bhej diya gaya hai. OTP enter karein.");
+ }catch(e){
+  console.error("Send OTP:",e);
+  setCustomerAuthStatus("OTP nahi bheja gaya: "+(e.message||e.code));
+  try{await resetCustomerRecaptcha();}catch(_){}
+ }finally{if(btn)btn.disabled=false;}
+}
+async function verifyCustomerOtp(){
+ const code=(document.getElementById("customerOtp")?.value||"").trim();
+ if(!/^\d{6}$/.test(code)){setCustomerAuthStatus("6-digit OTP enter karein.");return;}
+ if(!customerConfirmationResult){setCustomerAuthStatus("Pehle Send OTP dabayein.");return;}
+ try{
+  const credential=await customerConfirmationResult.confirm(code);
+  customerConfirmationResult=null;
+  updateCustomerAuthUI(credential.user);
+  setCustomerAuthStatus("Mobile verify ho gaya. Ab aapka order kisi bhi phone par mil sakega.");
+  toast("Mobile OTP login successful.");
+ }catch(e){
+  console.error("Verify OTP:",e);
+  setCustomerAuthStatus(e.code==="auth/invalid-verification-code"?"OTP galat hai. Dobara check karein.":"OTP verify nahi hua: "+(e.message||e.code));
+ }
+}
+async function customerLogout(){
+ if(customerOrdersUnsubscribe){customerOrdersUnsubscribe();customerOrdersUnsubscribe=null;}
+ await tifoAuth.signOut();
+ setCustomerAuthStatus("Logout ho gaya. Dobara OTP login karein.");
+}
 function listenToCustomerOrders(){
  if(!tifoAuth||!tifoDb)return;
- tifoAuth.onAuthStateChanged(async user=>{
+ tifoAuth.onAuthStateChanged(user=>{
   try{
-   if(!user){await tifoAuth.signInAnonymously();return;}
-   if(customerOrdersUnsubscribe)customerOrdersUnsubscribe();
+   if(customerOrdersUnsubscribe){customerOrdersUnsubscribe();customerOrdersUnsubscribe=null;}
+   updateCustomerAuthUI(user);
+   if(!user||user.isAnonymous||!user.phoneNumber){
+    const root=document.getElementById("myOrdersList");
+    if(root)root.innerHTML='<div class="notice">Apne orders dekhne ke liye upar mobile OTP login karein.</div>';
+    return;
+   }
    customerOrdersUnsubscribe=tifoDb.collection("orders").where("customerUid","==",user.uid).onSnapshot(snapshot=>{
     snapshot.docChanges().forEach(change=>{
      const remote={...change.doc.data()};
      const index=orders.findIndex(o=>String(o.orderId)===String(remote.orderId||change.doc.id));
-     if(index>=0)orders[index]={...orders[index],...remote};
-     else orders.unshift(remote);
+     if(index>=0)orders[index]={...orders[index],...remote};else orders.unshift(remote);
     });
-    saveOrders();
-    renderMyOrders();
-    const trackInput=document.getElementById("trackInput");
-    if(trackInput&&trackInput.value.trim())trackOrder();
+    saveOrders();renderMyOrders();
+    const trackInput=document.getElementById("trackInput");if(trackInput&&trackInput.value.trim())trackOrder();
    },error=>{
     console.error("My Orders listener:",error);
     const root=document.getElementById("myOrdersList");
-    if(root)root.innerHTML='<div class="notice">Online order tracking abhi connect nahi hua. Firebase Firestore rules mein customer ko apne order padhne ki permission deni hogi.</div>';
+    if(root)root.innerHTML='<div class="notice">Orders load nahi hue. Firebase Firestore rules mein apne UID ke orders read karne ki permission check karein.</div>';
    });
   }catch(error){console.error("Customer auth:",error);}
  });
