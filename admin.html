@@ -127,7 +127,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
     if(i.meal)s+=" · "+safe(i.meal);
     return s;
    }).join("<br>");
-   const statuses=["Pending Payment Confirmation","Payment Proof Submitted – Verification Pending","Order Placed","Preparing","Ready","Out for Delivery","Completed","Cancelled"];
+   const statuses=["Pending Payment Confirmation","Payment Proof Submitted – Verification Pending","Order Placed","Preparing","Ready","Out for Delivery","Delivered","Completed","Cancelled"];
    return '<tr><td><b>'+safe(o.orderId)+'</b><div class="order-meta">'+safe(o.createdAt||o.createdAtISO||"")+'</div></td><td><b>'+safe(o.name||"")+'</b><div class="order-meta">'+safe(o.phone||"")+'<br>'+safe(o.address||"")+'</div></td><td>'+detail+'</td><td><b>'+money(o.total)+'</b></td><td>'+safe(o.status||"")+'</td><td><select id="st-'+safe(o.orderId)+'">'+statuses.map(s=>'<option '+(s===(o.status||"")?'selected':'')+'>'+s+'</option>').join("")+'</select> <button class="save-status" onclick="window.tifoUpdateStatus(\''+safe(o.orderId)+'\')">Save</button></td></tr>';
   }).join("")+'</tbody></table>';
  }
