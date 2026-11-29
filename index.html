@@ -689,7 +689,10 @@ function openParcelMap(addressId,statusId){
  const search=document.getElementById("parcelMapSearch");
  const searchStatus=document.getElementById("parcelMapSearchStatus");
  const addressField=document.getElementById(addressId);
- if(search)search.value=hasPin?"":(addressField?(addressField.value||"").trim():"");
+ const prefix=addressId==="parcelDropAddress"?"parcelDrop":addressId==="parcelPickupAddress"?"parcelPickup":addressId==="dailyAddress"?"daily":"monthly";
+ const pin=document.getElementById(prefix+"Pin")?.value||"";
+ const area=[document.getElementById(prefix+"Area")?.value,document.getElementById(prefix+"City")?.value].filter(Boolean).join(", ");
+ if(search)search.value=hasPin?"":[pin,area,"India"].filter(Boolean).join(", ")||(addressField?(addressField.value||"").trim():"");
  if(searchStatus)searchStatus.textContent=hasPin?"Pehle se selected location map par dikh rahi hai.":(search&&search.value?"Address bhar diya hai — Search dabayein, phir map par pin confirm karein.":"Address/PIN search karein ya map par exact jagah tap karein.");
  document.getElementById("parcelMapOverlay").style.display="flex";
  setTimeout(()=>{
@@ -702,6 +705,7 @@ function openParcelMap(addressId,statusId){
   if(parcelMapMarker){parcelMapMarker.remove();parcelMapMarker=null;}
   if(hasPin)setParcelMapPin(existing.lat,existing.lon);
   parcelMapInstance.invalidateSize();
+  if(!hasPin&&search&&/\b\d{6}\b/.test(search.value))setTimeout(()=>searchParcelMap(),350);
  },250);
 }
 function setParcelMapPin(lat,lon){
@@ -870,8 +874,7 @@ async function confirmParcelMapLocation(){
  }
  tifoLocations[parcelMapAddressId]={lat,lon};
  address.dataset.locationAllowed="true";
- address.value=resolved||("Map Pin ("+lat.toFixed(6)+", "+lon.toFixed(6)+")");
- if(status)status.textContent=resolved?"Receiver location selected: "+resolved+" — House/flat number aur landmark zaroor check karein.":"Map pin selected. House/flat number, area aur landmark manually add karein.";
+ if(status)status.textContent=(resolved?"Map area: "+resolved+". ":"")+"Exact map pin save ho gaya. House/flat, area, landmark aur PIN code ke fields mein apna address manually bharein.";
  closeParcelMap();
 }
 
@@ -881,9 +884,7 @@ function invalidateParcelQuote(){
  const result=document.getElementById("parcelFareResult");if(result){result.style.display="none";result.textContent="";}
 }
 function clearSelectedLocation(addressId,statusId){
- if(tifoLocations[addressId])delete tifoLocations[addressId];
  const address=document.getElementById(addressId);
- if(address)delete address.dataset.locationAllowed;
  const status=document.getElementById(statusId);
  if(status)status.textContent="Address change hui hai. Location dobara select karein.";
  if(typeof parcelQuote!=="undefined"){parcelQuote=null;const add=document.getElementById("addParcelButton");if(add)add.style.display="none";}
