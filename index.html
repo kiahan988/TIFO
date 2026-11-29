@@ -634,7 +634,6 @@ function openParcelFromPopup(){
 
 "use strict";
 
-const WHATSAPP_NUMBER = "917599041129";
 const UPI_ID = "9458834146@ybl";
 let cart = JSON.parse(localStorage.getItem("tifoCart") || "[]");
 let orders = JSON.parse(localStorage.getItem("tifoOrders") || "[]");
@@ -1206,9 +1205,8 @@ function renderPayment(){
   <div class="notice">UPI choose kiya hai to pehle payment karein, phir transaction screenshot upload karein.</div>
   <label style="display:block;margin-top:14px">UPI Payment Screenshot Upload Karein</label>
   <input id="paymentProofFile" type="file" accept="image/*" onchange="handlePaymentProof(this)" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fff">
-  <p id="paymentProofStatus" class="muted">UPI screenshot upload karne ke baad WhatsApp aur Track options khulenge.</p>
+  <p id="paymentProofStatus" class="muted">UPI screenshot upload karne ke baad order confirm karke track karein.</p>
   <div id="afterPaymentOptions" style="display:none;gap:10px;margin-top:14px">
-   <button class="btn green" style="width:100%" onclick="sendOrderToWhatsApp('${escapeHTML(order.orderId)}')">Send Full Order Details on WhatsApp</button>
    <button class="btn dark" style="width:100%" onclick="confirmOrderPlaced('${escapeHTML(order.orderId)}')">Confirm Order & Track</button>
   </div>
  </div>`;
@@ -1229,34 +1227,6 @@ async function confirmCODOrder(orderId){
  const trackInput=document.getElementById("trackInput");
  if(trackInput)trackInput.value=ord.orderId;
  trackOrder();
-}
-function orderWhatsAppText(order){
- const lines=["NEW TIFO ORDER: "+order.orderId,"Customer: "+order.name+" | Mobile: "+order.phone,"Customer/Pickup address: "+order.address,"Total: "+money(order.total),"Payment proof attached; please verify manually."];
- (order.items||[]).forEach((item,n)=>{
-  lines.push("ITEM "+(n+1)+": "+item.type+" | "+money(item.total));
-  if(item.type==="Send Anything / Parcel"){
-   lines.push("Sender: "+item.senderName+" ("+item.senderPhone+")","Pickup address: "+item.pickup,"Customer pickup map: "+(item.location?"https://www.google.com/maps?q="+item.location.lat+","+item.location.lon:"Not available"),"Receiver: "+item.receiverName+" ("+item.receiverPhone+")","Receiver address: "+item.drop,"Receiver map pin: "+(item.dropLocation?"https://www.google.com/maps?q="+item.dropLocation.lat+","+item.dropLocation.lon:"Not available"),"Parcel: "+item.description+" | Weight: "+item.weight+" kg");
-  }else{
-   lines.push("Delivery address: "+item.address);
-   if(item.location)lines.push("Customer map: https://www.google.com/maps?q="+item.location.lat+","+item.location.lon);
-   if(item.sabzis)lines.push("Sabzi: "+item.sabzis.join(", ")+" | Roti: "+item.roti);
-  }
- });
- return lines.join("\n");
-}
-async function sendOrderToWhatsApp(orderId){
- const ord=orders.find(o=>o.orderId===orderId);
- if(!ord||!paymentProofData){toast("Payment screenshot upload karein.");return;}
- ord.paymentProof=paymentProofData;ord.paymentMethod="UPI Prepaid";ord.status="Payment Proof Submitted – Verification Pending";saveOrders();syncOrderToFirebase(ord);
- const files=[];
- try{
-  const proofBlob=await(await fetch(paymentProofData)).blob();files.push(new File([proofBlob],"tifo-payment-proof.jpg",{type:"image/jpeg"}));
-  (ord.items||[]).forEach(async()=>{});
-  for(const item of (ord.items||[])){if(item.parcelPhoto){const b=await(await fetch(item.parcelPhoto)).blob();files.push(new File([b],"tifo-parcel-photo.jpg",{type:"image/jpeg"}));}}
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files})){await navigator.share({title:"TIFO Order "+orderId,text:orderWhatsAppText(ord),files});return;}
- }catch(e){}
- window.open("https://wa.me/917599041129?text="+encodeURIComponent(orderWhatsAppText(ord)),"_blank");
- toast("WhatsApp khulne par photos attach karke Send dabayein.");
 }
 async function confirmOrderPlaced(orderId){
  const ord=orders.find(o=>o.orderId===orderId);
