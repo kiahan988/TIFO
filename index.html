@@ -387,7 +387,7 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
    <div><label>Your Name</label><input id="dailyName" placeholder="Enter your name"></div>
    <div><label>Mobile Number</label><input id="dailyPhone" type="tel" maxlength="10" placeholder="10 digit mobile number"></div>
   </div>
-  <label>Delivery Address</label><textarea id="dailyAddress" placeholder="House number, area, landmark..." oninput="clearSelectedLocation('dailyAddress','dailyLocationStatus')"></textarea>
+  <div class="form-grid structured-address"><div><label>House / Flat</label><input id="dailyHouse" placeholder="House / flat number" oninput="updateStructuredAddress('daily')"></div><div><label>Area / Colony / Street</label><input id="dailyArea" placeholder="Area / colony" oninput="updateStructuredAddress('daily')"></div><div><label>Landmark</label><input id="dailyLandmark" placeholder="Nearby landmark" oninput="updateStructuredAddress('daily')"></div><div><label>City / District</label><input id="dailyCity" placeholder="City / district" oninput="updateStructuredAddress('daily')"></div><div><label>PIN Code</label><input id="dailyPin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" oninput="updateStructuredAddress('daily')"></div></div><label>Delivery Address</label><textarea id="dailyAddress" placeholder="House number, area, landmark..." oninput="clearSelectedLocation('dailyAddress','dailyLocationStatus')"></textarea>
   <button type="button" class="location-btn" onclick="useCurrentLocation('dailyAddress','dailyLocationStatus')">📍 Use My Current Location (GPS)</button>
     <p class="location-status" id="dailyLocationStatus" aria-live="polite"></p>
   <label>Meal Timing</label>
@@ -414,7 +414,7 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
    <div><label>Your Name</label><input id="monthlyName" placeholder="Enter your name"></div>
    <div><label>Mobile Number</label><input id="monthlyPhone" type="tel" maxlength="10" placeholder="10 digit mobile number"></div>
   </div>
-  <label>Full Delivery Address</label><textarea id="monthlyAddress" placeholder="House number, area, landmark..." oninput="clearSelectedLocation('monthlyAddress','monthlyLocationStatus')"></textarea>
+  <div class="form-grid structured-address"><div><label>House / Flat</label><input id="monthlyHouse" placeholder="House / flat number" oninput="updateStructuredAddress('monthly')"></div><div><label>Area / Colony / Street</label><input id="monthlyArea" placeholder="Area / colony" oninput="updateStructuredAddress('monthly')"></div><div><label>Landmark</label><input id="monthlyLandmark" placeholder="Nearby landmark" oninput="updateStructuredAddress('monthly')"></div><div><label>City / District</label><input id="monthlyCity" placeholder="City / district" oninput="updateStructuredAddress('monthly')"></div><div><label>PIN Code</label><input id="monthlyPin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" oninput="updateStructuredAddress('monthly')"></div></div><label>Full Delivery Address</label><textarea id="monthlyAddress" placeholder="House number, area, landmark..." oninput="clearSelectedLocation('monthlyAddress','monthlyLocationStatus')"></textarea>
   <button type="button" class="location-btn" onclick="useCurrentLocation('monthlyAddress','monthlyLocationStatus')">📍 Use My Current Location (GPS)</button>
     <p class="location-status" id="monthlyLocationStatus" aria-live="polite"></p>
   <div class="form-grid">
@@ -435,7 +435,7 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
    <div><label>Sender Name</label><input id="parcelSenderName" placeholder="Your full name" oninput="invalidateParcelQuote()"></div>
    <div><label>Sender Mobile</label><input id="parcelSenderPhone" type="tel" maxlength="10" placeholder="10 digit mobile number" oninput="invalidateParcelQuote()"></div>
   </div>
-  <label>Pickup Address</label><textarea id="parcelPickupAddress" placeholder="House number, area, colony, landmark..." oninput="clearSelectedLocation('parcelPickupAddress','parcelPickupStatus');invalidateParcelQuote()"></textarea>
+  <div class="form-grid structured-address"><div><label>House / Flat</label><input id="parcelPickupHouse" placeholder="House / flat number" oninput="updateStructuredAddress('parcelPickup')"></div><div><label>Area / Colony / Street</label><input id="parcelPickupArea" placeholder="Area / colony" oninput="updateStructuredAddress('parcelPickup')"></div><div><label>Landmark</label><input id="parcelPickupLandmark" placeholder="Nearby landmark" oninput="updateStructuredAddress('parcelPickup')"></div><div><label>City / District</label><input id="parcelPickupCity" placeholder="City / district" oninput="updateStructuredAddress('parcelPickup')"></div><div><label>PIN Code</label><input id="parcelPickupPin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" oninput="updateStructuredAddress('parcelPickup')"></div></div><label>Pickup Address</label><textarea id="parcelPickupAddress" placeholder="House number, area, colony, landmark..." oninput="clearSelectedLocation('parcelPickupAddress','parcelPickupStatus');invalidateParcelQuote()"></textarea>
   <button type="button" class="location-btn" onclick="useCurrentLocation('parcelPickupAddress','parcelPickupStatus')">📍 Use My Current Location (GPS)</button>
     <p class="location-status" id="parcelPickupStatus" aria-live="polite"></p>
  </div>
@@ -445,7 +445,7 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
    <div><label>Receiver Name</label><input id="parcelReceiverName" placeholder="Receiver full name" oninput="invalidateParcelQuote()"></div>
    <div><label>Receiver Mobile</label><input id="parcelReceiverPhone" type="tel" maxlength="10" placeholder="10 digit mobile number" oninput="invalidateParcelQuote()"></div>
   </div>
-  <label>Delivery Address</label><textarea id="parcelDropAddress" placeholder="Receiver house number, area, city, landmark..." oninput="clearSelectedLocation('parcelDropAddress','parcelDropStatus');invalidateParcelQuote()"></textarea>
+  <div class="form-grid structured-address"><div><label>House / Flat</label><input id="parcelDropHouse" placeholder="House / flat number" oninput="updateStructuredAddress('parcelDrop')"></div><div><label>Area / Colony / Street</label><input id="parcelDropArea" placeholder="Area / colony" oninput="updateStructuredAddress('parcelDrop')"></div><div><label>Landmark</label><input id="parcelDropLandmark" placeholder="Nearby landmark" oninput="updateStructuredAddress('parcelDrop')"></div><div><label>City / District</label><input id="parcelDropCity" placeholder="City / district" oninput="updateStructuredAddress('parcelDrop')"></div><div><label>PIN Code</label><input id="parcelDropPin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" oninput="updateStructuredAddress('parcelDrop');onReceiverPinInput()"></div></div><label>Delivery Address</label><textarea id="parcelDropAddress" placeholder="Receiver house number, area, city, landmark..." oninput="clearSelectedLocation('parcelDropAddress','parcelDropStatus');invalidateParcelQuote()"></textarea>
   <button type="button" class="location-btn" onclick="openParcelMap('parcelDropAddress','parcelDropStatus')">🗺️ Choose Receiver Location on Map</button>
   <p class="location-status" id="parcelDropStatus" aria-live="polite"></p>
  </div>
@@ -888,6 +888,14 @@ function clearSelectedLocation(addressId,statusId){
  if(status)status.textContent="Address change hui hai. Location dobara select karein.";
  if(typeof parcelQuote!=="undefined"){parcelQuote=null;const add=document.getElementById("addParcelButton");if(add)add.style.display="none";}
 }
+function updateStructuredAddress(prefix){
+ const get=k=>(document.getElementById(prefix+k)?.value||'').trim();
+ const parts=['House','Area','Landmark','City','Pin'].map(get).filter(Boolean);
+ const id=prefix==='daily'?'dailyAddress':prefix==='monthly'?'monthlyAddress':prefix==='parcelPickup'?'parcelPickupAddress':'parcelDropAddress';
+ const target=document.getElementById(id);if(target)target.value=parts.join(', ');
+ if(prefix==='parcelPickup'||prefix==='parcelDrop')invalidateParcelQuote();
+}
+function onReceiverPinInput(){const pin=(document.getElementById('parcelDropPin')?.value||'').replace(/\D/g,'');if(pin.length===6)openParcelMap('parcelDropAddress','parcelDropStatus');}
 function requireCurrentLocation(addressId,statusId,label){
  const status=document.getElementById(statusId);
  if(tifoLocations[addressId] && Number.isFinite(tifoLocations[addressId].lat) && Number.isFinite(tifoLocations[addressId].lon)) return true;
