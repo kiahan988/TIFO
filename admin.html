@@ -117,6 +117,18 @@
 .status-chip.pickup,.status-pickup{background:#ffe0eb!important;color:#a33c68!important;border:1px solid #f6b9d0!important}
 .status-chip.delivered,.status-delivered,.status-completed{background:#d9f5e3!important;color:#176b3b!important;border:1px solid #a9e3bd!important}
 
+
+.support-layout{display:grid;grid-template-columns:minmax(220px,34%) 1fr;gap:14px;min-height:480px}
+.support-list,.support-thread{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.support-list-head,.support-thread-head{padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}
+.support-conversations{max-height:560px;overflow:auto}.support-conversation{display:block;width:100%;text-align:left;padding:13px 15px;border:0;border-bottom:1px solid var(--line);background:#fff;color:var(--ink)}
+.support-conversation.active{background:#eef8f1}.support-conversation b{display:block;font-size:13px}.support-conversation small{display:block;color:var(--muted);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.support-thread{display:flex;flex-direction:column;min-height:480px}.support-thread-messages{padding:15px;flex:1;min-height:300px;max-height:500px;overflow:auto;background:#f8faf8;display:flex;flex-direction:column;gap:9px}
+.support-bubble{max-width:85%;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.support-bubble.admin{align-self:flex-end;background:#e9f6ee;border-color:#bfe4cb}.support-bubble small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.support-reply{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.support-reply input{flex:1;min-width:0;padding:11px;border:1px solid var(--line);border-radius:10px}.support-reply button{border:0;border-radius:10px;padding:0 16px;background:var(--green);color:#fff;font-weight:800}
+@media(max-width:720px){.support-layout{grid-template-columns:1fr}.support-conversations{max-height:220px}.support-thread{min-height:400px}}
+
 </style>
 </head>
 <body>
@@ -202,7 +214,13 @@
  <section class="page" id="parcel"><div class="panel"><div class="panel-head"><div><h3>Send Anything / Parcel Orders</h3><div class="sub">Pickup, receiver and parcel information</div></div><span class="pill">CONNECTION PENDING</span></div><div id="parcelOrdersList" class="table-wrap">Parcel orders load ho rahe hain.</div></div></section>
  <section class="page" id="payments"><div class="panel"><div class="panel-head"><div><h3>Payment Management</h3><div class="sub">UPI payment review and verification</div></div><span class="pill">CONNECTION PENDING</span></div><div class="empty"><div class="empty-icon">₹</div><b>Payment records yahan honge</b><p>Payment reference/UTR, submitted proof, amount aur verification status yahan review hoga. Screenshot apne aap payment verify nahi karta.</p></div></div></section>
  <section class="page" id="customers"><div class="panel"><div class="panel-head"><div><h3>Customers</h3><div class="sub">Customer details and order history</div></div><span class="pill">CONNECTION PENDING</span></div><div class="empty"><div class="empty-icon">♙</div><b>Customer list abhi khaali hai</b><p>Firebase connect hone par customer contact details aur unki order history yahan aayegi.</p></div></div></section>
- <section class="page" id="support"><div class="panel"><div class="panel-head"><div><h3>Customer Support</h3><div class="sub">Help requests from the TIFO website</div></div><span class="pill">CONNECTION PENDING</span></div><div class="empty"><div class="empty-icon">💬</div><b>Support messages yahan aayenge</b><p>Customer ka message, mobile number, received time aur reply action yahan manage hoga.</p></div></div></section>
+ <section class="page" id="support">
+ <div class="panel" style="margin-bottom:14px"><div class="panel-head"><div><h3>Customer Help Chat</h3><div class="sub">Website par aaye messages ka yahin se reply dein. Customer ka phone number nahi dikhaya jata.</div></div><span class="pill" id="supportConnection">CONNECTING</span></div></div>
+ <div class="support-layout">
+  <div class="support-list"><div class="support-list-head">Conversations <span id="supportCount">0</span></div><div class="support-conversations" id="supportConversationList"><div class="empty">Customer ke messages ka intezar hai.</div></div></div>
+  <div class="support-thread"><div class="support-thread-head" id="supportThreadTitle">Conversation select karein</div><div class="support-thread-messages" id="supportThreadMessages"><div class="empty">Left side se customer chat select karein.</div></div><form class="support-reply" id="supportReplyForm"><input id="supportReplyInput" maxlength="1000" placeholder="Customer ko reply likhein..." disabled required><button id="supportReplyButton" disabled>Reply</button></form></div>
+ </div>
+</section>
  <section class="page" id="menu"><div class="panel-head"><div><h3>Menu & Plans</h3><div class="sub">Current TIFO catalogue structure</div></div><span class="pill">VIEW ONLY</span></div><div class="cards">
   <div class="info-card"><h4>Daily Tiffin</h4><p>Base price ₹150<br>Choose exactly 2 sabzis<br>Rice, boondi raita, salad & pickle included<br>Butter roti ₹15 · Water bottle ₹20</p><span class="tag">UPI prepaid only</span></div>
   <div class="info-card"><h4>Monthly 3-Time Plan</h4><p>30 days · ₹12,000<br>Meals at 10 AM, 2 PM and 10 PM<br>Plain rice and boondi raita included</p><span class="tag">Monthly subscription</span></div>
@@ -211,7 +229,7 @@
  </div><p class="muted-note">Yeh abhi reference information hai. Dashboard se prices edit karne ka feature Firebase setup ke baad banega.</p></section>
  <section class="page" id="settings"><div class="panel"><div class="panel-head"><div><h3>Business Settings</h3><div class="sub">Current values planned for TIFO</div></div><span class="pill">VIEW ONLY</span></div><div class="settings-grid">
   <div class="field"><label>UPI ID</label><input value="9458834146@ybl" readonly></div>
-  <div class="field"><label>WhatsApp Support</label><input value="7599044129" readonly></div>
+  <div class="field"><label>Customer Help</label><input value="In-app chat only" readonly></div>
   <div class="field"><label>Payment Mode</label><input value="UPI Prepaid Only · No COD" readonly></div>
   <div class="field"><label>Admin Access</label><input value="Single admin account (to be secured)" readonly></div>
  </div><p class="muted-note">Secure login, Firebase configuration, business hours and editable delivery rates next setup phase mein add honge.</p></div></section>
@@ -232,7 +250,8 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
  const firebaseConfig={apiKey:"AIzaSyBtYjiDSJjAEwHF8nxhWn4pZELp37PNG1I",authDomain:"tifo-cf712.firebaseapp.com",projectId:"tifo-cf712",storageBucket:"tifo-cf712.firebasestorage.app",messagingSenderId:"299559256336",appId:"1:299559256336:web:cb267b927dcd4090e76595",measurementId:"G-SGSJ7VFQKH"};
  const ADMIN_UID="DicY4PAU4uRWnBUXTybKlJnKbxg1";
  const ADMIN_EMAIL="kishangihar8@gmail.com";
- let auth,db,unsubscribe=null,allOrders=[]; 
+ let auth,db,unsubscribe=null,allOrders=[];
+ let supportUnsubscribe=null,supportMessages=[],selectedSupportUid=null; 
  let audioContext=null,buzzerEnabled=false,alertTimer=null;
  async function unlockBuzzer(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;audioContext=audioContext||new C();if(audioContext.state==="suspended")await audioContext.resume();return audioContext.state==="running";}catch(e){console.warn("Audio unlock:",e);return false;}}
  async function playNewOrderBuzzer(){try{if(!buzzerEnabled)return;const ok=await unlockBuzzer();if(!ok)return;const t=audioContext.currentTime;[0,.42,.84,1.26,1.68,2.10,2.52,2.94,3.36].forEach((offset,index)=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type="square";o.frequency.setValueAtTime(index%2===0?1046:784,t+offset);o.frequency.setValueAtTime(index%2===0?784:1046,t+offset+.16);g.gain.setValueAtTime(.0001,t+offset);g.gain.exponentialRampToValueAtTime(.72,t+offset+.025);g.gain.setValueAtTime(.72,t+offset+.24);g.gain.exponentialRampToValueAtTime(.0001,t+offset+.36);o.connect(g);g.connect(audioContext.destination);o.start(t+offset);o.stop(t+offset+.38);});if(navigator.vibrate)navigator.vibrate([350,120,350,120,500,120,500]);}catch(e){console.warn("Buzzer:",e);}}
@@ -403,10 +422,42 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
   try{await db.collection("orders").doc(id).update({status:sel.value,statusUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()});closeOrderDetails();}
   catch(e){alert("Status update nahi hua: "+e.message);}
  };
+
+ function supportEscape(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ function supportTime(v){try{return v&&v.toDate?v.toDate().toLocaleString("en-IN"):"";}catch(e){return "";}}
+ function renderSupport(){
+  const list=document.getElementById("supportConversationList"),thread=document.getElementById("supportThreadMessages");if(!list||!thread)return;
+  const groups=new Map();
+  supportMessages.forEach(m=>{const id=m.customerUid;if(!id)return;const old=groups.get(id);if(!old||((m.createdAt?.toMillis?.()||0)>(old.createdAt?.toMillis?.()||0)))groups.set(id,m);});
+  const ids=[...groups.keys()].sort((a,b)=>(groups.get(b).createdAt?.toMillis?.()||0)-(groups.get(a).createdAt?.toMillis?.()||0));
+  document.getElementById("supportCount").textContent=String(ids.length);document.getElementById("supportConnection").textContent="LIVE";
+  list.innerHTML=ids.length?ids.map((id,i)=>{const m=groups.get(id);return '<button class="support-conversation '+(id===selectedSupportUid?'active':'')+'" data-support-uid="'+supportEscape(id)+'"><b>Customer '+(i+1)+'</b><small>'+supportEscape(m.text||"")+'</small><small>'+supportEscape(supportTime(m.createdAt))+'</small></button>';}).join(""):'<div class="empty">Abhi koi Help message nahi aaya.</div>';
+  if(!selectedSupportUid||!groups.has(selectedSupportUid)){selectedSupportUid=ids[0]||null;}
+  const active=selectedSupportUid?supportMessages.filter(m=>m.customerUid===selectedSupportUid).sort((a,b)=>(a.createdAt?.toMillis?.()||0)-(b.createdAt?.toMillis?.()||0)):[];
+  document.getElementById("supportThreadTitle").textContent=selectedSupportUid?"Customer conversation":"Conversation select karein";
+  thread.innerHTML=active.length?active.map(m=>'<div class="support-bubble '+(m.senderRole==="admin"?'admin':'')+'">'+supportEscape(m.text)+'<small>'+(m.senderRole==="admin"?'You · TIFO':'Customer')+(supportTime(m.createdAt)?' · '+supportEscape(supportTime(m.createdAt)):'')+'</small></div>').join(""):'<div class="empty">Is conversation mein abhi message nahi hai.</div>';
+  thread.scrollTop=thread.scrollHeight;
+  document.getElementById("supportReplyInput").disabled=!selectedSupportUid;document.getElementById("supportReplyButton").disabled=!selectedSupportUid;
+ }
+ document.getElementById("supportConversationList")?.addEventListener("click",e=>{const btn=e.target.closest("[data-support-uid]");if(!btn)return;selectedSupportUid=btn.getAttribute("data-support-uid");renderSupport();});
+ document.getElementById("supportReplyForm")?.addEventListener("submit",async e=>{
+  e.preventDefault();const input=document.getElementById("supportReplyInput"),btn=document.getElementById("supportReplyButton"),message=input.value.trim();
+  if(!message||!selectedSupportUid||!auth.currentUser)return;
+  input.disabled=true;btn.disabled=true;
+  try{await db.collection("supportMessages").add({customerUid:selectedSupportUid,senderUid:auth.currentUser.uid,senderRole:"admin",text:message,createdAt:firebase.firestore.FieldValue.serverTimestamp()});input.value="";}
+  catch(err){alert("Reply nahi gaya: "+err.message);}
+  finally{input.disabled=false;btn.disabled=false;input.focus();}
+ });
+ function listenToSupportMessages(){
+  if(supportUnsubscribe)supportUnsubscribe();
+  supportUnsubscribe=db.collection("supportMessages").onSnapshot(snap=>{supportMessages=snap.docs.map(d=>d.data());renderSupport();},err=>{document.getElementById("supportConnection").textContent="RULES ERROR";console.error("Support chat listener:",err);});
+ }
+
  async function startAdmin(user){
   if(user.uid!==ADMIN_UID||user.email!==ADMIN_EMAIL){await auth.signOut();gate.style.display="grid";showError("Is account ko TIFO Admin permission nahi hai.");return;}
   try{
    gate.style.display="none";setState("LIVE");
+   listenToSupportMessages();
    document.getElementById("adminNotice").innerHTML="<strong>Firebase: LIVE</strong> — naye orders dashboard par aa rahe hain. UPI payment ko bank/UPI app mein confirm karne ke baad hi paid mark karein.";
    if(unsubscribe)unsubscribe();
    let initialOrdersSnapshotLoaded=false;
