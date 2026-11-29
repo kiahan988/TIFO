@@ -545,9 +545,10 @@ function showGpsWelcomePopup(){
 
 function closeGpsWelcomePopup(){
  const p=document.getElementById("gpsWelcomePopup");
+ const send=document.getElementById("sendAnythingPopup");
  if(p)p.style.setProperty("display","none","important");
+ if(send)send.style.setProperty("display","none","important");
  sessionStorage.setItem("tifoGpsPromptDismissed","1");
- showSendAnythingPopup();
 }
 function requestWelcomeLocation(){
  const status=document.getElementById("gpsWelcomeStatus");
