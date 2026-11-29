@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#ed3e13"/>
+<circle cx="256" cy="256" r="184" fill="#fffaf3" opacity=".12"/>
+<path d="M135 137h242v58H283v185h-60V195h-88z" fill="#fffaf3"/>
+<path d="M316 252h48c0 49-39 88-88 88s-88-39-88-88h48c0 22 18 40 40 40s40-18 40-40z" fill="#ffd6c7"/>
+<circle cx="256" cy="252" r="17" fill="#fffaf3"/>
+<text x="256" y="435" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="54" font-weight="900" letter-spacing="8" fill="#fffaf3">TIFO</text>
+</svg>
