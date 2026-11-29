@@ -534,13 +534,10 @@ function showGpsWelcomePopup(){
  const p=document.getElementById("gpsWelcomePopup");
  const send=document.getElementById("sendAnythingPopup");
  if(send)send.style.setProperty("display","none","important");
- if(p&&!sessionStorage.getItem("tifoGpsPromptDismissed")){
-  p.style.setProperty("display","flex","important");
- }else{
-  if(p)p.style.setProperty("display","none","important");
-  showSendAnythingPopup();
- }
+ // Show the location prompt on every fresh website visit so it cannot silently disappear.
+ if(p)p.style.setProperty("display","flex","important");
 }
+
 function closeGpsWelcomePopup(){
  const p=document.getElementById("gpsWelcomePopup");
  if(p)p.style.setProperty("display","none","important");
@@ -595,7 +592,10 @@ document.addEventListener("keydown",function(event){
 });
 function openParcelFromPopup(){
  closeSendAnythingPopup();
+ const parcelPage=document.getElementById("parcel");
+ if(!parcelPage){alert("Send Anything page load nahi hui. Website refresh karke dobara try karein.");return;}
  openPage("parcel");
+ parcelPage.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 "use strict";
