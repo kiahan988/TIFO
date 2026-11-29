@@ -671,15 +671,8 @@ async function syncOrderToFirebase(order){
    toast("Firebase order save nahi hua: "+(error.message||"Permission/network error"));
    return false;
   }
- }catch(error){
-  console.error("Firebase order sync failed:",error);
-  toast("Firebase order save nahi hua: "+(error.message||"Permission/network error"));
-  return false;
  }
-}
-
-
-function updateCartCount(){
+ function updateCartCount(){
  document.getElementById("cartCount").textContent=cart.length;
 }
 
