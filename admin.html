@@ -70,7 +70,7 @@
    <button data-go="settings"><span>⚙️</span><b>Settings</b><small>Business configuration</small></button>
   </div></div>
  </section>
- <section class="page" id="food"><div class="panel"><div class="panel-head"><div><h3>Food Orders</h3><div class="sub">Daily Tiffin and Monthly Plans</div></div><span class="pill">CONNECTION PENDING</span></div><div class="toolbar"><input placeholder="Search customer, mobile or order ID" disabled><select disabled><option>All statuses</option></select><select disabled><option>All order types</option><option>Daily Tiffin</option><option>Monthly Plan</option></select></div><div id="foodOrdersList" class="table-wrap">Food orders load ho rahe hain.</div></div></section>
+ <section class="page" id="food"><div class="panel"><div class="panel-head"><div><h3>Food Orders</h3><div class="sub">Daily Tiffin and Monthly Plans · Live Firebase orders</div></div><span class="pill" id="foodConnectionPill">CONNECTING</span></div><div class="toolbar"><input id="foodSearch" placeholder="Search customer, mobile or order ID" autocomplete="off"><select id="foodStatusFilter"><option value="">All statuses</option><option>Pending Payment Confirmation</option><option>Payment Proof Submitted – Verification Pending</option><option>Order Placed</option><option>Preparing</option><option>Ready</option><option>Out for Delivery</option><option>Delivered</option><option>Completed</option><option>Cancelled</option></select><select id="foodTypeFilter"><option value="">All order types</option><option value="daily">Daily Tiffin</option><option value="monthly">Monthly Plan</option></select></div><div id="foodOrdersList" class="table-wrap">Login ke baad Firebase orders load honge.</div></div></section>
  <section class="page" id="parcel"><div class="panel"><div class="panel-head"><div><h3>Send Anything / Parcel Orders</h3><div class="sub">Pickup, receiver and parcel information</div></div><span class="pill">CONNECTION PENDING</span></div><div id="parcelOrdersList" class="table-wrap">Parcel orders load ho rahe hain.</div></div></section>
  <section class="page" id="payments"><div class="panel"><div class="panel-head"><div><h3>Payment Management</h3><div class="sub">UPI payment review and verification</div></div><span class="pill">CONNECTION PENDING</span></div><div class="empty"><div class="empty-icon">₹</div><b>Payment records yahan honge</b><p>Payment reference/UTR, submitted proof, amount aur verification status yahan review hoga. Screenshot apne aap payment verify nahi karta.</p></div></div></section>
  <section class="page" id="customers"><div class="panel"><div class="panel-head"><div><h3>Customers</h3><div class="sub">Customer details and order history</div></div><span class="pill">CONNECTION PENDING</span></div><div class="empty"><div class="empty-icon">♙</div><b>Customer list abhi khaali hai</b><p>Firebase connect hone par customer contact details aur unki order history yahan aayegi.</p></div></div></section>
@@ -115,9 +115,24 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
  const gate=document.getElementById("adminGate"), form=document.getElementById("adminLoginForm"), err=document.getElementById("loginError");
  const safe=v=>String(v==null?"":v).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
  const money=v=>"₹"+Number(v||0).toLocaleString("en-IN");
- function setState(s){document.getElementById("connectionState").textContent=s;}
+ function setState(s){document.getElementById("connectionState").textContent=s;const p=document.getElementById("foodConnectionPill");if(p)p.textContent=s==="LIVE"?"LIVE · CONNECTED":s;}
  function showError(m){err.textContent=m;}
  function isParcel(o){return (o.items||[]).some(i=>String(i.type||"").toLowerCase().includes("parcel"));}
+ function isMonthly(o){return (o.items||[]).some(i=>String(i.type||"").toLowerCase().includes("monthly"))||String(o.type||"").toLowerCase().includes("monthly")||!!o.plan;}
+ function filteredFoodOrders(){
+  const q=(document.getElementById("foodSearch")?.value||"").trim().toLowerCase();
+  const status=document.getElementById("foodStatusFilter")?.value||"";
+  const type=document.getElementById("foodTypeFilter")?.value||"";
+  return allOrders.filter(o=>{
+   if(isParcel(o))return false;
+   const hay=[o.name,o.phone,o.orderId,...(o.items||[]).map(i=>i.type)].join(" ").toLowerCase();
+   if(q&&!hay.includes(q))return false;
+   if(status&&String(o.status||"")!==status)return false;
+   if(type==="monthly"&&!isMonthly(o))return false;
+   if(type==="daily"&&isMonthly(o))return false;
+   return true;
+  });
+ }
  function statusClass(s){const x=String(s||"").toLowerCase();if(x.includes("cancel"))return "cancelled";if(x.includes("complete")||x.includes("paid"))return "completed";if(x.includes("ready"))return "ready";if(x.includes("prepar")||x.includes("delivery"))return "preparing";if(x.includes("pending"))return "pending";return "pending";}
  function tableHtml(items){
   if(!items.length)return '<div class="empty"><b>Abhi koi order nahi hai</b><p>Naye customer orders yahan automatically dikhenge.</p></div>';
@@ -143,9 +158,10 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
   document.querySelector('[data-stat="revenue"]').textContent=money(allOrders.reduce((n,o)=>n+Number(o.total||0),0));
   document.getElementById("recentOrders").innerHTML=tableHtml(allOrders.slice(0,5));
   document.getElementById("orderSummary").innerHTML='<div style="display:grid;gap:12px"><div style="display:flex;justify-content:space-between"><span>🍱 Food orders</span><b>'+food.length+'</b></div><div style="display:flex;justify-content:space-between"><span>📦 Parcel orders</span><b>'+parcel.length+'</b></div><div style="display:flex;justify-content:space-between"><span>🟠 Pending</span><b>'+allOrders.filter(o=>String(o.status||"").toLowerCase().includes("pending")||!["Completed","Cancelled"].includes(o.status)).length+'</b></div><div style="font-size:10px;color:#778078;border-top:1px solid #e8ece7;padding-top:10px">Payment screenshot ko verify karne ke baad hi payment confirmed maanein.</div></div>';
-  document.getElementById("foodOrdersList").innerHTML=tableHtml(food);
+  document.getElementById("foodOrdersList").innerHTML=tableHtml(filteredFoodOrders());
   document.getElementById("parcelOrdersList").innerHTML=tableHtml(parcel);
  }
+ ["foodSearch","foodStatusFilter","foodTypeFilter"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener(id==="foodSearch"?"input":"change",()=>{document.getElementById("foodOrdersList").innerHTML=tableHtml(filteredFoodOrders());});});
  window.tifoUpdateStatus=async function(id){
   const sel=document.getElementById("st-"+id);if(!sel)return;
   try{await db.collection("orders").doc(id).update({status:sel.value,statusUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()});}
