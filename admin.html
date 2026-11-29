@@ -52,7 +52,7 @@
 .food-kpi span{display:block;font-size:10px;color:#78847d;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .food-kpi b{display:block;font-size:23px;line-height:1.2;margin-top:6px;color:#202a24}
 .food-kpi em{display:block;width:25px;height:3px;border-radius:9px;margin-top:8px;background:#4385df}
-.food-kpi[data-status="Preparing"] em{background:#8956ca}.food-kpi[data-status="Ready"] em{background:#e89b27}.food-kpi[data-status="Out for Delivery"] em{background:#159bb2}.food-kpi[data-status="Delivered"] em{background:#16965a}.food-kpi[data-status="Cancelled"] em{background:#dc4b4b}.food-kpi[data-status=""] em{background:#e65e37}
+.food-kpi[data-status="Preparing"] em{background:#8956ca}.food-kpi[data-status="Ready"] em{background:#e89b27}.food-kpi[data-status="Pickup"] em{background:#159bb2}.food-kpi[data-status="Delivered"] em{background:#16965a}.food-kpi[data-status="Cancelled"] em{background:#dc4b4b}.food-kpi[data-status=""] em{background:#e65e37}
 .food-filterbar{background:#fff;border:1px solid #e8ecef;border-radius:13px;padding:12px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px;box-shadow:0 3px 12px rgba(20,40,30,.025)}
 .food-date-label{font-size:10px;font-weight:850;color:#7a867e;margin:0 3px}
 .food-date-btn{border:1px solid #e5e9ec;background:#fff;color:#67736b;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:750}
@@ -67,7 +67,7 @@
 .food-order-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .food-order-card{position:relative;background:#fff;border:1px solid #e8ecef;border-radius:13px;padding:14px;box-shadow:0 4px 15px rgba(24,40,30,.045);cursor:pointer;min-width:0;transition:transform .16s,box-shadow .16s;overflow:hidden}
 .food-order-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#4385df}
-.food-order-card.st-preparing:before{background:#8956ca}.food-order-card.st-ready:before{background:#e89b27}.food-order-card.st-out:before{background:#159bb2}.food-order-card.st-delivered:before,.food-order-card.st-completed:before{background:#16965a}.food-order-card.st-cancelled:before{background:#dc4b4b}
+.food-order-card.st-preparing:before{background:#8956ca}.food-order-card.st-ready:before{background:#e89b27}.food-order-card.st-pickup:before{background:#159bb2}.food-order-card.st-delivered:before,.food-order-card.st-completed:before{background:#16965a}.food-order-card.st-cancelled:before{background:#dc4b4b}
 .food-order-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(24,40,30,.1);border-color:#d7e0da}
 .food-card-head{display:flex;align-items:center;justify-content:space-between;gap:7px}
 .food-card-id{font-size:13px;font-weight:900;color:#26352c;letter-spacing:.1px}
@@ -173,7 +173,7 @@
    <button class="food-kpi" data-status="Order Placed"><span>PLACED</span><b id="foodCountPlaced">0</b><em></em></button>
    <button class="food-kpi" data-status="Preparing"><span>PREPARING</span><b id="foodCountPreparing">0</b><em></em></button>
    <button class="food-kpi" data-status="Ready"><span>READY</span><b id="foodCountReady">0</b><em></em></button>
-   <button class="food-kpi" data-status="Out for Delivery"><span>PICKUP / OUT</span><b id="foodCountOut">0</b><em></em></button>
+   <button class="food-kpi" data-status="Pickup"><span>PICKUP</span><b id="foodCountOut">0</b><em></em></button>
    <button class="food-kpi" data-status="Delivered"><span>DELIVERED</span><b id="foodCountDelivered">0</b><em></em></button>
    <button class="food-kpi" data-status="Cancelled"><span>CANCELLED</span><b id="foodCountCancelled">0</b><em></em></button>
   </div>
@@ -189,7 +189,7 @@
   <div class="food-list-head"><strong id="foodListTitle">All food orders</strong><span id="foodListCount">0 orders</span></div>
   <div id="foodOrdersList">Login ke baad Firebase orders load honge.</div>
  </div>
- <select id="foodStatusFilter" style="display:none" aria-hidden="true"><option value="">All statuses</option><option>Pending Payment Confirmation</option><option>Payment Proof Submitted – Verification Pending</option><option>Order Placed</option><option>Preparing</option><option>Ready</option><option>Out for Delivery</option><option>Delivered</option><option>Completed</option><option>Cancelled</option></select>
+ <select id="foodStatusFilter" style="display:none" aria-hidden="true"><option value="">All statuses</option><option>Pending Payment Confirmation</option><option>Payment Proof Submitted – Verification Pending</option><option>Order Placed</option><option>Preparing</option><option>Ready</option><option>Pickup</option><option>Delivered</option><option>Completed</option><option>Cancelled</option></select>
 </section>
  <section class="page" id="parcel"><div class="panel"><div class="panel-head"><div><h3>Send Anything / Parcel Orders</h3><div class="sub">Pickup, receiver and parcel information</div></div><span class="pill">CONNECTION PENDING</span></div><div id="parcelOrdersList" class="table-wrap">Parcel orders load ho rahe hain.</div></div></section>
  <section class="page" id="payments"><div class="panel"><div class="panel-head"><div><h3>Payment Management</h3><div class="sub">UPI payment review and verification</div></div><span class="pill">CONNECTION PENDING</span></div><div class="empty"><div class="empty-icon">₹</div><b>Payment records yahan honge</b><p>Payment reference/UTR, submitted proof, amount aur verification status yahan review hoga. Screenshot apne aap payment verify nahi karta.</p></div></div></section>
@@ -274,7 +274,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
    return true;
   });
  }
- function statusClass(s){const x=String(s||"").toLowerCase();if(x.includes("cancel"))return "cancelled";if(x.includes("deliver")||x.includes("complete"))return "delivered";if(x.includes("pickup")||x.includes("out for"))return "pickup";if(x.includes("ready"))return "ready";if(x.includes("prepar"))return "preparing";if(x.includes("placed"))return "placed";if(x.includes("pending"))return "pending";return "placed";}
+ function statusClass(s){const x=String(s||"").toLowerCase();if(x.includes("cancel"))return "cancelled";if(x.includes("deliver")||x.includes("complete"))return "delivered";if(x.includes("pickup")||x.includes("pickup"))return "pickup";if(x.includes("ready"))return "ready";if(x.includes("prepar"))return "preparing";if(x.includes("placed"))return "placed";if(x.includes("pending"))return "pending";return "placed";}
  function tableHtml(items){
   if(!items.length)return '<div class="empty"><b>Abhi koi order nahi hai</b><p>Naye customer orders yahan automatically dikhenge.</p></div>';
   return '<table class="order-table"><thead><tr><th>Order / Time</th><th>Customer</th><th>Items / Details</th><th>Total</th><th>Status</th><th>Update</th></tr></thead><tbody>'+items.map(o=>{
@@ -286,7 +286,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
     if(i.meal)s+=" · "+safe(i.meal);
     return s;
    }).join("<br>");
-   const statuses=["Pending Payment Confirmation","Payment Proof Submitted – Verification Pending","Order Placed","Preparing","Ready","Out for Delivery","Delivered","Completed","Cancelled"];
+   const statuses=["Pending Payment Confirmation","Payment Proof Submitted – Verification Pending","Order Placed","Preparing","Ready","Pickup","Delivered","Completed","Cancelled"];
    return '<tr><td><b>'+safe(o.orderId)+'</b><div class="order-meta">'+safe(o.createdAt||o.createdAtISO||"")+'</div></td><td><b>'+safe(o.name||"")+'</b><div class="order-meta">'+safe(o.phone||"")+'<br>'+safe(o.address||"")+'</div></td><td>'+detail+'</td><td><b>'+money(o.total)+'</b></td><td>'+safe(o.status||"")+'</td><td><select id="st-'+safe(o.orderId)+'">'+statuses.map(s=>'<option '+(s===(o.status||"")?'selected':'')+'>'+s+'</option>').join("")+'</select> <button class="save-status" onclick="window.tifoUpdateStatus(\''+safe(o.orderId)+'\')">Save</button></td></tr>';
   }).join("")+'</tbody></table>';
  }
@@ -295,11 +295,11 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
   if(!items.length)return '<div class="panel empty"><div class="empty-icon">🍱</div><b>No matching food orders</b><p>Filters clear karke ya doosri date select karke dekhein.</p></div>';
   return '<div class="food-order-grid">'+items.map(o=>{
    const st=String(o.status||"Order Placed").toLowerCase();
-   const cls=st.includes("cancel")?"st-cancelled":st.includes("deliver")||st.includes("complete")?"st-delivered":st.includes("ready")?"st-ready":st.includes("out for")?"st-out":st.includes("prepar")?"st-preparing":"st-placed";
+   const cls=st.includes("cancel")?"st-cancelled":st.includes("deliver")||st.includes("complete")?"st-delivered":st.includes("ready")?"st-ready":st.includes("pickup")?"st-pickup":st.includes("prepar")?"st-preparing":"st-placed";
    const itemNames=(o.items||[]).map(i=>safe(i.type||i.name||"Tiffin")).join(" · ")||"Order items";
    const kind=isMonthly(o)?"Monthly Plan":"Daily Tiffin";
    const dt=orderDateValue(o);const time=dt?dt.toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):(o.createdAt||o.createdAtISO||"Time unavailable");
-   return '<article class="food-order-card '+cls+'" data-open-order="'+safe(o.orderId)+'"><div class="food-card-head"><span class="food-card-id">▣ #'+safe(o.orderId||"")+'</span><span class="status-chip '+statusClass(o.status)+'">'+safe(o.status||"Order Placed")+'</span></div><div class="food-card-customer">'+safe(o.name||"Customer")+'</div><div class="food-card-meta">☎ '+safe(o.phone||"Not provided")+'</div><div class="food-card-meta">⌖ '+safe(o.address||"Address not provided")+'</div><span class="food-card-type">🍱 '+kind+'</span><div class="food-card-items">'+itemNames+'</div><div class="food-card-total">'+money(o.total)+'</div><div class="food-card-controls"><div class="food-card-control-row"><input type="text" data-partner-input="'+safe(o.orderId)+'" placeholder="Partner name / mobile" value="'+safe(o.deliveryPartner||"")+'"><button type="button" data-assign-partner="'+safe(o.orderId)+'">Assign Partner</button></div><div class="food-card-control-row status-row"><select data-card-status="'+safe(o.orderId)+'">'+["Order Placed","Preparing","Ready","Out for Delivery","Delivered","Completed","Cancelled"].map(x=>'<option '+(x===(o.status||"Order Placed")?"selected":"")+' value="'+x+'">'+(x==="Order Placed"?"Placed":x)+'</option>').join("")+'</select><button type="button" data-card-save-status="'+safe(o.orderId)+'">Update Status</button></div></div><div class="food-card-bottom"><span>◷ '+safe(time)+'</span><span class="food-card-open">FULL DETAILS ↗</span></div></article>';
+   return '<article class="food-order-card '+cls+'" data-open-order="'+safe(o.orderId)+'"><div class="food-card-head"><span class="food-card-id">▣ #'+safe(o.orderId||"")+'</span><span class="status-chip '+statusClass(o.status)+'">'+safe(o.status||"Order Placed")+'</span></div><div class="food-card-customer">'+safe(o.name||"Customer")+'</div><div class="food-card-meta">☎ '+safe(o.phone||"Not provided")+'</div><div class="food-card-meta">⌖ '+safe(o.address||"Address not provided")+'</div><span class="food-card-type">🍱 '+kind+'</span><div class="food-card-items">'+itemNames+'</div><div class="food-card-total">'+money(o.total)+'</div><div class="food-card-controls"><div class="food-card-control-row"><input type="text" data-partner-input="'+safe(o.orderId)+'" placeholder="Partner name / mobile" value="'+safe(o.deliveryPartner||"")+'"><button type="button" data-assign-partner="'+safe(o.orderId)+'">Assign Partner</button></div><div class="food-card-control-row status-row"><select data-card-status="'+safe(o.orderId)+'">'+["Order Placed","Preparing","Ready","Pickup","Delivered","Completed","Cancelled"].map(x=>'<option '+(x===(o.status||"Order Placed")?"selected":"")+' value="'+x+'">'+(x==="Order Placed"?"Placed":x)+'</option>').join("")+'</select><button type="button" data-card-save-status="'+safe(o.orderId)+'">Update Status</button></div></div><div class="food-card-bottom"><span>◷ '+safe(time)+'</span><span class="food-card-open">FULL DETAILS ↗</span></div></article>';
   }).join("")+'</div>';
  }
  function openOrderDetails(id){
@@ -311,7 +311,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
    const extras=[i.sabzis?"Sabzi: "+i.sabzis.join(", "):"",i.roti?"Roti: "+i.roti:"",i.meal?"Meal: "+i.meal:"",i.description||"",i.weight?i.weight+" kg":"",i.distanceKm?i.distanceKm+" km":""].filter(Boolean).map(safe).join(" · ");
    return '<div class="detail-item"><div style="display:flex;justify-content:space-between;gap:12px"><strong>'+title+'</strong><strong>'+price+'</strong></div><div class="food-card-meta">Qty: '+qty+(extras?" · "+extras:"")+'</div></div>';
   }).join("")||'<div class="detail-item">Item details are not available.</div>';
-  const statuses=["Pending Payment Confirmation","Payment Proof Submitted – Verification Pending","Order Placed","Preparing","Ready","Out for Delivery","Delivered","Completed","Cancelled"];
+  const statuses=["Pending Payment Confirmation","Payment Proof Submitted – Verification Pending","Order Placed","Preparing","Ready","Pickup","Delivered","Completed","Cancelled"];
   const current=o.status||"Order Placed";
   const mapQuery=encodeURIComponent(o.address||"");
   const mapUrl="https://www.google.com/maps/search/?api=1&query="+mapQuery;
@@ -341,7 +341,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
   document.getElementById("foodCountPlaced").textContent=countStatus("Order Placed");
   document.getElementById("foodCountPreparing").textContent=countStatus("Preparing");
   document.getElementById("foodCountReady").textContent=countStatus("Ready");
-  document.getElementById("foodCountOut").textContent=foodOnly.filter(o=>String(o.status||"").toLowerCase().includes("out for")).length;
+  document.getElementById("foodCountOut").textContent=foodOnly.filter(o=>String(o.status||"").toLowerCase().includes("pickup")).length;
   document.getElementById("foodCountDelivered").textContent=countStatus("Delivered");
   document.getElementById("foodCountCancelled").textContent=foodOnly.filter(o=>String(o.status||"").toLowerCase().includes("cancel")).length;
   const visibleFood=filteredFoodOrders();
