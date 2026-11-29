@@ -83,6 +83,14 @@
 @media(max-width:900px){.food-order-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.food-hero{align-items:flex-start;flex-direction:column}.food-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.food-order-grid{grid-template-columns:1fr}.food-filterbar{padding:10px}.food-filterbar input[type=search]{min-width:100%;flex-basis:100%}.food-filterbar select{flex:1;min-width:120px}.food-date-btn{flex:1}.food-kpi b{font-size:20px}}
 
+
+.food-card-controls{display:grid;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid #edf0f2;position:relative;z-index:1}
+.food-card-control-row{display:flex;gap:6px;align-items:center;min-width:0}
+.food-card-control-row input,.food-card-control-row select{height:32px;min-width:0;flex:1;width:1%;border:1px solid #e1e7e3;border-radius:7px;background:#fff;padding:0 8px;font-size:10px;color:#34443a}
+.food-card-control-row button{height:32px;border:0;border-radius:7px;padding:0 10px;background:#e95d35;color:#fff;font-size:10px;font-weight:850;white-space:nowrap;cursor:pointer}
+.food-card-control-row.status-row button{background:#16834b}
+.food-card-control-row button:disabled{opacity:.55;cursor:wait}
+
 </style>
 </head>
 <body>
@@ -273,7 +281,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
    const itemNames=(o.items||[]).map(i=>safe(i.type||i.name||"Tiffin")).join(" · ")||"Order items";
    const kind=isMonthly(o)?"Monthly Plan":"Daily Tiffin";
    const dt=orderDateValue(o);const time=dt?dt.toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):(o.createdAt||o.createdAtISO||"Time unavailable");
-   return '<article class="food-order-card '+cls+'" data-open-order="'+safe(o.orderId)+'"><div class="food-card-head"><span class="food-card-id">▣ #'+safe(o.orderId||"")+'</span><span class="status-chip '+statusClass(o.status)+'">'+safe(o.status||"Order Placed")+'</span></div><div class="food-card-customer">'+safe(o.name||"Customer")+'</div><div class="food-card-meta">☎ '+safe(o.phone||"Not provided")+'</div><div class="food-card-meta">⌖ '+safe(o.address||"Address not provided")+'</div><span class="food-card-type">🍱 '+kind+'</span><div class="food-card-items">'+itemNames+'</div><div class="food-card-total">'+money(o.total)+'</div><div class="food-card-bottom"><span>◷ '+safe(time)+'</span><span class="food-card-open">DETAILS ↗</span></div></article>';
+   return '<article class="food-order-card '+cls+'" data-open-order="'+safe(o.orderId)+'"><div class="food-card-head"><span class="food-card-id">▣ #'+safe(o.orderId||"")+'</span><span class="status-chip '+statusClass(o.status)+'">'+safe(o.status||"Order Placed")+'</span></div><div class="food-card-customer">'+safe(o.name||"Customer")+'</div><div class="food-card-meta">☎ '+safe(o.phone||"Not provided")+'</div><div class="food-card-meta">⌖ '+safe(o.address||"Address not provided")+'</div><span class="food-card-type">🍱 '+kind+'</span><div class="food-card-items">'+itemNames+'</div><div class="food-card-total">'+money(o.total)+'</div><div class="food-card-controls"><div class="food-card-control-row"><input type="text" data-partner-input="'+safe(o.orderId)+'" placeholder="Partner name / mobile" value="'+safe(o.deliveryPartner||"")+'"><button type="button" data-assign-partner="'+safe(o.orderId)+'">Assign Partner</button></div><div class="food-card-control-row status-row"><select data-card-status="'+safe(o.orderId)+'">'+["Order Placed","Preparing","Ready","Out for Delivery","Delivered","Completed","Cancelled"].map(x=>'<option '+(x===(o.status||"Order Placed")?"selected":"")+' value="'+x+'">'+(x==="Order Placed"?"Placed":x)+'</option>').join("")+'</select><button type="button" data-card-save-status="'+safe(o.orderId)+'">Update Status</button></div></div><div class="food-card-bottom"><span>◷ '+safe(time)+'</span><span class="food-card-open">FULL DETAILS ↗</span></div></article>';
   }).join("")+'</div>';
  }
  function openOrderDetails(id){
@@ -331,7 +339,33 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
  document.querySelectorAll("[data-food-date]").forEach(b=>b.addEventListener("click",()=>{foodDateFilter=b.dataset.foodDate;document.getElementById("foodCustomDate").value="";render();}));
  document.getElementById("foodCustomDate").addEventListener("change",()=>{foodDateFilter="all";render();});
 
- document.getElementById("foodOrdersList").addEventListener("click",e=>{const card=e.target.closest("[data-open-order]");if(card)openOrderDetails(card.getAttribute("data-open-order"));});
+ document.getElementById("foodOrdersList").addEventListener("click",async e=>{
+  const assign=e.target.closest("[data-assign-partner]");
+  const update=e.target.closest("[data-card-save-status]");
+  if(assign||update){
+   e.preventDefault();e.stopPropagation();
+   const id=(assign||update).getAttribute(assign?"data-assign-partner":"data-card-save-status");
+   const card=(assign||update).closest(".food-order-card");
+   const btn=assign||update;btn.disabled=true;
+   try{
+    const ref=db.collection("orders").doc(id);
+    if(assign){
+     const partner=card.querySelector("[data-partner-input]").value.trim();
+     if(!partner){alert("Partner ka naam ya mobile number likhein.");btn.disabled=false;return;}
+     await ref.update({deliveryPartner:partner,deliveryPartnerAssignedAt:firebase.firestore.FieldValue.serverTimestamp()});
+     btn.textContent="Assigned ✓";
+    }else{
+     const status=card.querySelector("[data-card-status]").value;
+     await ref.update({status:status,statusUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+     btn.textContent="Updated ✓";
+    }
+   }catch(err){alert("Update nahi hua: "+err.message);}
+   finally{btn.disabled=false;}
+   return;
+  }
+  const card=e.target.closest("[data-open-order]");
+  if(card)openOrderDetails(card.getAttribute("data-open-order"));
+ });
  document.getElementById("closeOrderDetail").addEventListener("click",closeOrderDetails);
  document.getElementById("orderDetailBackdrop").addEventListener("click",e=>{if(e.target.id==="orderDetailBackdrop")closeOrderDetails();});
  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOrderDetails();});
