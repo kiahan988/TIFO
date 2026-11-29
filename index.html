@@ -896,7 +896,7 @@ function updateStructuredAddress(prefix){
  const target=document.getElementById(id);if(target)target.value=parts.join(', ');
  if(prefix==='parcelPickup'||prefix==='parcelDrop')invalidateParcelQuote();
 }
-function onReceiverPinInput(){const pin=(document.getElementById('parcelDropPin')?.value||'').replace(/\D/g,'');if(pin.length===6)openParcelMap('parcelDropAddress','parcelDropStatus');}
+function onReceiverPinInput(){delete tifoLocations.parcelDropAddress;const pin=(document.getElementById('parcelDropPin')?.value||'').replace(/\D/g,'');if(pin.length===6)openParcelMap('parcelDropAddress','parcelDropStatus');}
 function requireCurrentLocation(addressId,statusId,label){
  const status=document.getElementById(statusId);
  if(tifoLocations[addressId] && Number.isFinite(tifoLocations[addressId].lat) && Number.isFinite(tifoLocations[addressId].lon)) return true;
