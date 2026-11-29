@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#171b18">
+<meta name="description" content="TIFO Admin Dashboard – Manage orders and delivery.">
+<link rel="manifest" href="/TIFO/admin-manifest.json">
+<link rel="icon" type="image/svg+xml" href="/TIFO/tifo-icon.svg">
+<link rel="apple-touch-icon" href="/TIFO/tifo-icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TIFO Admin">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>TIFO Admin Dashboard</title>
 <style>
 :root{--bg:#f5f6f4;--panel:#fff;--ink:#202620;--muted:#778078;--line:#e8ece7;--green:#16834b;--green2:#e9f6ee;--orange:#ed5a2a;--dark:#171d19;--shadow:0 8px 28px rgba(23,35,27,.06)}
@@ -439,6 +447,12 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
  document.getElementById("logoutBtn").addEventListener("click",async()=>{if(unsubscribe)unsubscribe();await auth.signOut();allOrders=[];setState("SIGNED OUT");gate.style.display="grid";});
  auth.onAuthStateChanged(user=>{if(user)startAdmin(user);else{gate.style.display="grid";setState("SIGNED OUT");}});
 })();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load",()=>navigator.serviceWorker.register("/TIFO/sw.js",{scope:"/TIFO/"}).catch(err=>console.warn("TIFO admin install support:",err)));
+}
 </script>
 </body>
 </html>
