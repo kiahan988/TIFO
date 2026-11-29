@@ -91,6 +91,7 @@
 .food-card-control-row.status-row button{background:#16834b}
 .food-card-control-row button:disabled{opacity:.55;cursor:wait}
 
+.food-card-control-row input{appearance:none;border:1px solid #dfe6e1;border-radius:8px;background:#fff;padding:0 10px;height:36px;font-size:11px;color:#34443a}.food-card-control-row input:focus,.food-card-control-row select:focus{outline:2px solid #f7c8b9;border-color:#e95d35}.food-card-control-row button{height:36px;border-radius:8px;min-width:112px}.food-card-control-row.partner-row button{background:#e95d35}
 </style>
 </head>
 <body>
@@ -363,6 +364,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
    finally{btn.disabled=false;}
    return;
   }
+  if(e.target.closest(".food-card-controls")||e.target.closest("button")||e.target.closest("input")||e.target.closest("select")){e.stopPropagation();return;}
   const card=e.target.closest("[data-open-order]");
   if(card)openOrderDetails(card.getAttribute("data-open-order"));
  });
