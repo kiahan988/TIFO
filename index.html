@@ -1292,7 +1292,8 @@ function trackSpecificOrder(orderId){
 function renderMyOrders(){
  const root=document.getElementById("myOrdersList");
  if(!root)return;
- const list=[...orders].sort((a,b)=>String(b.createdAtISO||b.createdAt||"").localeCompare(String(a.createdAtISO||a.createdAt||"")));
+ const orderTime=o=>{const v=o.createdAtISO||o.createdAt||o.timestamp||o.createdAtMs;if(v&&typeof v.toDate==="function")return v.toDate().getTime();if(v&&typeof v.seconds==="number")return v.seconds*1000;if(typeof v==="number")return v;const parsed=Date.parse(v||"");if(Number.isFinite(parsed))return parsed;const digits=String(o.orderId||"").match(/(\\d{10,})/);return digits?Number(digits[1]):0;};
+ const list=[...orders].sort((a,b)=>orderTime(b)-orderTime(a));
  if(!list.length){root.innerHTML='<div class="notice">Abhi aapka koi order nahi hai. Order place karne ke baad yahan automatically dikh jayega.</div>';return;}
  root.innerHTML=list.map(o=>`<button type="button" class="cart-item" style="display:block;width:100%;text-align:left;margin:10px 0;cursor:pointer;color:inherit" onclick="trackSpecificOrder('${escapeHTML(o.orderId)}')"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Order #${escapeHTML(o.orderId)}</b><span class="badge ${getTifoStatusClass(o.status)}">${escapeHTML(o.status||"Order Placed")}</span></div><p class="muted" style="margin:7px 0">${escapeHTML(o.createdAt||"")} · ${(o.items||[]).length} item(s)</p><div class="rowline"><b>Total</b><b class="price">${money(o.total)}</b></div><small style="color:var(--green)">Tap to view tracking details →</small></button>`).join("");
 }
