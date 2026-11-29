@@ -1,0 +1,20 @@
+{
+  "id": "/TIFO/",
+  "name": "TIFO – Ghar Jaisa Khana",
+  "short_name": "TIFO",
+  "description": "Fresh homemade food and quick delivery",
+  "start_url": "/TIFO/",
+  "scope": "/TIFO/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf3",
+  "theme_color": "#ed3e13",
+  "icons": [
+    {
+      "src": "/TIFO/tifo-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
