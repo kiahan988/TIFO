@@ -101,6 +101,14 @@
 .status-chip.st-pickup,.status-pickup,.status-out-for-delivery{background:#ffedda!important;color:#98602b!important;border:1px solid #f5d2a7!important}
 .status-chip.st-delivered,.status-delivered,.status-completed{background:#d9f5e3!important;color:#176b3b!important;border:1px solid #a9e3bd!important}
 
+
+/* Requested status palette: Blue, Violet, Yellow, Pink, Green */
+.status-chip.placed,.status-placed{background:#dcecff!important;color:#205b9c!important;border:1px solid #b6d5fb!important}
+.status-chip.preparing,.status-preparing{background:#eee2ff!important;color:#7041a6!important;border:1px solid #d7baf8!important}
+.status-chip.ready,.status-ready{background:#fff2b8!important;color:#765b00!important;border:1px solid #f3dc79!important}
+.status-chip.pickup,.status-pickup{background:#ffe0eb!important;color:#a33c68!important;border:1px solid #f6b9d0!important}
+.status-chip.delivered,.status-delivered,.status-completed{background:#d9f5e3!important;color:#176b3b!important;border:1px solid #a9e3bd!important}
+
 </style>
 </head>
 <body>
@@ -266,7 +274,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
    return true;
   });
  }
- function statusClass(s){const x=String(s||"").toLowerCase();if(x.includes("cancel"))return "cancelled";if(x.includes("complete")||x.includes("paid"))return "completed";if(x.includes("ready"))return "ready";if(x.includes("prepar")||x.includes("delivery"))return "preparing";if(x.includes("pending"))return "pending";return "pending";}
+ function statusClass(s){const x=String(s||"").toLowerCase();if(x.includes("cancel"))return "cancelled";if(x.includes("deliver")||x.includes("complete"))return "delivered";if(x.includes("pickup")||x.includes("out for"))return "pickup";if(x.includes("ready"))return "ready";if(x.includes("prepar"))return "preparing";if(x.includes("placed"))return "placed";if(x.includes("pending"))return "pending";return "placed";}
  function tableHtml(items){
   if(!items.length)return '<div class="empty"><b>Abhi koi order nahi hai</b><p>Naye customer orders yahan automatically dikhenge.</p></div>';
   return '<table class="order-table"><thead><tr><th>Order / Time</th><th>Customer</th><th>Items / Details</th><th>Total</th><th>Status</th><th>Update</th></tr></thead><tbody>'+items.map(o=>{
