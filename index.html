@@ -476,9 +476,14 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
 </section>
 
 <section class="page" id="track">
- <h1>Track Your Order</h1>
+ <h1>My Orders & Tracking</h1>
  <div class="panel">
-  <p class="muted">Apna Order ID ya registered mobile number enter karein. Orders isi browser/device par save hote hain.</p>
+  <h3 style="margin-top:0">My Orders</h3>
+  <p class="muted">Aapke is device/account se kiye gaye orders yahan automatically dikhenge. Status admin update karte hi refresh hoga.</p>
+  <div id="myOrdersList"><div class="notice">Aapke orders load ho rahe hain...</div></div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <p class="muted">Agar zarurat ho to Order ID ya mobile number se bhi order dhoondh sakte hain.</p>
   <label>Order ID / Mobile Number</label>
   <input id="trackInput" placeholder="Example: TIFO123456">
   <button class="btn" style="width:100%;margin-top:12px" onclick="trackOrder()">Find My Order</button>
@@ -644,7 +649,9 @@ async function syncOrderToFirebase(order){
  if(!tifoDb || !tifoAuth){toast("Firebase connect nahi hua. Order is device par save hai.");return false;}
  try{
   if(!tifoAuth.currentUser) await tifoAuth.signInAnonymously();
-  const safeOrder={...order};
+  const customerUid=tifoAuth.currentUser.uid;
+  order.customerUid=customerUid;
+  const safeOrder={...order,customerUid};
   safeOrder.items=(order.items||[]).map(item=>{
    const safeItem={...item};
    delete safeItem.parcelPhoto;
@@ -652,8 +659,10 @@ async function syncOrderToFirebase(order){
   });
   delete safeOrder.paymentProof;
   safeOrder.source="TIFO Website";
-  safeOrder.createdAtISO=new Date().toISOString();
+  safeOrder.createdAtISO=order.createdAtISO||new Date().toISOString();
   await tifoDb.collection("orders").doc(String(order.orderId)).set(safeOrder,{merge:true});
+  saveOrders();
+  renderMyOrders();
   return true;
  }catch(error){
   console.error("Firebase order sync failed:",error);
@@ -1254,8 +1263,52 @@ function trackOrder(){
  }).join("");
 }
 
+function trackSpecificOrder(orderId){
+ const input=document.getElementById("trackInput");
+ if(input)input.value=String(orderId||"");
+ openPage("track");
+ trackOrder();
+}
+
+function renderMyOrders(){
+ const root=document.getElementById("myOrdersList");
+ if(!root)return;
+ const list=[...orders].sort((a,b)=>String(b.createdAtISO||b.createdAt||"").localeCompare(String(a.createdAtISO||a.createdAt||"")));
+ if(!list.length){root.innerHTML='<div class="notice">Abhi aapka koi order nahi hai. Order place karne ke baad yahan automatically dikh jayega.</div>';return;}
+ root.innerHTML=list.map(o=>`<button type="button" class="cart-item" style="display:block;width:100%;text-align:left;margin:10px 0;cursor:pointer;color:inherit" onclick="trackSpecificOrder('${escapeHTML(o.orderId)}')"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Order #${escapeHTML(o.orderId)}</b><span class="badge">${escapeHTML(o.status||"Order Placed")}</span></div><p class="muted" style="margin:7px 0">${escapeHTML(o.createdAt||"")} · ${(o.items||[]).length} item(s)</p><div class="rowline"><b>Total</b><b class="price">${money(o.total)}</b></div><small style="color:var(--green)">Tap to view tracking details →</small></button>`).join("");
+}
+
+let customerOrdersUnsubscribe=null;
+function listenToCustomerOrders(){
+ if(!tifoAuth||!tifoDb)return;
+ tifoAuth.onAuthStateChanged(async user=>{
+  try{
+   if(!user){await tifoAuth.signInAnonymously();return;}
+   if(customerOrdersUnsubscribe)customerOrdersUnsubscribe();
+   customerOrdersUnsubscribe=tifoDb.collection("orders").where("customerUid","==",user.uid).onSnapshot(snapshot=>{
+    snapshot.docChanges().forEach(change=>{
+     const remote={...change.doc.data()};
+     const index=orders.findIndex(o=>String(o.orderId)===String(remote.orderId||change.doc.id));
+     if(index>=0)orders[index]={...orders[index],...remote};
+     else orders.unshift(remote);
+    });
+    saveOrders();
+    renderMyOrders();
+    const trackInput=document.getElementById("trackInput");
+    if(trackInput&&trackInput.value.trim())trackOrder();
+   },error=>{
+    console.error("My Orders listener:",error);
+    const root=document.getElementById("myOrdersList");
+    if(root)root.innerHTML='<div class="notice">Online order tracking abhi connect nahi hua. Firebase Firestore rules mein customer ko apne order padhne ki permission deni hogi.</div>';
+   });
+  }catch(error){console.error("Customer auth:",error);}
+ });
+}
+
 updateCartCount();
 updateDailyTotal();
+renderMyOrders();
+listenToCustomerOrders();
 </script>
 </body>
 </html>

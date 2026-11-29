@@ -154,10 +154,11 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
    gate.style.display="none";setState("LIVE");
    document.getElementById("adminNotice").innerHTML="<strong>Connected:</strong> Firebase live orders enabled. Payment screenshots/UPI payments ko manually verify karein.";
    if(unsubscribe)unsubscribe();
+   let initialOrdersSnapshotLoaded=false;
    unsubscribe=db.collection("orders").onSnapshot(snap=>{
-    const ids=new Set(snap.docs.map(doc=>doc.id));
-    const added=knownOrderIds.size>0&&Array.from(ids).some(id=>!knownOrderIds.has(id));
-    knownOrderIds=ids;
+    const added=initialOrdersSnapshotLoaded&&snap.docChanges().some(change=>change.type==="added");
+    initialOrdersSnapshotLoaded=true;
+    knownOrderIds=new Set(snap.docs.map(doc=>doc.id));
     allOrders=snap.docs.map(doc=>doc.data()).sort((a,b)=>String(b.createdAtISO||b.createdAt||"").localeCompare(String(a.createdAtISO||a.createdAt||"")));
     render();if(added)playNewOrderBuzzer();
    },e=>{setState("ERROR");document.getElementById("adminNotice").textContent="Orders load nahi hue: "+e.message;});
