@@ -1189,7 +1189,7 @@ function renderPayment(){
  </div>`;
 }
 
-async function confirmCODOrder(orderId){
+async async function confirmCODOrder(orderId){
  const ord=orders.find(o=>o.orderId===orderId);
  if(!ord||!isCODAllowed(ord)){toast("Is order ke liye COD available nahi hai.");return;}
  ord.paymentMethod="Cash on Delivery";
