@@ -346,7 +346,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
   if(user.uid!==ADMIN_UID||user.email!==ADMIN_EMAIL){await auth.signOut();gate.style.display="grid";showError("Is account ko TIFO Admin permission nahi hai.");return;}
   try{
    gate.style.display="none";setState("LIVE");
-   document.getElementById("adminNotice").innerHTML="<strong>Connected:</strong> Firebase live orders enabled. Payment screenshots/UPI payments ko manually verify karein.";
+   document.getElementById("adminNotice").innerHTML="<strong>Firebase: LIVE</strong> — naye orders dashboard par aa rahe hain. UPI payment ko bank/UPI app mein confirm karne ke baad hi paid mark karein.";
    if(unsubscribe)unsubscribe();
    let initialOrdersSnapshotLoaded=false;
    unsubscribe=db.collection("orders").onSnapshot(snap=>{
