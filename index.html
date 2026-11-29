@@ -942,6 +942,7 @@ function readCompressedImage(file,maxSize=900,quality=0.62){return new Promise((
 async function previewParcelPhoto(input){invalidateParcelQuote();const box=document.getElementById("parcelPhotoPreview");parcelPhotoData=null;box.style.display="none";if(!input.files||!input.files[0])return;try{parcelPhotoData=await readCompressedImage(input.files[0]);box.innerHTML='<img src="'+parcelPhotoData+'" style="max-width:180px;max-height:180px;object-fit:cover;border-radius:12px"><p class="muted">Parcel photo attach ho gayi.</p>';box.style.display="block";}catch(e){input.value="";toast(e.message);}}
 async function handlePaymentProof(input){paymentProofData=null;const status=document.getElementById("paymentProofStatus"),options=document.getElementById("afterPaymentOptions");options.style.display="none";if(!input.files||!input.files[0])return;try{paymentProofData=await readCompressedImage(input.files[0],1400,0.78);status.textContent="Payment screenshot upload ho gaya. Ab neeche ke options khul gaye hain.";options.style.display="grid";}catch(e){input.value="";status.textContent=e.message;}}
 async function calculateParcelFare(){
+ updateStructuredAddress("parcelPickup");updateStructuredAddress("parcelDrop");
  const senderName=document.getElementById("parcelSenderName").value.trim();
  const senderPhone=getPhone("parcelSenderPhone");
  const pickup=document.getElementById("parcelPickupAddress").value.trim();
@@ -954,6 +955,8 @@ async function calculateParcelFare(){
  const addButton=document.getElementById("addParcelButton");
  parcelQuote=null; addButton.style.display="none"; result.style.display="block";
  if(!validDetails(senderName,senderPhone,pickup)||!validDetails(receiverName,receiverPhone,drop))return;
+ const required=["House","Area","Landmark","City","Pin"];
+ for(const prefix of ["parcelPickup","parcelDrop"]){if(!required.every(k=>document.getElementById(prefix+k)?.value.trim())||!/^[0-9]{6}$/.test(document.getElementById(prefix+"Pin").value.trim())){toast("Pickup aur receiver dono ke house, area, landmark, city aur 6-digit PIN code poore bharein.");return;}}
  if(!requireCurrentLocation("parcelPickupAddress","parcelPickupStatus","pickup"))return;
  if(!requireCurrentLocation("parcelDropAddress","parcelDropStatus","receiver"))return;
  if(!Number.isFinite(weight)||weight<=0){toast("Parcel ka sahi weight enter karein.");return;}
@@ -1040,6 +1043,7 @@ function changeQty(type,amount){
 }
 
 function addDailyToCart(){
+ updateStructuredAddress("daily");
  const sabzis=selectedSabzis();
  if(sabzis.length!==2){toast("Please exactly 2 sabzi select karein.");return;}
  const name=document.getElementById("dailyName").value.trim();
@@ -1047,6 +1051,7 @@ function addDailyToCart(){
  const address=document.getElementById("dailyAddress").value.trim();
  const meal=document.getElementById("dailyMeal").value;
  if(!validDetails(name,phone,address))return;
+ if(!["House","Area","Landmark","City","Pin"].every(k=>document.getElementById("daily"+k)?.value.trim())||!/^[0-9]{6}$/.test(document.getElementById("dailyPin").value.trim())){toast("House, area, landmark, city aur 6-digit PIN code poora bharein.");return;}
  if(!requireCurrentLocation("dailyAddress","dailyLocationStatus","pickup"))return;
  const roti=document.querySelector('input[name="roti"]:checked').value;
  const total=150+(butterQty*15)+(waterQty*20);
@@ -1068,12 +1073,14 @@ function choosePlan(plan){
 }
 
 function addMonthlyToCart(){
+ updateStructuredAddress("monthly");
  const name=document.getElementById("monthlyName").value.trim();
  const phone=getPhone("monthlyPhone");
  const address=document.getElementById("monthlyAddress").value.trim();
  const start=document.getElementById("monthlyStart").value;
  const meal=document.getElementById("monthlyMeal").value;
  if(!validDetails(name,phone,address))return;
+ if(!["House","Area","Landmark","City","Pin"].every(k=>document.getElementById("monthly"+k)?.value.trim())||!/^[0-9]{6}$/.test(document.getElementById("monthlyPin").value.trim())){toast("House, area, landmark, city aur 6-digit PIN code poora bharein.");return;}
  if(!requireCurrentLocation("monthlyAddress","monthlyLocationStatus","delivery"))return;
  if(!start){toast("Please plan start date choose karein.");return;}
  const total=selectedPlan==="Classic"?12000:13800;
