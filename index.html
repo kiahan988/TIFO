@@ -222,6 +222,14 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
 .map-picker-actions button{flex:1}
 .map-picker-hint{font-size:12px;color:var(--muted);margin:8px 0 0}
 @media(max-width:480px){.map-picker-box{padding:10px}.map-picker-actions{flex-direction:column}#parcelMap{height:48vh}}
+
+/* TIFO in-app Help Chat */
+.help-fab{position:fixed;right:18px;bottom:92px;z-index:80;border:0;border-radius:999px;background:#ed3e13;color:#fff;padding:14px 18px;font-weight:800;box-shadow:0 8px 24px #211c1833}
+.help-chat{position:fixed;right:16px;bottom:154px;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100vh - 190px));z-index:81;background:#fff;border:1px solid #eee2d3;border-radius:18px;box-shadow:0 16px 50px #211c1833;display:none;overflow:hidden;flex-direction:column}
+.help-chat.open{display:flex}.help-head{background:#ed3e13;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}.help-head button{background:transparent;color:#fff;border:0;font-size:24px}.help-sub{font-size:12px;opacity:.9;margin-top:3px}
+.help-messages{padding:14px;flex:1;overflow:auto;background:#fffaf3;display:flex;flex-direction:column;gap:9px}.help-msg{max-width:86%;padding:10px 12px;border-radius:13px;background:#fff;border:1px solid #eee2d3;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.help-msg.mine{align-self:flex-end;background:#ffede5;border-color:#ffd2c1}.help-time{font-size:10px;color:#766e66;margin-top:4px}
+.help-compose{display:flex;gap:8px;padding:10px;border-top:1px solid #eee2d3}.help-compose input{min-width:0;flex:1;border:1px solid #eee2d3;border-radius:11px;padding:11px}.help-compose button{border:0;border-radius:11px;background:#078345;color:#fff;font-weight:800;padding:0 15px}
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -509,7 +517,7 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
 <footer>
  <b>TIFO – Ghar Jaisa Khana</b><br>
  Fresh homemade food, made with care.<br><br>
- Support: <a href="https://wa.me/917599041129" style="color:#ed3e13">WhatsApp 7599044129</a>
+ Customer Help: Chat with TIFO support directly on this website.
 </footer>
 
 <div class="bottom-nav">
@@ -520,6 +528,12 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
  <button data-page="cart" onclick="openPage('cart')"><span>🛒</span>Cart</button>
  <button data-page="track" onclick="openPage('track')"><span>📦</span>Track</button>
 </div>
+<button class="help-fab" id="helpFab" type="button" onclick="toggleTifoHelp()">💬 Help</button>
+<section class="help-chat" id="helpChat" aria-label="TIFO customer help chat">
+ <div class="help-head"><div><b>💬 TIFO Help</b><div class="help-sub">Yahin apna sawal bhejein</div></div><button type="button" aria-label="Close chat" onclick="toggleTifoHelp(false)">×</button></div>
+ <div class="help-messages" id="helpMessagesView"><div class="help-msg">Namaste! TIFO Help mein swagat hai. Aap kya poochna chahte hain?</div></div>
+ <form class="help-compose" id="helpChatForm"><input id="helpChatInput" maxlength="1000" placeholder="Apna message likhein..." autocomplete="off" required><button type="submit">Send</button></form>
+</section>
 <div class="toast" id="toast"></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -1307,6 +1321,49 @@ function renderMyOrders(){
  root.innerHTML=list.map(o=>`<button type="button" class="cart-item" style="display:block;width:100%;text-align:left;margin:10px 0;cursor:pointer;color:inherit" onclick="trackSpecificOrder('${escapeHTML(o.orderId)}')"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Order #${escapeHTML(o.orderId)}</b><span class="badge ${getTifoStatusClass(o.status)}">${escapeHTML(o.status||"Order Placed")}</span></div><p class="muted" style="margin:7px 0">${escapeHTML(o.createdAt||"")} · ${(o.items||[]).length} item(s)</p><div class="rowline"><b>Total</b><b class="price">${money(o.total)}</b></div><small style="color:var(--green)">Tap to view tracking details →</small></button>`).join("");
 }
 
+
+/* TIFO private in-app customer/admin support chat */
+let tifoHelpUser=null,tifoHelpUnsub=null,tifoHelpMessages=[];
+function toggleTifoHelp(force){
+ const panel=document.getElementById("helpChat");if(!panel)return;
+ const open=typeof force==="boolean"?force:!panel.classList.contains("open");
+ panel.classList.toggle("open",open);
+ if(open){document.getElementById("helpChatInput")?.focus();renderTifoHelpMessages();}
+}
+function renderTifoHelpMessages(){
+ const box=document.getElementById("helpMessagesView");if(!box)return;
+ if(!tifoHelpUser){box.innerHTML='<div class="help-msg">Chat connect ho raha hai. Kripya kuch pal rukhein.</div>';return;}
+ if(!tifoHelpMessages.length){box.innerHTML='<div class="help-msg">Namaste! Apna sawal yahan bhejein. TIFO team yahin reply karegi.</div>';return;}
+ box.innerHTML=tifoHelpMessages.map(m=>{
+  const mine=m.senderUid===tifoHelpUser.uid;
+  const stamp=m.createdAt&&m.createdAt.toDate?m.createdAt.toDate().toLocaleString("en-IN"):"";
+  return '<div class="help-msg '+(mine?'mine':'')+'">'+escapeHTML(String(m.text||""))+'<div class="help-time">'+(mine?'You':'TIFO Support')+(stamp?' · '+escapeHTML(stamp):'')+'</div></div>';
+ }).join("");
+ box.scrollTop=box.scrollHeight;
+}
+function startTifoHelpChat(user){
+ tifoHelpUser=user;
+ if(tifoHelpUnsub){tifoHelpUnsub();tifoHelpUnsub=null;}
+ if(!tifoDb||!user)return;
+ tifoHelpUnsub=tifoDb.collection("supportMessages").where("customerUid","==",user.uid).onSnapshot(snap=>{
+  tifoHelpMessages=snap.docs.map(d=>d.data()).sort((a,b)=>{
+   const ta=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0;
+   const tb=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;return ta-tb;
+  });
+  renderTifoHelpMessages();
+ },err=>{console.error("TIFO help chat:",err);const box=document.getElementById("helpMessagesView");if(box)box.innerHTML='<div class="help-msg">Chat abhi connect nahi hua. Firebase Firestore rules mein supportMessages permission enable karni hogi.</div>';});
+}
+document.getElementById("helpChatForm")?.addEventListener("submit",async e=>{
+ e.preventDefault();const input=document.getElementById("helpChatInput"),message=input.value.trim();
+ if(!message)return;if(!tifoHelpUser||!tifoDb){toast("Chat abhi connect nahi hua. Page refresh karke try karein.");return;}
+ input.disabled=true;
+ try{
+  await tifoDb.collection("supportMessages").add({customerUid:tifoHelpUser.uid,senderUid:tifoHelpUser.uid,senderRole:"customer",text:message,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  input.value="";
+ }catch(err){console.error("Help message send:",err);toast("Message nahi gaya. Firebase rules check karein.");}
+ finally{input.disabled=false;input.focus();}
+});
+
 let customerOrdersUnsubscribe=null;
 function setCustomerAuthStatus(message){const el=document.getElementById("customerAuthStatus");if(el)el.textContent=message;}
 function listenToCustomerOrders(){
@@ -1314,6 +1371,7 @@ function listenToCustomerOrders(){
  tifoAuth.onAuthStateChanged(user=>{
   if(customerOrdersUnsubscribe){customerOrdersUnsubscribe();customerOrdersUnsubscribe=null;}
   if(!user){
+   tifoHelpUser=null;
    setCustomerAuthStatus("Customer session ban raha hai...");
    tifoAuth.signInAnonymously().catch(error=>{
     console.error("Anonymous customer session:",error);
@@ -1322,6 +1380,7 @@ function listenToCustomerOrders(){
    return;
   }
   setCustomerAuthStatus("Connected. Aapke orders yahan live update honge.");
+  startTifoHelpChat(user);
   customerOrdersUnsubscribe=tifoDb.collection("orders").where("customerUid","==",user.uid).onSnapshot(snapshot=>{
    snapshot.docChanges().forEach(change=>{
     const remote={...change.doc.data()};
