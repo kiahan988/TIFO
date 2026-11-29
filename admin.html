@@ -20,6 +20,22 @@
 .login-card button{width:100%;margin-top:18px}.login-card .reset-btn{margin-top:10px;background:#eef6f0;color:#176b3e;border:1px solid #cfe5d5}.login-error{color:#b42318;font-size:12px;min-height:18px;margin-top:10px}
 .order-table{width:100%;border-collapse:collapse;min-width:760px}.order-table td,.order-table th{padding:10px;border-bottom:1px solid var(--line);font-size:11px;text-align:left;vertical-align:top}.order-table select{padding:7px;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:11px}.save-status{padding:7px 9px;font-size:10px}.order-meta{color:var(--muted);line-height:1.5;margin-top:4px}
 @media(max-width:620px){.login-card{padding:21px}}
+
+/* Gram-style order cards */
+.food-order-grid{display:grid;grid-template-columns:repeat(3,minmax(250px,1fr));gap:14px;margin-top:14px}
+.food-order-card{background:#fff;border:1px solid #e5e9ed;border-left:4px solid #3484e8;border-radius:14px;padding:15px;box-shadow:0 4px 16px rgba(20,40,60,.045);cursor:pointer;transition:transform .15s,box-shadow .15s;min-width:0}
+.food-order-card:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(20,40,60,.09)}
+.food-order-card.st-placed{border-left-color:#3983e8}.food-order-card.st-preparing{border-left-color:#8b5bd6}.food-order-card.st-ready{border-left-color:#ed9a25}.food-order-card.st-delivered,.food-order-card.st-completed{border-left-color:#15965a}.food-order-card.st-cancelled{border-left-color:#dc4545}
+.food-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.food-card-id{font-size:14px;font-weight:850;color:#202b36}.food-card-customer{font-size:12px;font-weight:750;margin-top:11px}.food-card-meta{font-size:11px;color:#77818b;line-height:1.55;margin-top:3px;overflow-wrap:anywhere}.food-card-total{font-size:15px;font-weight:850;color:#16834b;margin-top:10px}.food-card-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #edf0f2;margin-top:12px;padding-top:10px;font-size:10px;color:#77818b}.food-card-open{font-size:10px;color:#e45c32;font-weight:800}
+.order-detail-backdrop{position:fixed;inset:0;background:rgba(22,30,26,.48);z-index:150;display:none;align-items:center;justify-content:center;padding:18px}
+.order-detail-backdrop.open{display:flex}.order-detail-modal{width:min(760px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 20px 70px #0003}
+.order-detail-head{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px;border-bottom:1px solid #edf0f2;position:sticky;top:0;background:#fff;z-index:2}
+.order-detail-head h2{margin:0;font-size:18px}.order-detail-head p{margin:5px 0 0;color:#77818b;font-size:11px}
+.order-detail-close{border:1px solid #e3e7ea;background:#fff;border-radius:9px;padding:6px 10px;font-size:18px}
+.order-detail-body{padding:18px 20px;display:grid;gap:13px}.detail-box{border:1px solid #e8ecef;border-radius:12px;padding:13px}.detail-box h4{margin:0 0 10px;font-size:11px;color:#65717d;letter-spacing:.5px}.detail-line{display:flex;justify-content:space-between;gap:15px;font-size:12px;padding:5px 0}.detail-line span:first-child{color:#77818b}.detail-line strong{text-align:right;overflow-wrap:anywhere}.detail-items{display:grid;gap:9px}.detail-item{background:#f8f9fa;border-radius:9px;padding:11px;font-size:12px}.detail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.detail-actions select{border:1px solid #dfe5e9;border-radius:9px;padding:10px;background:#fff;flex:1;min-width:190px;font-size:12px}.detail-map{display:inline-block;text-decoration:none;border:1px solid #f0a28a;color:#d95732;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:800}
+@media(max-width:1100px){.food-order-grid{grid-template-columns:repeat(2,minmax(230px,1fr))}}
+@media(max-width:620px){.food-order-grid{grid-template-columns:1fr}.order-detail-backdrop{padding:8px}.order-detail-modal{max-height:94vh}.order-detail-body{padding:13px}.order-detail-head{padding:14px}}
+
 </style>
 </head>
 <body>
@@ -48,7 +64,13 @@
 </aside>
 <main class="main">
  <header class="topbar"><div><div class="crumb">TIFO / <span id="crumb">Overview</span></div><h1 id="title">Dashboard Overview</h1></div><div class="top-right"><button class="buzzer-btn" id="buzzerBtn" type="button">🔔 Sound ON / Test</button><span class="preview" id="connectionState">CONNECTING</span><button class="logout-btn" id="logoutBtn" type="button">Logout</button><div class="avatar">A</div></div></header>
- <div class="order-alert" id="orderAlert" role="alert">🔔 New TIFO order received!</div><div class="notice" id="adminNotice"><strong>Secure Admin:</strong> Login ke baad live Firebase orders yahan load honge. UPI proof ka manual verification zaroori hai.</div>
+ <div class="order-alert" id="orderAlert" role="alert">🔔 New TIFO order received!</div>
+<div class="order-detail-backdrop" id="orderDetailBackdrop" role="dialog" aria-modal="true" aria-labelledby="orderDetailTitle">
+ <div class="order-detail-modal">
+  <div class="order-detail-head"><div><h2 id="orderDetailTitle">Order details</h2><p id="orderDetailSubtitle">Customer and payment information</p></div><button type="button" class="order-detail-close" id="closeOrderDetail" aria-label="Close">×</button></div>
+  <div class="order-detail-body" id="orderDetailBody"></div>
+ </div>
+</div><div class="notice" id="adminNotice"><strong>Secure Admin:</strong> Login ke baad live Firebase orders yahan load honge. UPI proof ka manual verification zaroori hai.</div>
  <section class="page active" id="overview">
   <div class="welcome"><div><h2>Good day, Admin 👋</h2><p>Yahan se TIFO ke orders aur operations manage honge.</p></div><span class="date">Orders yahan live update honge</span></div>
   <div class="stats">
@@ -149,6 +171,41 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
    return '<tr><td><b>'+safe(o.orderId)+'</b><div class="order-meta">'+safe(o.createdAt||o.createdAtISO||"")+'</div></td><td><b>'+safe(o.name||"")+'</b><div class="order-meta">'+safe(o.phone||"")+'<br>'+safe(o.address||"")+'</div></td><td>'+detail+'</td><td><b>'+money(o.total)+'</b></td><td>'+safe(o.status||"")+'</td><td><select id="st-'+safe(o.orderId)+'">'+statuses.map(s=>'<option '+(s===(o.status||"")?'selected':'')+'>'+s+'</option>').join("")+'</select> <button class="save-status" onclick="window.tifoUpdateStatus(\''+safe(o.orderId)+'\')">Save</button></td></tr>';
   }).join("")+'</tbody></table>';
  }
+
+ function foodCardsHtml(items){
+  if(!items.length)return '<div class="empty"><b>Abhi koi order nahi hai</b><p>Naye customer orders yahan automatically dikhenge.</p></div>';
+  return '<div class="food-order-grid">'+items.map(o=>{
+   const st=String(o.status||"Order Placed").toLowerCase();
+   const cls=st.includes("cancel")?"st-cancelled":st.includes("deliver")||st.includes("complete")?"st-delivered":st.includes("ready")?"st-ready":st.includes("prepar")||st.includes("out for")?"st-preparing":"st-placed";
+   const itemNames=(o.items||[]).map(i=>safe(i.type||i.name||"Tiffin")).join(", ")||"Order items";
+   const kind=isMonthly(o)?"Monthly Plan":"Daily Tiffin";
+   return '<article class="food-order-card '+cls+'" data-open-order="'+safe(o.orderId)+'"><div class="food-card-head"><span class="food-card-id">▣ #'+safe(o.orderId||"")+'</span><span class="status-chip '+statusClass(o.status)+'">'+safe(o.status||"Order Placed")+'</span></div><div class="food-card-customer">'+safe(o.name||"Customer")+'</div><div class="food-card-meta">'+safe(o.phone||"")+'<br>'+safe(o.address||"")+'</div><div class="food-card-meta" style="margin-top:9px">🍱 '+kind+' · '+itemNames+'</div><div class="food-card-total">'+money(o.total)+'</div><div class="food-card-bottom"><span>◷ '+safe(o.createdAt||o.createdAtISO||"Order time unavailable")+'</span><span class="food-card-open">VIEW DETAILS →</span></div></article>';
+  }).join("")+'</div>';
+ }
+ function openOrderDetails(id){
+  const o=allOrders.find(x=>String(x.orderId)===String(id));if(!o)return;
+  const items=(o.items||[]).map(i=>{
+   const title=safe(i.type||i.name||"Item");
+   const qty=Number(i.qty||i.quantity||1);
+   const price=money(i.price||i.total||0);
+   const extras=[i.sabzis?"Sabzi: "+i.sabzis.join(", "):"",i.roti?"Roti: "+i.roti:"",i.meal?"Meal: "+i.meal:"",i.description||"",i.weight?i.weight+" kg":"",i.distanceKm?i.distanceKm+" km":""].filter(Boolean).map(safe).join(" · ");
+   return '<div class="detail-item"><div style="display:flex;justify-content:space-between;gap:12px"><strong>'+title+'</strong><strong>'+price+'</strong></div><div class="food-card-meta">Qty: '+qty+(extras?" · "+extras:"")+'</div></div>';
+  }).join("")||'<div class="detail-item">Item details are not available.</div>';
+  const statuses=["Pending Payment Confirmation","Payment Proof Submitted – Verification Pending","Order Placed","Preparing","Ready","Out for Delivery","Delivered","Completed","Cancelled"];
+  const current=o.status||"Order Placed";
+  const mapQuery=encodeURIComponent(o.address||"");
+  const mapUrl="https://www.google.com/maps/search/?api=1&query="+mapQuery;
+  document.getElementById("orderDetailTitle").textContent="#"+(o.orderId||"Order");
+  document.getElementById("orderDetailSubtitle").textContent=(o.createdAt||o.createdAtISO||"")+" · "+(isMonthly(o)?"Monthly Plan":"Daily Tiffin");
+  document.getElementById("orderDetailBody").innerHTML=
+   '<section class="detail-box"><h4>CUSTOMER</h4><div class="detail-line"><span>Name</span><strong>'+safe(o.name||"—")+'</strong></div><div class="detail-line"><span>Mobile</span><strong>'+safe(o.phone||"—")+'</strong></div><div class="detail-line"><span>Address</span><strong>'+safe(o.address||"—")+'</strong></div><a class="detail-map" target="_blank" rel="noopener" href="'+mapUrl+'">⌖ Open Map</a></section>'+
+   '<section class="detail-box"><h4>ORDER SUMMARY</h4><div class="detail-line"><span>Status</span><strong>'+safe(current)+'</strong></div><div class="detail-line"><span>Payment Method</span><strong>'+safe(o.paymentMethod||"UPI Prepaid")+'</strong></div><div class="detail-line"><span>Payment Status</span><strong>'+safe(o.paymentStatus||"Check payment proof")+'</strong></div><div class="detail-line"><span>Item total</span><strong>'+money(o.subtotal||o.itemTotal||o.total)+'</strong></div><div class="detail-line"><span>Delivery charges</span><strong>'+money(o.deliveryFee||o.deliveryCharge||0)+'</strong></div><div class="detail-line" style="border-top:1px solid #edf0f2;margin-top:5px;padding-top:10px"><strong>Total</strong><strong>'+money(o.total)+'</strong></div></section>'+
+   '<section class="detail-box"><h4>ITEMS</h4><div class="detail-items">'+items+'</div></section>'+
+   '<section class="detail-box"><h4>UPDATE ORDER STATUS</h4><div class="detail-actions"><select id="st-'+safe(o.orderId)+'">'+statuses.map(x=>'<option '+(x===current?'selected':'')+'>'+x+'</option>').join("")+'</select><button type="button" class="save-status" id="detailSaveStatus" data-order-id="'+safe(o.orderId)+'">Save Status</button></div></section>';
+  document.getElementById("orderDetailBackdrop").classList.add("open");
+ }
+ function closeOrderDetails(){document.getElementById("orderDetailBackdrop").classList.remove("open");}
+
  function render(){
   const food=allOrders.filter(o=>!isParcel(o)),parcel=allOrders.filter(isParcel);
   document.querySelector('[data-stat="total"]').textContent=allOrders.length;
@@ -158,13 +215,20 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
   document.querySelector('[data-stat="revenue"]').textContent=money(allOrders.reduce((n,o)=>n+Number(o.total||0),0));
   document.getElementById("recentOrders").innerHTML=tableHtml(allOrders.slice(0,5));
   document.getElementById("orderSummary").innerHTML='<div style="display:grid;gap:12px"><div style="display:flex;justify-content:space-between"><span>🍱 Food orders</span><b>'+food.length+'</b></div><div style="display:flex;justify-content:space-between"><span>📦 Parcel orders</span><b>'+parcel.length+'</b></div><div style="display:flex;justify-content:space-between"><span>🟠 Pending</span><b>'+allOrders.filter(o=>String(o.status||"").toLowerCase().includes("pending")||!["Completed","Cancelled"].includes(o.status)).length+'</b></div><div style="font-size:10px;color:#778078;border-top:1px solid #e8ece7;padding-top:10px">Payment screenshot ko verify karne ke baad hi payment confirmed maanein.</div></div>';
-  document.getElementById("foodOrdersList").innerHTML=tableHtml(filteredFoodOrders());
+  document.getElementById("foodOrdersList").innerHTML=foodCardsHtml(filteredFoodOrders());
   document.getElementById("parcelOrdersList").innerHTML=tableHtml(parcel);
  }
- ["foodSearch","foodStatusFilter","foodTypeFilter"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener(id==="foodSearch"?"input":"change",()=>{document.getElementById("foodOrdersList").innerHTML=tableHtml(filteredFoodOrders());});});
+ ["foodSearch","foodStatusFilter","foodTypeFilter"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener(id==="foodSearch"?"input":"change",()=>{document.getElementById("foodOrdersList").innerHTML=foodCardsHtml(filteredFoodOrders());});});
+
+ document.getElementById("foodOrdersList").addEventListener("click",e=>{const card=e.target.closest("[data-open-order]");if(card)openOrderDetails(card.getAttribute("data-open-order"));});
+ document.getElementById("closeOrderDetail").addEventListener("click",closeOrderDetails);
+ document.getElementById("orderDetailBackdrop").addEventListener("click",e=>{if(e.target.id==="orderDetailBackdrop")closeOrderDetails();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeOrderDetails();});
+ document.getElementById("orderDetailBody").addEventListener("click",e=>{const btn=e.target.closest("#detailSaveStatus");if(btn)window.tifoUpdateStatus(btn.getAttribute("data-order-id"));});
+
  window.tifoUpdateStatus=async function(id){
   const sel=document.getElementById("st-"+id);if(!sel)return;
-  try{await db.collection("orders").doc(id).update({status:sel.value,statusUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()});}
+  try{await db.collection("orders").doc(id).update({status:sel.value,statusUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()});closeOrderDetails();}
   catch(e){alert("Status update nahi hua: "+e.message);}
  };
  async function startAdmin(user){
