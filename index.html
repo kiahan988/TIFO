@@ -153,6 +153,7 @@ textarea{min-height:75px;resize:vertical}
 .plan .amount{font-size:26px;color:var(--red);font-weight:900}
 .plan p{font-size:13px;color:var(--muted);line-height:1.5}
 .badge{display:inline-block;background:#e8f7ed;color:var(--green);font-size:11px;font-weight:900;padding:5px 8px;border-radius:20px}
+.badge.status-pending{background:#fff3dc;color:#9a5a00}.badge.status-preparing{background:#eaf2ff;color:#285da8}.badge.status-ready{background:#e8f6ed;color:#176b3e}.badge.status-out{background:#eaf2ff;color:#285da8}.badge.status-completed{background:#e8f6ed;color:#176b3e}.badge.status-cancelled{background:#fdecec;color:#b42318}.badge.status-proof{background:#f4efff;color:#6941a5}
 .rowline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}
 .total{font-size:21px;font-weight:900;color:var(--red)}
 .cart-item{border:1px solid var(--border);border-radius:13px;padding:14px;margin:10px 0;background:#fff}
@@ -1245,6 +1246,17 @@ async function confirmOrderPlaced(orderId){
  toast("Order save ho gaya. Payment verify hone ke baad confirm hoga.");openPage("track");const trackInput=document.getElementById("trackInput");if(trackInput)trackInput.value=ord.orderId;trackOrder();
 }
 
+function getTifoStatusClass(status){
+ const x=String(status||"").toLowerCase();
+ if(x.includes("cancel"))return "status-cancelled";
+ if(x.includes("complete")||x.includes("delivered"))return "status-completed";
+ if(x.includes("ready"))return "status-ready";
+ if(x.includes("out for delivery")||x.includes("on the way"))return "status-out";
+ if(x.includes("prepar"))return "status-preparing";
+ if(x.includes("proof")||x.includes("verification"))return "status-proof";
+ return "status-pending";
+}
+
 function trackOrder(){
  const query=document.getElementById("trackInput").value.trim().toLowerCase();
  const res=document.getElementById("trackResult");
@@ -1261,7 +1273,7 @@ function trackOrder(){
   const method=o.paymentMethod||"UPI Prepaid";
   const isCod=method==="Cash on Delivery";
   return `<div class="cart-item" style="margin-top:14px">
-   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Order #${escapeHTML(o.orderId)}</b><span class="badge">${escapeHTML(o.status)}</span></div>
+   <div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><b>Order #${escapeHTML(o.orderId)}</b><span class="badge ${getTifoStatusClass(o.status)}">${escapeHTML(o.status||"Order Placed")}</span></div>
    <p class="muted">Date: ${escapeHTML(o.createdAt)}<br>Customer: ${escapeHTML(o.name)} (${escapeHTML(o.phone)})<br>Delivery address: ${escapeHTML(o.address)}</p>
    <div>${itemLines}</div>
    <div class="rowline"><b>Payment</b><b>${escapeHTML(method)}</b></div>
@@ -1282,7 +1294,7 @@ function renderMyOrders(){
  if(!root)return;
  const list=[...orders].sort((a,b)=>String(b.createdAtISO||b.createdAt||"").localeCompare(String(a.createdAtISO||a.createdAt||"")));
  if(!list.length){root.innerHTML='<div class="notice">Abhi aapka koi order nahi hai. Order place karne ke baad yahan automatically dikh jayega.</div>';return;}
- root.innerHTML=list.map(o=>`<button type="button" class="cart-item" style="display:block;width:100%;text-align:left;margin:10px 0;cursor:pointer;color:inherit" onclick="trackSpecificOrder('${escapeHTML(o.orderId)}')"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Order #${escapeHTML(o.orderId)}</b><span class="badge">${escapeHTML(o.status||"Order Placed")}</span></div><p class="muted" style="margin:7px 0">${escapeHTML(o.createdAt||"")} · ${(o.items||[]).length} item(s)</p><div class="rowline"><b>Total</b><b class="price">${money(o.total)}</b></div><small style="color:var(--green)">Tap to view tracking details →</small></button>`).join("");
+ root.innerHTML=list.map(o=>`<button type="button" class="cart-item" style="display:block;width:100%;text-align:left;margin:10px 0;cursor:pointer;color:inherit" onclick="trackSpecificOrder('${escapeHTML(o.orderId)}')"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Order #${escapeHTML(o.orderId)}</b><span class="badge ${getTifoStatusClass(o.status)}">${escapeHTML(o.status||"Order Placed")}</span></div><p class="muted" style="margin:7px 0">${escapeHTML(o.createdAt||"")} · ${(o.items||[]).length} item(s)</p><div class="rowline"><b>Total</b><b class="price">${money(o.total)}</b></div><small style="color:var(--green)">Tap to view tracking details →</small></button>`).join("");
 }
 
 let customerOrdersUnsubscribe=null;
