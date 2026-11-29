@@ -36,6 +36,53 @@
 @media(max-width:1100px){.food-order-grid{grid-template-columns:repeat(2,minmax(230px,1fr))}}
 @media(max-width:620px){.food-order-grid{grid-template-columns:1fr}.order-detail-backdrop{padding:8px}.order-detail-modal{max-height:94vh}.order-detail-body{padding:13px}.order-detail-head{padding:14px}}
 
+
+/* TIFO premium order workspace */
+#food.page{padding-bottom:24px}
+.food-workspace{background:transparent}
+.food-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 17px}
+.food-hero h2{font-size:22px;letter-spacing:-.7px;margin:0;color:#202a24}
+.food-hero p{font-size:12px;color:#77837b;margin:6px 0 0}
+.food-live{display:inline-flex;align-items:center;gap:7px;background:#eaf7ef;color:#167443;border:1px solid #ccebd7;padding:7px 11px;border-radius:30px;font-size:10px;font-weight:850;white-space:nowrap}
+.food-live:before{content:"";width:7px;height:7px;background:#1ca45d;border-radius:50%;box-shadow:0 0 0 4px #d7f1e1}
+.food-kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:0 0 16px}
+.food-kpi{border:1px solid #e8ecef;background:#fff;border-radius:12px;padding:12px 11px;text-align:left;cursor:pointer;min-width:0;transition:.15s;box-shadow:0 3px 12px rgba(20,40,30,.025)}
+.food-kpi:hover{transform:translateY(-2px);box-shadow:0 7px 17px rgba(20,40,30,.08)}
+.food-kpi.active{outline:2px solid #e75d35;border-color:#e75d35;background:#fffaf8}
+.food-kpi span{display:block;font-size:10px;color:#78847d;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.food-kpi b{display:block;font-size:23px;line-height:1.2;margin-top:6px;color:#202a24}
+.food-kpi em{display:block;width:25px;height:3px;border-radius:9px;margin-top:8px;background:#4385df}
+.food-kpi[data-status="Preparing"] em{background:#8956ca}.food-kpi[data-status="Ready"] em{background:#e89b27}.food-kpi[data-status="Out for Delivery"] em{background:#159bb2}.food-kpi[data-status="Delivered"] em{background:#16965a}.food-kpi[data-status="Cancelled"] em{background:#dc4b4b}.food-kpi[data-status=""] em{background:#e65e37}
+.food-filterbar{background:#fff;border:1px solid #e8ecef;border-radius:13px;padding:12px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px;box-shadow:0 3px 12px rgba(20,40,30,.025)}
+.food-date-label{font-size:10px;font-weight:850;color:#7a867e;margin:0 3px}
+.food-date-btn{border:1px solid #e5e9ec;background:#fff;color:#67736b;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:750}
+.food-date-btn.active{background:#e95d35;color:#fff;border-color:#e95d35}
+.food-filterbar input,.food-filterbar select{height:36px;border:1px solid #e5e9ec;border-radius:8px;padding:0 10px;background:#fff;color:#354239;font-size:11px;outline:none}
+.food-filterbar input[type=search]{min-width:210px;flex:1}
+.food-filterbar input[type=date]{width:142px}
+.food-filterbar select{min-width:135px}
+.food-list-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:15px 2px 10px}
+.food-list-head strong{font-size:13px;color:#26332b}
+.food-list-head span{font-size:10px;color:#829087}
+.food-order-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.food-order-card{position:relative;background:#fff;border:1px solid #e8ecef;border-radius:13px;padding:14px;box-shadow:0 4px 15px rgba(24,40,30,.045);cursor:pointer;min-width:0;transition:transform .16s,box-shadow .16s;overflow:hidden}
+.food-order-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#4385df}
+.food-order-card.st-preparing:before{background:#8956ca}.food-order-card.st-ready:before{background:#e89b27}.food-order-card.st-out:before{background:#159bb2}.food-order-card.st-delivered:before,.food-order-card.st-completed:before{background:#16965a}.food-order-card.st-cancelled:before{background:#dc4b4b}
+.food-order-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(24,40,30,.1);border-color:#d7e0da}
+.food-card-head{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.food-card-id{font-size:13px;font-weight:900;color:#26352c;letter-spacing:.1px}
+.food-card-customer{font-size:13px;font-weight:850;color:#29352e;margin-top:15px}
+.food-card-meta{font-size:10px;color:#7a867e;line-height:1.55;margin-top:4px;overflow-wrap:anywhere}
+.food-card-type{display:inline-flex;align-items:center;gap:5px;margin-top:12px;padding:5px 8px;background:#f4f7f5;color:#53645a;border-radius:6px;font-size:9px;font-weight:800}
+.food-card-items{font-size:10px;color:#536158;line-height:1.5;margin-top:9px;min-height:30px;overflow-wrap:anywhere}
+.food-card-total{font-size:17px;font-weight:900;color:#16834b;margin-top:11px}
+.food-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #edf0f2;margin-top:11px;padding-top:9px;font-size:9px;color:#849087}
+.food-card-open{font-size:9px;color:#e45c32;font-weight:900;white-space:nowrap}
+.status-chip{max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:1250px){.food-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.food-order-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.food-order-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.food-hero{align-items:flex-start;flex-direction:column}.food-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.food-order-grid{grid-template-columns:1fr}.food-filterbar{padding:10px}.food-filterbar input[type=search]{min-width:100%;flex-basis:100%}.food-filterbar select{flex:1;min-width:120px}.food-date-btn{flex:1}.food-kpi b{font-size:20px}}
+
 </style>
 </head>
 <body>
@@ -92,7 +139,32 @@
    <button data-go="settings"><span>⚙️</span><b>Settings</b><small>Business configuration</small></button>
   </div></div>
  </section>
- <section class="page" id="food"><div class="panel"><div class="panel-head"><div><h3>Food Orders</h3><div class="sub">Daily Tiffin and Monthly Plans · Live Firebase orders</div></div><span class="pill" id="foodConnectionPill">CONNECTING</span></div><div class="toolbar"><input id="foodSearch" placeholder="Search customer, mobile or order ID" autocomplete="off"><select id="foodStatusFilter"><option value="">All statuses</option><option>Pending Payment Confirmation</option><option>Payment Proof Submitted – Verification Pending</option><option>Order Placed</option><option>Preparing</option><option>Ready</option><option>Out for Delivery</option><option>Delivered</option><option>Completed</option><option>Cancelled</option></select><select id="foodTypeFilter"><option value="">All order types</option><option value="daily">Daily Tiffin</option><option value="monthly">Monthly Plan</option></select></div><div id="foodOrdersList" class="table-wrap">Login ke baad Firebase orders load honge.</div></div></section>
+ <section class="page" id="food">
+ <div class="food-workspace">
+  <div class="food-hero"><div><h2>Food Orders</h2><p>Manage every TIFO tiffin order from one place.</p></div><span class="food-live" id="foodConnectionPill">CONNECTING</span></div>
+  <div class="food-kpis" id="foodKpis">
+   <button class="food-kpi active" data-status=""><span>ALL ORDERS</span><b id="foodCountAll">0</b><em></em></button>
+   <button class="food-kpi" data-status="Order Placed"><span>PLACED</span><b id="foodCountPlaced">0</b><em></em></button>
+   <button class="food-kpi" data-status="Preparing"><span>PREPARING</span><b id="foodCountPreparing">0</b><em></em></button>
+   <button class="food-kpi" data-status="Ready"><span>READY</span><b id="foodCountReady">0</b><em></em></button>
+   <button class="food-kpi" data-status="Out for Delivery"><span>PICKUP / OUT</span><b id="foodCountOut">0</b><em></em></button>
+   <button class="food-kpi" data-status="Delivered"><span>DELIVERED</span><b id="foodCountDelivered">0</b><em></em></button>
+   <button class="food-kpi" data-status="Cancelled"><span>CANCELLED</span><b id="foodCountCancelled">0</b><em></em></button>
+  </div>
+  <div class="food-filterbar">
+   <span class="food-date-label">DATE</span>
+   <button class="food-date-btn active" data-food-date="all">All</button>
+   <button class="food-date-btn" data-food-date="today">Today</button>
+   <button class="food-date-btn" data-food-date="yesterday">Yesterday</button>
+   <input type="date" id="foodCustomDate" aria-label="Choose order date">
+   <input type="search" id="foodSearch" placeholder="Search customer, mobile or order ID..." autocomplete="off">
+   <select id="foodTypeFilter"><option value="">All order types</option><option value="daily">Daily Tiffin</option><option value="monthly">Monthly Plan</option></select>
+  </div>
+  <div class="food-list-head"><strong id="foodListTitle">All food orders</strong><span id="foodListCount">0 orders</span></div>
+  <div id="foodOrdersList">Login ke baad Firebase orders load honge.</div>
+ </div>
+ <select id="foodStatusFilter" style="display:none" aria-hidden="true"><option value="">All statuses</option><option>Pending Payment Confirmation</option><option>Payment Proof Submitted – Verification Pending</option><option>Order Placed</option><option>Preparing</option><option>Ready</option><option>Out for Delivery</option><option>Delivered</option><option>Completed</option><option>Cancelled</option></select>
+</section>
  <section class="page" id="parcel"><div class="panel"><div class="panel-head"><div><h3>Send Anything / Parcel Orders</h3><div class="sub">Pickup, receiver and parcel information</div></div><span class="pill">CONNECTION PENDING</span></div><div id="parcelOrdersList" class="table-wrap">Parcel orders load ho rahe hain.</div></div></section>
  <section class="page" id="payments"><div class="panel"><div class="panel-head"><div><h3>Payment Management</h3><div class="sub">UPI payment review and verification</div></div><span class="pill">CONNECTION PENDING</span></div><div class="empty"><div class="empty-icon">₹</div><b>Payment records yahan honge</b><p>Payment reference/UTR, submitted proof, amount aur verification status yahan review hoga. Screenshot apne aap payment verify nahi karta.</p></div></div></section>
  <section class="page" id="customers"><div class="panel"><div class="panel-head"><div><h3>Customers</h3><div class="sub">Customer details and order history</div></div><span class="pill">CONNECTION PENDING</span></div><div class="empty"><div class="empty-icon">♙</div><b>Customer list abhi khaali hai</b><p>Firebase connect hone par customer contact details aur unki order history yahan aayegi.</p></div></div></section>
@@ -141,17 +213,38 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
  function showError(m){err.textContent=m;}
  function isParcel(o){return (o.items||[]).some(i=>String(i.type||"").toLowerCase().includes("parcel"));}
  function isMonthly(o){return (o.items||[]).some(i=>String(i.type||"").toLowerCase().includes("monthly"))||String(o.type||"").toLowerCase().includes("monthly")||!!o.plan;}
+ let foodDateFilter="all";
+ function orderDateValue(o){
+  const v=o.createdAtISO||o.createdAt||o.timestamp||o.createdAtMs;
+  if(v&&typeof v.toDate==="function")return v.toDate();
+  if(v&&typeof v.seconds==="number")return new Date(v.seconds*1000);
+  if(typeof v==="number")return new Date(v);
+  let d=new Date(v||"");if(!Number.isNaN(d.getTime()))return d;
+  const m=String(v||"").match(/(\\d{1,2})[\\/-](\\d{1,2})[\\/-](\\d{4})/);
+  if(m){d=new Date(Number(m[3]),Number(m[2])-1,Number(m[1]));if(!Number.isNaN(d.getTime()))return d;}
+  return null;
+ }
  function filteredFoodOrders(){
   const q=(document.getElementById("foodSearch")?.value||"").trim().toLowerCase();
   const status=document.getElementById("foodStatusFilter")?.value||"";
   const type=document.getElementById("foodTypeFilter")?.value||"";
+  const custom=document.getElementById("foodCustomDate")?.value||"";
+  const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),yesterday=new Date(today.getTime()-86400000);
   return allOrders.filter(o=>{
    if(isParcel(o))return false;
-   const hay=[o.name,o.phone,o.orderId,...(o.items||[]).map(i=>i.type)].join(" ").toLowerCase();
+   const hay=[o.name,o.phone,o.orderId,...(o.items||[]).map(i=>i.type||i.name)].join(" ").toLowerCase();
    if(q&&!hay.includes(q))return false;
    if(status&&String(o.status||"")!==status)return false;
    if(type==="monthly"&&!isMonthly(o))return false;
    if(type==="daily"&&isMonthly(o))return false;
+   const d=orderDateValue(o);
+   if(custom&&(!d||d.toISOString().slice(0,10)!==custom))return false;
+   if(!custom&&foodDateFilter!=="all"){
+    if(!d)return false;
+    const day=new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();
+    if(foodDateFilter==="today"&&day!==today.getTime())return false;
+    if(foodDateFilter==="yesterday"&&day!==yesterday.getTime())return false;
+   }
    return true;
   });
  }
@@ -173,13 +266,14 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
  }
 
  function foodCardsHtml(items){
-  if(!items.length)return '<div class="empty"><b>Abhi koi order nahi hai</b><p>Naye customer orders yahan automatically dikhenge.</p></div>';
+  if(!items.length)return '<div class="panel empty"><div class="empty-icon">🍱</div><b>No matching food orders</b><p>Filters clear karke ya doosri date select karke dekhein.</p></div>';
   return '<div class="food-order-grid">'+items.map(o=>{
    const st=String(o.status||"Order Placed").toLowerCase();
-   const cls=st.includes("cancel")?"st-cancelled":st.includes("deliver")||st.includes("complete")?"st-delivered":st.includes("ready")?"st-ready":st.includes("prepar")||st.includes("out for")?"st-preparing":"st-placed";
-   const itemNames=(o.items||[]).map(i=>safe(i.type||i.name||"Tiffin")).join(", ")||"Order items";
+   const cls=st.includes("cancel")?"st-cancelled":st.includes("deliver")||st.includes("complete")?"st-delivered":st.includes("ready")?"st-ready":st.includes("out for")?"st-out":st.includes("prepar")?"st-preparing":"st-placed";
+   const itemNames=(o.items||[]).map(i=>safe(i.type||i.name||"Tiffin")).join(" · ")||"Order items";
    const kind=isMonthly(o)?"Monthly Plan":"Daily Tiffin";
-   return '<article class="food-order-card '+cls+'" data-open-order="'+safe(o.orderId)+'"><div class="food-card-head"><span class="food-card-id">▣ #'+safe(o.orderId||"")+'</span><span class="status-chip '+statusClass(o.status)+'">'+safe(o.status||"Order Placed")+'</span></div><div class="food-card-customer">'+safe(o.name||"Customer")+'</div><div class="food-card-meta">'+safe(o.phone||"")+'<br>'+safe(o.address||"")+'</div><div class="food-card-meta" style="margin-top:9px">🍱 '+kind+' · '+itemNames+'</div><div class="food-card-total">'+money(o.total)+'</div><div class="food-card-bottom"><span>◷ '+safe(o.createdAt||o.createdAtISO||"Order time unavailable")+'</span><span class="food-card-open">VIEW DETAILS →</span></div></article>';
+   const dt=orderDateValue(o);const time=dt?dt.toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):(o.createdAt||o.createdAtISO||"Time unavailable");
+   return '<article class="food-order-card '+cls+'" data-open-order="'+safe(o.orderId)+'"><div class="food-card-head"><span class="food-card-id">▣ #'+safe(o.orderId||"")+'</span><span class="status-chip '+statusClass(o.status)+'">'+safe(o.status||"Order Placed")+'</span></div><div class="food-card-customer">'+safe(o.name||"Customer")+'</div><div class="food-card-meta">☎ '+safe(o.phone||"Not provided")+'</div><div class="food-card-meta">⌖ '+safe(o.address||"Address not provided")+'</div><span class="food-card-type">🍱 '+kind+'</span><div class="food-card-items">'+itemNames+'</div><div class="food-card-total">'+money(o.total)+'</div><div class="food-card-bottom"><span>◷ '+safe(time)+'</span><span class="food-card-open">DETAILS ↗</span></div></article>';
   }).join("")+'</div>';
  }
  function openOrderDetails(id){
@@ -215,10 +309,27 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
   document.querySelector('[data-stat="revenue"]').textContent=money(allOrders.reduce((n,o)=>n+Number(o.total||0),0));
   document.getElementById("recentOrders").innerHTML=tableHtml(allOrders.slice(0,5));
   document.getElementById("orderSummary").innerHTML='<div style="display:grid;gap:12px"><div style="display:flex;justify-content:space-between"><span>🍱 Food orders</span><b>'+food.length+'</b></div><div style="display:flex;justify-content:space-between"><span>📦 Parcel orders</span><b>'+parcel.length+'</b></div><div style="display:flex;justify-content:space-between"><span>🟠 Pending</span><b>'+allOrders.filter(o=>String(o.status||"").toLowerCase().includes("pending")||!["Completed","Cancelled"].includes(o.status)).length+'</b></div><div style="font-size:10px;color:#778078;border-top:1px solid #e8ece7;padding-top:10px">Payment screenshot ko verify karne ke baad hi payment confirmed maanein.</div></div>';
-  document.getElementById("foodOrdersList").innerHTML=foodCardsHtml(filteredFoodOrders());
+  const foodOnly=allOrders.filter(o=>!isParcel(o));
+  const countStatus=(x)=>foodOnly.filter(o=>String(o.status||"Order Placed").toLowerCase()===x.toLowerCase()).length;
+  document.getElementById("foodCountAll").textContent=foodOnly.length;
+  document.getElementById("foodCountPlaced").textContent=countStatus("Order Placed");
+  document.getElementById("foodCountPreparing").textContent=countStatus("Preparing");
+  document.getElementById("foodCountReady").textContent=countStatus("Ready");
+  document.getElementById("foodCountOut").textContent=foodOnly.filter(o=>String(o.status||"").toLowerCase().includes("out for")).length;
+  document.getElementById("foodCountDelivered").textContent=countStatus("Delivered");
+  document.getElementById("foodCountCancelled").textContent=foodOnly.filter(o=>String(o.status||"").toLowerCase().includes("cancel")).length;
+  const visibleFood=filteredFoodOrders();
+  document.getElementById("foodOrdersList").innerHTML=foodCardsHtml(visibleFood);
+  document.getElementById("foodListCount").textContent=visibleFood.length+" orders";
+  document.getElementById("foodListTitle").textContent=foodDateFilter==="today"?"Today's food orders":foodDateFilter==="yesterday"?"Yesterday's food orders":"Food orders";
+  document.querySelectorAll(".food-kpi").forEach(b=>b.classList.toggle("active",b.dataset.status===(document.getElementById("foodStatusFilter").value||"")));
+  document.querySelectorAll(".food-date-btn").forEach(b=>b.classList.toggle("active",b.dataset.foodDate===foodDateFilter));
   document.getElementById("parcelOrdersList").innerHTML=tableHtml(parcel);
  }
- ["foodSearch","foodStatusFilter","foodTypeFilter"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener(id==="foodSearch"?"input":"change",()=>{document.getElementById("foodOrdersList").innerHTML=foodCardsHtml(filteredFoodOrders());});});
+ ["foodSearch","foodStatusFilter","foodTypeFilter","foodCustomDate"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener(id==="foodSearch"?"input":"change",()=>render());});
+ document.getElementById("foodKpis").addEventListener("click",e=>{const b=e.target.closest("[data-status]");if(!b)return;document.getElementById("foodStatusFilter").value=b.dataset.status;render();});
+ document.querySelectorAll("[data-food-date]").forEach(b=>b.addEventListener("click",()=>{foodDateFilter=b.dataset.foodDate;document.getElementById("foodCustomDate").value="";render();}));
+ document.getElementById("foodCustomDate").addEventListener("change",()=>{foodDateFilter="all";render();});
 
  document.getElementById("foodOrdersList").addEventListener("click",e=>{const card=e.target.closest("[data-open-order]");if(card)openOrderDetails(card.getAttribute("data-open-order"));});
  document.getElementById("closeOrderDetail").addEventListener("click",closeOrderDetails);
