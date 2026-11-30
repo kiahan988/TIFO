@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#171b18">
 <meta name="description" content="TIFO Admin Dashboard – Manage orders and delivery.">
-<link rel="manifest" href="/TIFO/admin-manifest.json">
-<link rel="icon" type="image/svg+xml" href="/TIFO/tifo-icon.svg">
-<link rel="apple-touch-icon" href="/TIFO/tifo-icon.svg">
+<link rel="manifest" href="/admin-manifest.json">
+<link rel="icon" type="image/svg+xml" href="/tifo-icon.svg">
+<link rel="apple-touch-icon" href="/tifo-icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TIFO Admin">
@@ -502,7 +502,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
 
 <script>
 if ("serviceWorker" in navigator) {
- window.addEventListener("load",()=>navigator.serviceWorker.register("/TIFO/sw.js",{scope:"/TIFO/"}).catch(err=>console.warn("TIFO admin install support:",err)));
+ window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js",{scope:"/"}).catch(err=>console.warn("TIFO admin install support:",err)));
 }
 </script>
 </body>
