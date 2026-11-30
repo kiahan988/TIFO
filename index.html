@@ -271,6 +271,7 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
   <nav>
    <button class="navbtn active" data-page="home" onclick="openPage('home')">Home</button>
    <button class="navbtn" data-page="daily" onclick="openPage('daily')">Daily Tiffin</button>
+   <button class="navbtn" data-page="breakfast" onclick="openPage('breakfast')">Breakfast</button>
    <button class="navbtn" data-page="monthly" onclick="openPage('monthly')">Monthly Plans</button>
    <button class="navbtn" data-page="parcel" onclick="openPage('parcel')">Send Anything</button>
    <button class="navbtn" data-page="track" onclick="openPage('track')">Track Order</button>
@@ -341,6 +342,9 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
   <span class="tifo-service-note">Choose a service to get started →</span>
  </div>
  <div class="tifo-service-grid">
+  <button class="tifo-service-card tifo-orange" onclick="openPage('breakfast')">
+   <span class="tifo-service-icon">🌅</span><b>Breakfast Combo</b><small>8 options mein se apni pasand ke koi bhi 2 items</small><strong>2 Items · ₹150 →</strong>
+  </button>
   <button class="tifo-service-card tifo-orange" onclick="openPage('daily')">
    <span class="tifo-service-icon">🍱</span><b>Daily Tiffin</b><small>Ghar jaisa swaad, rozana taaza khana</small><strong>Order Now →</strong>
   </button>
@@ -375,6 +379,43 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
   <h3>Daily Tiffin – ₹150</h3>
   <p class="muted">2 sabzi, rice, boondi raita, salad, pickle aur aapki choice ki roti.</p>
   <button class="btn" onclick="openPage('daily')">Order Now</button>
+ </div>
+</section>
+
+<section class="page" id="breakfast">
+ <div class="section-head"><h1>Breakfast Combo 🌅</h1><span class="badge">Any 2 Items · ₹150</span></div>
+ <p class="muted">Neeche diye gaye 8 options mein se apni pasand ke koi bhi 2 items select karein. Har combination ₹150 ka hai.</p>
+ <div class="panel">
+  <h3>1. Apne 2 Breakfast Items Choose Karein</h3>
+  <div class="food-grid breakfast-grid" style="margin-top:14px">
+   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🥔</div><h3>Aloo Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Aloo Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🧀</div><h3>Paneer Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Paneer Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🧅</div><h3>Pyaz Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Pyaz Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🥣</div><h3>Dahi Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Dahi Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🫘</div><h3>Fried Chana with Vegetables</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Fried Chana with Vegetables" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🍉</div><h3>Mix Fruit</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Mix Fruit" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🥤</div><h3>Protein Shake</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Protein Shake" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🍲</div><h3>Poha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Poha" onchange="handleBreakfastSelection(this)"></div></div></label>
+  </div>
+  <div class="summary">
+   <div class="rowline"><span>Selected Items</span><b id="breakfastSelectedCount">0 / 2</b></div>
+   <div class="rowline"><b>Breakfast Combo Total</b><b class="total">₹150</b></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h3>2. Delivery Details</h3>
+  <div class="form-grid">
+   <div><label>Your Name</label><input id="breakfastName" placeholder="Enter your name"></div>
+   <div><label>Mobile Number</label><input id="breakfastPhone" type="tel" maxlength="10" placeholder="10 digit mobile number"></div>
+  </div>
+  <div class="form-grid structured-address"><div><label>House / Flat</label><input id="breakfastHouse" placeholder="House / flat number" oninput="updateStructuredAddress('breakfast')"></div><div><label>Area / Colony / Street</label><input id="breakfastArea" placeholder="Area / colony" oninput="updateStructuredAddress('breakfast')"></div><div><label>Landmark</label><input id="breakfastLandmark" placeholder="Nearby landmark" oninput="updateStructuredAddress('breakfast')"></div><div><label>City / District</label><input id="breakfastCity" placeholder="City / district" oninput="updateStructuredAddress('breakfast')"></div><div><label>PIN Code</label><input id="breakfastPin" inputmode="numeric" maxlength="6" placeholder="6-digit PIN" oninput="updateStructuredAddress('breakfast')"></div></div>
+  <label>Delivery Address</label><textarea id="breakfastAddress" placeholder="House number, area, landmark..." readonly></textarea>
+  <button type="button" class="location-btn" onclick="useCurrentLocation('breakfastAddress','breakfastLocationStatus')">📍 Use My Current Location (GPS)</button>
+  <p class="location-status" id="breakfastLocationStatus" aria-live="polite"></p>
+  <label>Breakfast Delivery Timing</label>
+  <select id="breakfastMeal"><option value="Breakfast">Morning Breakfast</option></select>
+  <p class="muted">Koi bhi 2 items select karein — total ₹150.</p>
+  <button class="btn" style="width:100%" onclick="addBreakfastToCart()">Add Breakfast to Cart</button>
  </div>
 </section>
 
@@ -922,7 +963,7 @@ function clearSelectedLocation(addressId,statusId){
 function updateStructuredAddress(prefix){
  const get=k=>(document.getElementById(prefix+k)?.value||'').trim();
  const parts=['House','Area','Landmark','City','Pin'].map(get).filter(Boolean);
- const id=prefix==='daily'?'dailyAddress':prefix==='monthly'?'monthlyAddress':prefix==='parcelPickup'?'parcelPickupAddress':'parcelDropAddress';
+ const id=prefix==='daily'?'dailyAddress':prefix==='breakfast'?'breakfastAddress':prefix==='monthly'?'monthlyAddress':prefix==='parcelPickup'?'parcelPickupAddress':'parcelDropAddress';
  const target=document.getElementById(id);if(target)target.value=parts.join(', ');
  if(prefix==='parcelPickup'||prefix==='parcelDrop')invalidateParcelQuote();
 }
@@ -1047,6 +1088,27 @@ function selectedSabzis(){
  return [...document.querySelectorAll('input[name="sabzi"]:checked')].map(x=>x.value);
 }
 
+function selectedBreakfastItems(){
+ return [...document.querySelectorAll('input[name="breakfastItem"]:checked')].map(x=>x.value);
+}
+function handleBreakfastSelection(changed){
+ const chosen=selectedBreakfastItems();
+ if(chosen.length>2){changed.checked=false;toast("Sirf 2 breakfast items select kar sakte hain.");}
+ document.getElementById("breakfastSelectedCount").textContent=selectedBreakfastItems().length+" / 2";
+}
+function addBreakfastToCart(){
+ updateStructuredAddress("breakfast");
+ const breakfastItems=selectedBreakfastItems();
+ if(breakfastItems.length!==2){toast("Breakfast ke liye exactly 2 items select karein.");return;}
+ const name=document.getElementById("breakfastName").value.trim();
+ const phone=getPhone("breakfastPhone");
+ const address=document.getElementById("breakfastAddress").value.trim();
+ if(!validDetails(name,phone,address))return;
+ if(!["House","Area","Landmark","City","Pin"].every(k=>document.getElementById("breakfast"+k)?.value.trim())||!/^[0-9]{6}$/.test(document.getElementById("breakfastPin").value.trim())){toast("House, area, landmark, city aur 6-digit PIN code poora bharein.");return;}
+ if(!requireCurrentLocation("breakfastAddress","breakfastLocationStatus","delivery"))return;
+ cart.push({id:Date.now(),type:"Breakfast Combo",name,phone,address,meal:"Breakfast",breakfastItems,total:150,location:tifoLocations.breakfastAddress||null});
+ saveCart();toast("Breakfast Combo cart mein add ho gaya!");openPage("cart");
+}
 function handleSabziSelection(changed){
  const chosen=selectedSabzis();
  if(chosen.length>2){
@@ -1146,7 +1208,9 @@ function renderCart(){
  let html="";
  cart.forEach((item,index)=>{
   total+=Number(item.total);
-  let details=item.type==="Daily Tiffin"
+  let details=item.type==="Breakfast Combo"
+   ?`<p class="muted">Breakfast Items: ${(item.breakfastItems||[]).map(escapeHTML).join(", ")}</p>`
+   :item.type==="Daily Tiffin"
    ?`<p class="muted">Sabzi: ${item.sabzis.map(escapeHTML).join(", ")}<br>Roti: ${escapeHTML(item.roti)}<br>Butter roti: ${item.butterQty} | Water: ${item.waterQty} | Meal: ${escapeHTML(item.meal)}</p>`
    :item.type==="Send Anything / Parcel"
    ?`<p class="muted">From: ${escapeHTML(item.senderName)} (${escapeHTML(item.senderPhone)})<br>Pickup: ${escapeHTML(item.pickup)}<br>To: ${escapeHTML(item.receiverName)} (${escapeHTML(item.receiverPhone)})<br>Delivery: ${escapeHTML(item.drop)}<br>Parcel: ${escapeHTML(item.description)} | Weight: ${escapeHTML(item.weight)} kg<br>Distance: ${Number(item.distanceKm).toFixed(1)} km</p>${item.parcelPhoto?'<img src="'+item.parcelPhoto+'" alt="Parcel photo" style="width:110px;height:110px;object-fit:cover;border-radius:10px;margin-top:8px">':''}`
@@ -1171,7 +1235,7 @@ function renderCart(){
 function isCODAllowed(order){
  const items=(order&&order.items)||[];
  return items.length>0&&items.every(item=>
-  item.type==="Daily Tiffin"||
+  (item.type==="Daily Tiffin"||item.type==="Breakfast Combo")||
   (item.type==="Send Anything / Parcel"&&(item.category==="documents"||item.category==="lunchbox"))
  );
 }
@@ -1271,7 +1335,7 @@ function trackOrder(){
   return;
  }
  res.innerHTML=matches.map(o=>{
-  const itemLines=(o.items||[]).map((item,n)=>`<div style="padding:9px 0;border-top:1px solid var(--border)"><b>${n+1}. ${escapeHTML(item.type)}</b> — ${money(item.total)}${item.sabzis?`<p class="muted">Sabzi: ${item.sabzis.map(escapeHTML).join(", ")}<br>Roti: ${escapeHTML(item.roti)} | Meal: ${escapeHTML(item.meal)}</p>`:item.type==="Send Anything / Parcel"?`<p class="muted">Category: ${escapeHTML(item.category||"Parcel")}<br>Receiver: ${escapeHTML(item.receiverName||"")}<br>Delivery: ${escapeHTML(item.drop||"")}</p>`:`<p class="muted">Plan: ${escapeHTML(item.plan||item.meal||"")}</p>`}</div>`).join("");
+  const itemLines=(o.items||[]).map((item,n)=>`<div style="padding:9px 0;border-top:1px solid var(--border)"><b>${n+1}. ${escapeHTML(item.type)}</b> — ${money(item.total)}${item.breakfastItems?`<p class="muted">Items: ${item.breakfastItems.map(escapeHTML).join(", ")}</p>`:item.sabzis?`<p class="muted">Sabzi: ${item.sabzis.map(escapeHTML).join(", ")}<br>Roti: ${escapeHTML(item.roti)} | Meal: ${escapeHTML(item.meal)}</p>`:item.type==="Send Anything / Parcel"?`<p class="muted">Category: ${escapeHTML(item.category||"Parcel")}<br>Receiver: ${escapeHTML(item.receiverName||"")}<br>Delivery: ${escapeHTML(item.drop||"")}</p>`:`<p class="muted">Plan: ${escapeHTML(item.plan||item.meal||"")}</p>`}</div>`).join("");
   const method=o.paymentMethod||"UPI Prepaid";
   const isCod=method==="Cash on Delivery";
   return `<div class="cart-item" style="margin-top:14px">
