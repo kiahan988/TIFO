@@ -230,6 +230,35 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
 .help-messages{padding:14px;flex:1;overflow:auto;background:#fffaf3;display:flex;flex-direction:column;gap:9px}.help-msg{max-width:86%;padding:10px 12px;border-radius:13px;background:#fff;border:1px solid #eee2d3;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.help-msg.mine{align-self:flex-end;background:#ffede5;border-color:#ffd2c1}.help-time{font-size:10px;color:#766e66;margin-top:4px}
 .help-compose{display:flex;gap:8px;padding:10px;border-top:1px solid #eee2d3}.help-compose input{min-width:0;flex:1;border:1px solid #eee2d3;border-radius:11px;padding:11px}.help-compose button{border:0;border-radius:11px;background:#078345;color:#fff;font-weight:800;padding:0 15px}
 
+
+/* TIFO delivery-style homepage */
+.tifo-home-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;padding:28px;border-radius:25px;background:linear-gradient(125deg,#211c18 0%,#432419 58%,#ed3e13 140%);color:#fff;overflow:hidden;box-shadow:0 14px 34px rgba(50,28,18,.14)}
+.tifo-home-kicker{display:inline-flex;background:#ffffff1c;border:1px solid #ffffff35;border-radius:30px;padding:8px 12px;color:#ffe1d3;font-size:11px;font-weight:900;letter-spacing:1.2px}
+.tifo-home-brand{font-size:34px;font-weight:1000;letter-spacing:2px;margin-top:15px;color:#ff6339}
+.tifo-home-brand span{font-size:10px;letter-spacing:1.5px;color:#bdf0ce;border:1px solid #bdf0ce;border-radius:20px;padding:5px 8px;vertical-align:middle}
+.tifo-home-copy h1{font-size:clamp(31px,5vw,52px);line-height:1.06;margin:12px 0}
+.tifo-home-copy h1 em{font-style:normal;color:#ff8b64}
+.tifo-home-copy p{max-width:520px;color:#f4ded2;line-height:1.65;font-size:15px}
+.tifo-home-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tifo-home-trust{display:flex;gap:13px;flex-wrap:wrap;margin-top:22px;color:#ffe9df;font-size:11px;font-weight:800}
+.tifo-home-food{position:relative;min-height:310px;border-radius:22px;overflow:hidden;background:#fff0e4;border:5px solid #ffffff20}
+.tifo-home-food img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}
+.tifo-food-sticker{position:absolute;top:14px;right:14px;background:#078345;color:white;border:3px solid white;border-radius:50%;width:82px;height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:23px;font-weight:1000;line-height:1}
+.tifo-food-sticker b{font-size:9px;letter-spacing:1px;margin-top:4px}
+.tifo-food-caption{position:absolute;left:13px;right:13px;bottom:13px;padding:14px 16px;border-radius:14px;background:#211c18eF;color:white;display:flex;flex-direction:column;gap:4px}
+.tifo-food-caption b{font-size:19px}.tifo-food-caption small{color:#ffe1d3}
+.tifo-service-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 2px 14px}
+.tifo-service-heading h2{margin:5px 0 0;font-size:25px}
+.tifo-service-note{font-size:12px;color:var(--muted)}
+.tifo-service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.tifo-service-card{border:0;border-radius:18px;padding:17px;text-align:left;color:#fff;min-height:176px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 8px 20px #211c1812;transition:transform .18s,box-shadow .18s}
+.tifo-service-card:active{transform:scale(.98)}
+.tifo-service-icon{width:48px;height:48px;border-radius:15px;background:#ffffff25;display:grid;place-items:center;font-size:27px;margin-bottom:12px}
+.tifo-service-card b{font-size:17px}.tifo-service-card small{font-size:12px;line-height:1.45;opacity:.9;margin:6px 0 12px}.tifo-service-card strong{font-size:12px;margin-top:auto}
+.tifo-orange{background:linear-gradient(135deg,#ff713e,#ed3e13)}.tifo-green{background:linear-gradient(135deg,#0c9c59,#05683b)}.tifo-purple{background:linear-gradient(135deg,#8654c9,#56328c)}.tifo-red{background:linear-gradient(135deg,#f04d45,#bb2727)}.tifo-dark{background:linear-gradient(135deg,#51453e,#211c18)}
+.tifo-home-promise{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 24px;padding:16px;background:#fff;border:1px solid var(--border);border-radius:17px}
+.tifo-home-promise>div{display:grid;grid-template-columns:38px 1fr;column-gap:8px;align-items:center}.tifo-home-promise span{grid-row:span 2;font-size:25px}.tifo-home-promise b{font-size:12px}.tifo-home-promise small{font-size:10px;color:var(--muted);margin-top:3px}
+@media(max-width:760px){.tifo-home-hero{grid-template-columns:1fr;padding:20px;gap:17px}.tifo-home-food{min-height:220px}.tifo-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tifo-service-card{min-height:165px;padding:14px}.tifo-service-heading{align-items:start;flex-direction:column}.tifo-service-heading h2{font-size:22px}.tifo-home-trust{gap:8px}.tifo-home-promise{padding:12px 8px;gap:5px}.tifo-home-promise>div{grid-template-columns:1fr;text-align:center;justify-items:center}.tifo-home-promise span{grid-row:auto}.tifo-home-promise b{font-size:10px}.tifo-home-promise small{font-size:9px}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -288,71 +317,51 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
 </div>
 <main>
 <section class="page active" id="home">
- <div class="hero">
-  <div>
-   <div class="eyebrow">FRESH • HOMEMADE • DELICIOUS</div>
-   <h1>Ghar jaisa khana,<br>ab aapke ghar.</h1>
-   <p>Roz ka taaza aur swaadisht khana. Apna tiffin choose karein aur ghar baithe order karein.</p>
-   <button class="btn" onclick="openPage('daily')">Order Daily Tiffin →</button>
-   <button class="btn secondary" onclick="openPage('monthly')">Monthly Plans</button>
+ <div class="tifo-home-hero">
+  <div class="tifo-home-copy">
+   <div class="tifo-home-kicker">🛵 FAST • FRESH • RELIABLE</div>
+   <div class="tifo-home-brand">TIFO <span>PURE VEG</span></div>
+   <h1>Ghar Jaisa Khana.<br><em>Delivery bhi aasaan!</em></h1>
+   <p>Daily tiffin ho, monthly khana ya parcel bhejna ho — TIFO se ghar baithe order karein.</p>
+   <div class="tifo-home-actions">
+    <button class="btn" onclick="openPage('daily')">🍱 Order Food</button>
+    <button class="btn secondary" onclick="openPage('parcel')">📦 Send a Parcel</button>
+   </div>
+   <div class="tifo-home-trust"><span>⚡ Easy Ordering</span><span>📍 Order Tracking</span><span>💬 Help & Support</span></div>
   </div>
-
-  <!-- Cute Cat + Thinking Pop-up -->
-  <div class="cat-stage" aria-label="Cute cat thinking pop-up">
-   <div class="thinking-popup">ji apke pet ko meri yaad nhi ati</div>
-   <svg class="cute-cat-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
-    <!-- Tail -->
-    <path d="M112 126 Q142 118 136 92 Q132 78 120 84" fill="none" stroke="#f4974c" stroke-width="9" stroke-linecap="round"/>
-    <!-- Body -->
-    <ellipse cx="80" cy="118" rx="34" ry="27" fill="#ffa95e"/>
-    <ellipse cx="80" cy="121" rx="20" ry="18" fill="#fff2e2"/>
-    <!-- Paws -->
-    <ellipse cx="62" cy="140" rx="10" ry="6" fill="#ffa95e"/>
-    <ellipse cx="98" cy="140" rx="10" ry="6" fill="#ffa95e"/>
-    <!-- Ears -->
-    <polygon points="46,66 39,34 69,50" fill="#ffa95e"/>
-    <polygon points="49,61 44,41 63,52" fill="#ff9eb5"/>
-    <polygon points="114,66 121,34 91,50" fill="#ffa95e"/>
-    <polygon points="111,61 116,41 97,52" fill="#ff9eb5"/>
-    <!-- Head -->
-    <ellipse cx="80" cy="74" rx="40" ry="33" fill="#ffa95e"/>
-    <!-- Forehead stripes -->
-    <path d="M80 42 L80 54 M71 44 L73 53 M89 44 L87 53" stroke="#e07d32" stroke-width="3" stroke-linecap="round"/>
-    <!-- Eyes -->
-    <circle cx="64" cy="73" r="8" fill="#211c18"/>
-    <circle cx="96" cy="73" r="8" fill="#211c18"/>
-    <circle cx="61.5" cy="70" r="3" fill="#ffffff"/>
-    <circle cx="93.5" cy="70" r="3" fill="#ffffff"/>
-    <!-- Rosy Cheeks -->
-    <ellipse cx="52" cy="83" rx="6.5" ry="4" fill="#ff8fa3" opacity="0.7"/>
-    <ellipse cx="108" cy="83" rx="6.5" ry="4" fill="#ff8fa3" opacity="0.7"/>
-    <!-- Nose & Mouth -->
-    <polygon points="76,79 84,79 80,84" fill="#ff6b8b"/>
-    <path d="M72 88 Q76 93 80 87 Q84 93 88 88" fill="none" stroke="#211c18" stroke-width="2.5" stroke-linecap="round"/>
-    <!-- Whiskers -->
-    <line x1="32" y1="74" x2="48" y2="77" stroke="#211c18" stroke-width="2" stroke-linecap="round"/>
-    <line x1="31" y1="83" x2="47" y2="83" stroke="#211c18" stroke-width="2" stroke-linecap="round"/>
-    <line x1="128" y1="74" x2="112" y2="77" stroke="#211c18" stroke-width="2" stroke-linecap="round"/>
-    <line x1="129" y1="83" x2="113" y2="83" stroke="#211c18" stroke-width="2" stroke-linecap="round"/>
-   </svg>
+  <div class="tifo-home-food">
+   <img src="./images (3).jpeg" alt="Fresh vegetarian TIFO meal">
+   <div class="tifo-food-sticker">100%<br><b>PURE VEG</b></div>
+   <div class="tifo-food-caption"><b>Ghar jaisa swaad</b><small>Freshly prepared meals</small></div>
   </div>
  </div>
 
- <div class="parcel-home-card">
-  <div class="parcel-home-icon">📦</div>
-  <div class="parcel-home-copy">
-   <span class="eyebrow">NEW SERVICE</span>
-   <h2>Send Anything</h2>
-   <p>Ghar se parcel pickup karwao aur apne receiver tak pahunchao.</p>
-  </div>
-  <button class="btn" onclick="openPage('parcel')">Book Parcel Delivery →</button>
+ <div class="tifo-service-heading">
+  <div><span class="eyebrow">TIFO SERVICES</span><h2>What can we deliver for you?</h2></div>
+  <span class="tifo-service-note">Choose a service to get started →</span>
+ </div>
+ <div class="tifo-service-grid">
+  <button class="tifo-service-card tifo-orange" onclick="openPage('daily')">
+   <span class="tifo-service-icon">🍱</span><b>Daily Tiffin</b><small>Ghar jaisa swaad, rozana taaza khana</small><strong>Order Now →</strong>
+  </button>
+  <button class="tifo-service-card tifo-green" onclick="openPage('monthly')">
+   <span class="tifo-service-icon">🗓️</span><b>Monthly Plans</b><small>Roz ke khane ki planning, ek hi baar</small><strong>View Plans →</strong>
+  </button>
+  <button class="tifo-service-card tifo-purple" onclick="openPage('parcel')">
+   <span class="tifo-service-icon">📦</span><b>Send Anything</b><small>Parcel, documents aur zaroori samaan bhejein</small><strong>Book Delivery →</strong>
+  </button>
+  <button class="tifo-service-card tifo-red" onclick="openPage('track')">
+   <span class="tifo-service-icon">📍</span><b>Live Order Tracking</b><small>Apne order ka status yahin check karein</small><strong>Track Order →</strong>
+  </button>
+  <button class="tifo-service-card tifo-dark" onclick="toggleTifoHelp(true)">
+   <span class="tifo-service-icon">🎧</span><b>Help & Support</b><small>Koi sawal ya dikkat? TIFO team se baat karein</small><strong>Chat Now →</strong>
+  </button>
  </div>
 
- <h2 class="section-title">TIFO par aapko kya milega?</h2>
- <div class="features">
-  <div class="feature"><strong>🍲 Ghar Jaisa Khana</strong><p>Fresh aur tasty homemade meals.</p></div>
-  <div class="feature"><strong>🛵 Easy Ordering</strong><p>Apne phone se aasani se order karein.</p></div>
-  <div class="feature"><strong>📦 Daily & Monthly</strong><p>Ek din ya poore mahine ka tiffin choose karein.</p></div>
+ <div class="tifo-home-promise">
+  <div><span>⚡</span><b>Simple Ordering</b><small>Phone se aasaan order</small></div>
+  <div><span>🛡️</span><b>Safe & Secure</b><small>Order details protected</small></div>
+  <div><span>🥬</span><b>100% Pure Veg</b><small>Fresh vegetarian meals</small></div>
  </div>
 
  <h2 class="section-title">Hamare Menu Mein</h2>
