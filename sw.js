@@ -1,5 +1,5 @@
 const CACHE_NAME = "tifo-shell-v1";
-const APP_SHELL = ["/TIFO/", "/TIFO/index.html", "/TIFO/manifest.json", "/TIFO/tifo-icon.svg"];
+const APP_SHELL = ["/", "/index.html", "/manifest.json", "/tifo-icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
@@ -14,5 +14,5 @@ self.addEventListener("fetch", event => {
       caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
     }
     return response;
-  }).catch(() => caches.match(event.request).then(cached => cached || caches.match("/TIFO/"))));
+  }).catch(() => caches.match(event.request).then(cached => cached || caches.match("/"))));
 });
