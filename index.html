@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ed3e13">
 <meta name="description" content="TIFO – Ghar Jaisa Khana. Fresh homemade vegetarian tiffin and quick delivery.">
-<link rel="manifest" href="/TIFO/manifest.json">
-<link rel="icon" type="image/svg+xml" href="/TIFO/tifo-icon.svg">
-<link rel="apple-touch-icon" href="/TIFO/tifo-icon.svg">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/svg+xml" href="/tifo-icon.svg">
+<link rel="apple-touch-icon" href="/tifo-icon.svg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="TIFO">
@@ -1384,7 +1384,7 @@ listenToCustomerOrders();
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/TIFO/sw.js", { scope: "/TIFO/" }).catch(err => console.warn("TIFO app install support:", err));
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(err => console.warn("TIFO app install support:", err));
   });
 }
 </script>
