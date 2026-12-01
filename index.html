@@ -259,6 +259,15 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
 .tifo-home-promise{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 24px;padding:16px;background:#fff;border:1px solid var(--border);border-radius:17px}
 .tifo-home-promise>div{display:grid;grid-template-columns:38px 1fr;column-gap:8px;align-items:center}.tifo-home-promise span{grid-row:span 2;font-size:25px}.tifo-home-promise b{font-size:12px}.tifo-home-promise small{font-size:10px;color:var(--muted);margin-top:3px}
 @media(max-width:760px){.tifo-home-hero{grid-template-columns:1fr;padding:20px;gap:17px}.tifo-home-food{min-height:220px}.tifo-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tifo-service-card{min-height:165px;padding:14px}.tifo-service-heading{align-items:start;flex-direction:column}.tifo-service-heading h2{font-size:22px}.tifo-home-trust{gap:8px}.tifo-home-promise{padding:12px 8px;gap:5px}.tifo-home-promise>div{grid-template-columns:1fr;text-align:center;justify-items:center}.tifo-home-promise span{grid-row:auto}.tifo-home-promise b{font-size:10px}.tifo-home-promise small{font-size:9px}}
+.food-grid.breakfast-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.food-select img{display:block;width:100%;height:122px;object-fit:cover;background:#f4eee7}
+.food-photo-pending{height:122px;display:grid;place-items:center;text-align:center;padding:10px;background:#f4eee7;color:#766e66;font-size:12px;font-weight:700}
+.breakfast-home-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-food-card{border:1px solid var(--border);padding:0;text-align:left;color:var(--dark);cursor:pointer}
+.home-food-card img{width:100%;height:145px;object-fit:cover;display:block}
+.home-food-card .card-body{display:flex;flex-direction:column;gap:5px}
+.home-food-card small{color:var(--red);font-weight:800}
+@media(max-width:760px){.food-grid.breakfast-grid,.breakfast-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.food-select img,.food-photo-pending{height:115px}.home-food-card img{height:125px}}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -331,7 +340,7 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
    <div class="tifo-home-trust"><span>⚡ Easy Ordering</span><span>📍 Order Tracking</span><span>💬 Help & Support</span></div>
   </div>
   <div class="tifo-home-food">
-   <img src="./images (3).jpeg" alt="Fresh vegetarian TIFO meal">
+   <img src="./images - 2026-12-01T140940.166.jfif" alt="Fresh Aloo Paratha">
    <div class="tifo-food-sticker">100%<br><b>PURE VEG</b></div>
    <div class="tifo-food-caption"><b>Ghar jaisa swaad</b><small>Freshly prepared meals</small></div>
   </div>
@@ -375,6 +384,18 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
   <div class="card"><img src="./images (2).jpeg" alt="Dal Tadka"><div class="card-body"><h3>Dal Tadka</h3><span class="muted">Homemade dal</span></div></div>
   <div class="card"><img src="./images (1).jpeg" alt="Mix Veg"><div class="card-body"><h3>Mix Veg</h3><span class="muted">Fresh vegetables</span></div></div>
  </div>
+ <div class="section-head"><h2 class="section-title">Breakfast Menu 🌅</h2><span class="badge">Choose Any 2 · ₹150</span></div>
+ <p class="muted">Kisi bhi real food photo par tap karein — Breakfast page khulega aur item select ho jayega.</p>
+ <div class="food-grid breakfast-home-grid">
+  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Aloo Paratha')"><img src="./images - 2026-12-01T140940.166.jfif" alt="Aloo Paratha"><span class="card-body"><b>Aloo Paratha</b><small>Tap to choose</small></span></button>
+  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Paneer Paratha')"><img src="./images - 2026-12-01T141041.567.jfif" alt="Paneer Paratha"><span class="card-body"><b>Paneer Paratha</b><small>Tap to choose</small></span></button>
+  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Pyaz Paratha')"><img src="./images - 2026-12-01T141238.909.jfif" alt="Pyaaz Paratha"><span class="card-body"><b>Pyaaz Paratha</b><small>Tap to choose</small></span></button>
+  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Dahi Paratha')"><div class="food-photo-pending">Dahi Paratha photo upload pending</div><span class="card-body"><b>Dahi Paratha</b><small>Tap to choose</small></span></button>
+  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Fried Chana with Vegetables')"><img src="./images - 2026-12-01T141347.328.jfif" alt="Roasted Chana with Vegetables"><span class="card-body"><b>Roasted Chana with Vegetables</b><small>Tap to choose</small></span></button>
+  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Mix Fruit')"><img src="./images - 2026-12-01T141834.275.jfif" alt="Mix Fruit"><span class="card-body"><b>Mix Fruit</b><small>Tap to choose</small></span></button>
+  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Protein Shake')"><img src="./images - 2026-12-01T141950.752.jfif" alt="Protein Shake"><span class="card-body"><b>Protein Shake</b><small>Tap to choose</small></span></button>
+  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Poha')"><img src="./images - 2026-12-01T142022.876.jfif" alt="Poha"><span class="card-body"><b>Poha</b><small>Tap to choose</small></span></button>
+ </div>
  <div class="panel">
   <h3>Daily Tiffin – ₹150</h3>
   <p class="muted">2 sabzi, rice, boondi raita, salad, pickle aur aapki choice ki roti.</p>
@@ -388,14 +409,14 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
  <div class="panel">
   <h3>1. Apne 2 Breakfast Items Choose Karein</h3>
   <div class="food-grid breakfast-grid" style="margin-top:14px">
-   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🥔</div><h3>Aloo Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Aloo Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
-   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🧀</div><h3>Paneer Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Paneer Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
-   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🧅</div><h3>Pyaz Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Pyaz Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
-   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🥣</div><h3>Dahi Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Dahi Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
-   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🫘</div><h3>Fried Chana with Vegetables</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Fried Chana with Vegetables" onchange="handleBreakfastSelection(this)"></div></div></label>
-   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🍉</div><h3>Mix Fruit</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Mix Fruit" onchange="handleBreakfastSelection(this)"></div></div></label>
-   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🥤</div><h3>Protein Shake</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Protein Shake" onchange="handleBreakfastSelection(this)"></div></div></label>
-   <label class="card food-select"><div class="card-body"><div style="font-size:35px">🍲</div><h3>Poha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Poha" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><img src="./images - 2026-12-01T140940.166.jfif" alt="Aloo Paratha"><div class="card-body"><h3>Aloo Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Aloo Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><img src="./images - 2026-12-01T141041.567.jfif" alt="Paneer Paratha"><div class="card-body"><h3>Paneer Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Paneer Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><img src="./images - 2026-12-01T141238.909.jfif" alt="Pyaaz Paratha"><div class="card-body"><h3>Pyaaz Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Pyaz Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><div class="food-photo-pending">Dahi Paratha photo upload pending</div><div class="card-body"><h3>Dahi Paratha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Dahi Paratha" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><img src="./images - 2026-12-01T141347.328.jfif" alt="Roasted Chana with Vegetables"><div class="card-body"><h3>Roasted Chana with Vegetables</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Fried Chana with Vegetables" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><img src="./images - 2026-12-01T141834.275.jfif" alt="Mix Fruit"><div class="card-body"><h3>Mix Fruit</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Mix Fruit" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><img src="./images - 2026-12-01T141950.752.jfif" alt="Protein Shake"><div class="card-body"><h3>Protein Shake</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Protein Shake" onchange="handleBreakfastSelection(this)"></div></div></label>
+   <label class="card food-select"><img src="./images - 2026-12-01T142022.876.jfif" alt="Poha"><div class="card-body"><h3>Poha</h3><div class="select-line"><span>Select item</span><input type="checkbox" name="breakfastItem" value="Poha" onchange="handleBreakfastSelection(this)"></div></div></label>
   </div>
   <div class="summary">
    <div class="rowline"><span>Selected Items</span><b id="breakfastSelectedCount">0 / 2</b></div>
@@ -1090,6 +1111,18 @@ function selectedSabzis(){
 
 function selectedBreakfastItems(){
  return [...document.querySelectorAll('input[name="breakfastItem"]:checked')].map(x=>x.value);
+}
+function chooseBreakfastItem(item){
+ const checkbox=[...document.querySelectorAll('input[name="breakfastItem"]')].find(x=>x.value===item);
+ if(!checkbox){toast("Ye breakfast item nahi mila.");return;}
+ if(!checkbox.checked){
+  if(selectedBreakfastItems().length>=2){toast("Sirf 2 breakfast items select kar sakte hain. Pehle ek item unselect karein.");openPage("breakfast");return;}
+  checkbox.checked=true;
+  handleBreakfastSelection(checkbox);
+ }
+ openPage("breakfast");
+ const card=checkbox.closest(".food-select");
+ if(card){card.scrollIntoView({behavior:"smooth",block:"center"});}
 }
 function handleBreakfastSelection(changed){
  const chosen=selectedBreakfastItems();
