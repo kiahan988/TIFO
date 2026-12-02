@@ -31,13 +31,13 @@
 <div class="field"><label>Food Item Name *</label><input id="foodName" placeholder="Jaise Paneer Thali"></div>
 <div class="field"><label>Price (₹) *</label><input id="foodPrice" type="number" min="1" placeholder="150"></div>
 <div class="field"><label>Food Photo</label><input id="foodFile" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><input id="foodPhoto" type="hidden"><div class="hint" id="foodUploadMsg">Gallery ya camera se dish photo select karein (max 5 MB).</div><img id="foodPreview" class="photo-preview hidden" alt="Food photo preview"></div>
-<div class="field"><label>Category</label><select id="foodCategory"><option>Meals</option><option>Breakfast</option><option>Snacks</option><option>Beverages</option><option>Desserts</option><option>Other</option></select></div>
+<div class="field"><label>Category</label><select id="foodCategory"><option>North Indian</option><option>South Indian</option><option>Chinese</option><option>Continental</option><option>Fast Food</option><option>Pizza</option><option>Burger & Sandwich</option><option>Rolls & Momos</option><option>Breakfast</option><option>Meals & Thali</option><option>Snacks & Chaat</option><option>Sweets & Desserts</option><option>Bakery</option><option>Beverages</option><option>Healthy Food</option><option>Other</option><option>Other</option></select></div>
 </div><button type="button" class="secondary" id="addItem">+ Add this item to list</button><div id="draftMenu" class="small" style="margin-top:12px">Abhi menu item add nahi hua.</div><div class="field"><label>Shop ka menu / special information</label><textarea id="menuNote" placeholder="Popular dishes, veg/non-veg details, etc."></textarea></div></div>
 <div class="formstep hidden" data-panel="4"><h2>Shop timing aur order settings</h2><p class="sub">Customer ko shop kab available dikhegi.</p><div class="grid">
 <div class="field"><label>Opening Time *</label><input id="openTime" type="time" required></div>
 <div class="field"><label>Closing Time *</label><input id="closeTime" type="time" required></div>
 <div class="field"><label>Weekly Off</label><select id="weeklyOff"><option>None</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
-<div class="field"><label>Average Preparation Time</label><select id="prepTime"><option>15-20 minutes</option><option>20-30 minutes</option><option>30-45 minutes</option><option>45-60 minutes</option></select></div>
+
 </div><div class="notice">Payment TIFO collect karega. Merchant ko automatic payout nahi hoga. Aapko merchant settlement manually karna hai. TIFO commission: <b>20% per successful order</b>.</div></div>
 <div class="actions"><button type="button" class="secondary" id="backStep">Back</button><button type="button" id="nextStep">Continue</button><button type="submit" id="submitMerchant" class="hidden">Submit for TIFO Approval</button></div>
 </form></section>
