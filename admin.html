@@ -146,6 +146,7 @@
  <nav class="nav" id="nav">
   <button class="active" data-page="overview"><span class="ico">▦</span>Overview</button>
   <button data-page="food"><span class="ico">🍱</span>Food Orders</button>
+  <button data-page="merchants"><span class="ico">🏪</span>Shop Verification</button>
   <button data-page="parcel"><span class="ico">📦</span>Parcel Orders</button>
   <button data-page="payments"><span class="ico">₹</span>Payments</button>
   <button data-page="customers"><span class="ico">♙</span>Customers</button>
@@ -221,6 +222,11 @@
   <div class="support-thread"><div class="support-thread-head" id="supportThreadTitle">Conversation select karein</div><div class="support-thread-messages" id="supportThreadMessages"><div class="empty">Left side se customer chat select karein.</div></div><form class="support-reply" id="supportReplyForm"><input id="supportReplyInput" maxlength="1000" placeholder="Customer ko reply likhein..." disabled required><button id="supportReplyButton" disabled>Reply</button></form></div>
  </div>
 </section>
+<section class="page" id="merchants">
+ <div class="welcome"><div><h2>Shop Verification</h2><p>Nayi shops ki details aur documents check karke approve ya reject karein.</p></div><span class="pill" id="merchantPendingCount">PENDING</span></div>
+ <div class="panel"><div class="panel-head"><div><h3>Pending Shop Applications</h3><div class="sub">Merchant registration se aane wali applications</div></div><button type="button" class="save-status" id="refreshMerchants">Refresh</button></div><div id="merchantApplications" class="empty">Login ke baad applications load hongi.</div></div>
+ <div class="panel"><h3>Approval note</h3><p class="muted-note">Approve karne par shop ka status approved hoga. Rejected shops customer listing mein live nahi hongi.</p></div>
+</section>
  <section class="page" id="menu"><div class="panel-head"><div><h3>Menu & Plans</h3><div class="sub">Current TIFO catalogue structure</div></div><span class="pill">VIEW ONLY</span></div><div class="cards">
   <div class="info-card"><h4>Daily Tiffin</h4><p>Base price ₹150<br>Choose exactly 2 sabzis<br>Rice, boondi raita, salad & pickle included<br>Butter roti ₹15 · Water bottle ₹20</p><span class="tag">UPI prepaid only</span></div>
   <div class="info-card"><h4>Monthly 3-Time Plan</h4><p>30 days · ₹12,000<br>Meals at 10 AM, 2 PM and 10 PM<br>Plain rice and boondi raita included</p><span class="tag">Monthly subscription</span></div>
@@ -236,7 +242,7 @@
 </main>
 </div>
 <script>
-const labels={overview:"Overview",food:"Food Orders",parcel:"Parcel Orders",payments:"Payments",customers:"Customers",support:"Support",menu:"Menu & Plans",settings:"Settings"};
+const labels={overview:"Overview",food:"Food Orders",merchants:"Shop Verification",parcel:"Parcel Orders",payments:"Payments",customers:"Customers",support:"Support",menu:"Menu & Plans",settings:"Settings"};
 function showPage(id){if(!labels[id])return;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));document.getElementById("crumb").textContent=labels[id];document.getElementById("title").textContent=id==="overview"?"Dashboard Overview":labels[id];window.scrollTo({top:0,behavior:"smooth"});}
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
@@ -251,7 +257,7 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
  const ADMIN_UID="DicY4PAU4uRWnBUXTybKlJnKbxg1";
  const ADMIN_EMAIL="kishangihar8@gmail.com";
  let auth,db,unsubscribe=null,allOrders=[];
- let supportUnsubscribe=null,supportMessages=[],selectedSupportUid=null; 
+ let supportUnsubscribe=null,supportMessages=[],selectedSupportUid=null,merchantUnsubscribe=null; 
  let audioContext=null,buzzerEnabled=false,alertTimer=null;
  async function unlockBuzzer(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;audioContext=audioContext||new C();if(audioContext.state==="suspended")await audioContext.resume();return audioContext.state==="running";}catch(e){console.warn("Audio unlock:",e);return false;}}
  async function playNewOrderBuzzer(){try{if(!buzzerEnabled)return;const ok=await unlockBuzzer();if(!ok)return;const t=audioContext.currentTime;[0,.42,.84,1.26,1.68,2.10,2.52,2.94,3.36].forEach((offset,index)=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type="square";o.frequency.setValueAtTime(index%2===0?1046:784,t+offset);o.frequency.setValueAtTime(index%2===0?784:1046,t+offset+.16);g.gain.setValueAtTime(.0001,t+offset);g.gain.exponentialRampToValueAtTime(.72,t+offset+.025);g.gain.setValueAtTime(.72,t+offset+.24);g.gain.exponentialRampToValueAtTime(.0001,t+offset+.36);o.connect(g);g.connect(audioContext.destination);o.start(t+offset);o.stop(t+offset+.38);});if(navigator.vibrate)navigator.vibrate([350,120,350,120,500,120,500]);}catch(e){console.warn("Buzzer:",e);}}
@@ -453,11 +459,37 @@ document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=
   supportUnsubscribe=db.collection("supportMessages").onSnapshot(snap=>{supportMessages=snap.docs.map(d=>d.data());renderSupport();},err=>{document.getElementById("supportConnection").textContent="RULES ERROR";console.error("Support chat listener:",err);});
  }
 
+ function listenToMerchantApplications(){
+  if(merchantUnsubscribe)merchantUnsubscribe();
+  merchantUnsubscribe=db.collection("merchants").where("status","==","pending").onSnapshot(async snap=>{
+   const host=document.getElementById("merchantApplications"),count=document.getElementById("merchantPendingCount");
+   count.textContent=snap.size+" PENDING";
+   if(!snap.size){host.innerHTML='<div class="empty"><div class="empty-icon">🏪</div><b>Koi pending shop application nahi hai</b><p>Nayi merchant registration yahan live dikhegi.</p></div>';return;}
+   const rows=await Promise.all(snap.docs.map(async doc=>{
+    const d=doc.data();let menu=[];
+    try{const ms=await db.collection("merchantMenu").where("merchantId","==",doc.id).get();menu=ms.docs.map(x=>x.data());}catch(e){}
+    const files=[["FSSAI",d.fssai],["GST",d.gst],["PAN",d.pan],["Trade Licence",d.tradeLicense]].filter(x=>x[1]);
+    const docsHtml=files.length?files.map(x=>'<div class="sub">'+safe(x[0])+': '+safe(x[1])+'</div>').join(""):'<div class="sub">Documents not supplied</div>';
+    const menuHtml=menu.length?menu.map(x=>'<div class="sub">• '+safe(x.name)+' · '+safe(x.category||"Other")+' · '+money(x.price)+'</div>').join(""):'<div class="sub">Menu not found</div>';
+    return '<article class="info-card" style="margin:12px 0"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><h4>'+safe(d.shopName||"Shop")+'</h4><span class="status-chip pending">Pending</span></div><p><b>Owner:</b> '+safe(d.ownerName||"—")+' · <b>Type:</b> '+safe(d.shopType||"—")+'</p><p><b>Contact:</b> '+safe(d.phone||"—")+' · '+safe(d.email||"—")+'</p><p><b>Address:</b> '+safe(d.address||"—")+', '+safe(d.city||"")+' - '+safe(d.pin||"")+'</p>'+(d.logoUrl?'<p><img src="'+safe(d.logoUrl)+'" alt="Shop logo" style="width:74px;height:74px;object-fit:cover;border-radius:10px"></p>':'')+(d.coverUrl?'<p><img src="'+safe(d.coverUrl)+'" alt="Shop cover" style="width:100%;max-height:150px;object-fit:cover;border-radius:10px"></p>':'')+'<div style="margin-top:8px"><b>Documents</b>'+docsHtml+'</div><div style="margin-top:8px"><b>Menu ('+menu.length+' items)</b>'+menuHtml+'</div><div style="display:flex;gap:8px;margin-top:14px"><button type="button" data-merchant-approve="'+safe(doc.id)+'" class="save-status">Approve Shop</button><button type="button" data-merchant-reject="'+safe(doc.id)+'" style="background:#fdecec;color:#a22;border:1px solid #f2caca;border-radius:8px;padding:8px 12px">Reject</button></div></article>';
+   }));
+   host.innerHTML=rows.join("");
+  },e=>{document.getElementById("merchantApplications").innerHTML='<div class="empty"><b>Applications load nahi hui</b><p>'+safe(e.message)+'</p></div>';});
+ }
+ document.getElementById("refreshMerchants").addEventListener("click",()=>listenToMerchantApplications());
+ document.getElementById("merchantApplications").addEventListener("click",async e=>{
+  const approve=e.target.closest("[data-merchant-approve]"),reject=e.target.closest("[data-merchant-reject]");const btn=approve||reject;if(!btn)return;
+  const id=btn.dataset.merchantApprove||btn.dataset.merchantReject;const status=approve?"approved":"rejected";
+  if(!confirm((approve?"Is shop ko approve":"Is shop ko reject")+" karna hai?"))return;
+  btn.disabled=true;try{await db.collection("merchants").doc(id).update({status,reviewedAt:firebase.firestore.FieldValue.serverTimestamp(),reviewedBy:auth.currentUser.uid});}
+  catch(err){alert("Status update nahi hua: "+err.message);btn.disabled=false;}
+ });
  async function startAdmin(user){
   if(user.uid!==ADMIN_UID||user.email!==ADMIN_EMAIL){await auth.signOut();gate.style.display="grid";showError("Is account ko TIFO Admin permission nahi hai.");return;}
   try{
    gate.style.display="none";setState("LIVE");
    listenToSupportMessages();
+   listenToMerchantApplications();
    document.getElementById("adminNotice").innerHTML="<strong>Firebase: LIVE</strong> — naye orders dashboard par aa rahe hain. UPI payment ko bank/UPI app mein confirm karne ke baad hi paid mark karein.";
    if(unsubscribe)unsubscribe();
    let initialOrdersSnapshotLoaded=false;
