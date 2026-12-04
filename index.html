@@ -272,7 +272,18 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<style id="tifo-marketplace-style">
+20133<style id="tifo-marketplace-nav-fix">
+header{display:none!important}
+body{padding-bottom:78px}
+.tifo-bottom-nav{display:flex!important;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;z-index:100;justify-content:space-around;align-items:center;padding:8px 3px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #00000008}
+.tifo-bottom-nav button{border:0;background:transparent;color:#777;font-size:9px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 5px;min-width:55px}
+.tifo-bottom-nav button span{font-size:20px;line-height:1.2}
+.tifo-bottom-nav button.active{color:#e65b43}
+.market-detail-placeholder,.market-menu-placeholder{display:grid;place-items:center;background:#fff0e9;color:#b75b47;font-size:52px}
+.market-menu-placeholder{width:108px;height:100px;border-radius:11px;flex-shrink:0}
+.market-menu-sticky{position:sticky;top:0;z-index:4;background:#fff;display:flex;gap:8px;overflow:auto;padding:10px 13px;border-bottom:1px solid #eee}
+.market-menu-cat{border:1px solid #eee;background:#fff;border-radius:18px;padding:8px 12px;white-space:nowrap;font-size:11px;font-weight:800;color:#5a504b}
+</style><style id="tifo-marketplace-style">
 :root{--tm-red:#e65b43;--tm-ink:#24201e;--tm-muted:#85817e;--tm-bg:#f7f7f7;--tm-line:#efeeec}
 body{background:var(--tm-bg);color:var(--tm-ink);font-family:Inter,Arial,sans-serif}
 header{background:#fff;border-bottom:1px solid var(--tm-line)}
@@ -566,13 +577,12 @@ main{max-width:900px;padding:0 0 28px}
  Customer Help: Chat with TIFO support directly on this website.
 </footer>
 
-<div class="bottom-nav">
+<div class="bottom-nav tifo-bottom-nav">
  <button class="active" data-page="home" onclick="openPage('home')"><span>⌂</span>Home</button>
- <button data-page="daily" onclick="openPage('daily')"><span>🍱</span>Daily</button>
- <button data-page="monthly" onclick="openPage('monthly')"><span>📅</span>Monthly</button>
- <button data-page="parcel" onclick="openPage('parcel')"><span>📦</span>Send</button>
- <button data-page="cart" onclick="openPage('cart')"><span>🛒</span>Cart</button>
- <button data-page="track" onclick="openPage('track')"><span>📦</span>Track</button>
+ <button onclick="document.getElementById('marketRestaurants').scrollIntoView({behavior:'smooth'})"><span>🍽</span>Shops</button>
+ <button data-page="parcel" onclick="openPage('parcel')"><span>📦</span>Send Anything</button>
+ <button data-page="market-cart" onclick="openPage('market-cart')"><span>🛒</span>Cart</button>
+ <button data-page="track" onclick="openPage('track')"><span>♙</span>Orders</button>
 </div>
 <button class="help-fab" id="helpFab" type="button" onclick="toggleTifoHelp()">💬 Help</button>
 <section class="help-chat" id="helpChat" aria-label="TIFO customer help chat">
