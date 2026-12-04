@@ -271,6 +271,28 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<style id="tifo-marketplace-style">
+:root{--market-orange:#d96b55;--market-bg:#f7f7f7}
+#home.page.active,#market-shop.page.active,#market-cart.page.active{background:var(--market-bg);min-height:100vh}
+#home.page.active{padding:0 0 28px}
+.market-top{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 10px;background:#fff}
+.market-brand{font-size:25px;font-weight:1000;color:#ed3e13;letter-spacing:1.4px}.market-brand small{display:block;font-size:9px;color:#211c18;letter-spacing:1.7px}
+.market-location{font-size:12px;color:#615c57;margin-top:9px}.market-location button{border:0;background:none;color:#078345;font-weight:800}
+.market-cart{border:0;border-radius:12px;background:#fff0e9;color:#ed3e13;padding:12px;font-weight:900}
+.market-search{display:flex;gap:10px;align-items:center;margin:12px 16px;padding:0 14px;background:white;border:1px solid #eee;border-radius:13px;height:48px;color:#777}
+.market-search input{border:0;padding:8px 0;outline:0;min-width:0}.market-banner{margin:12px 16px;border-radius:19px;padding:23px;background:linear-gradient(120deg,#3a0c9e,#5c20e7 65%,#9b4dff);color:white;display:flex;justify-content:space-between;overflow:hidden;min-height:205px}
+.market-banner small{font-weight:900;letter-spacing:1px;color:#c9b5ff}.market-banner h1{font-size:29px;line-height:1.05;margin:10px 0}.market-banner p{font-size:12px;color:#eee3ff}.market-banner button{border:0;border-radius:20px;padding:11px 15px;background:white;color:#5120bb;font-weight:900}.market-banner-art{font-size:40px;line-height:1.3;transform:rotate(-12deg);align-self:center}
+.market-section-head{display:flex;justify-content:space-between;align-items:end;margin:24px 16px 12px}.market-section-head small{font-size:10px;color:#d96b55;font-weight:900;letter-spacing:1px}.market-section-head h2{font-size:21px;margin:5px 0}.market-section-head p{font-size:12px;color:#777;margin:3px 0}
+.market-categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:0 15px}.market-categories button{border:0;background:white;border-radius:13px;padding:12px 3px;font-size:11px;font-weight:800;color:#333;box-shadow:0 2px 9px #00000008}.market-categories span{display:block;font-size:27px;margin-bottom:6px}
+.market-send{display:flex;align-items:center;gap:12px;text-align:left;margin:19px 16px 24px;width:calc(100% - 32px);border:1px solid #f1cbbb;border-radius:16px;background:linear-gradient(110deg,#fff0e8,#fff);padding:15px;color:#211c18}.market-send>span:first-child{font-size:31px}.market-send span:nth-child(2){flex:1}.market-send b,.market-send small{display:block}.market-send small{font-size:11px;color:#777;margin-top:4px}.market-send strong{font-size:11px;color:#d96b55;white-space:nowrap}
+.market-shop-list{display:grid;gap:13px;padding:0 14px}.market-shop-card{background:white;border-radius:17px;overflow:hidden;box-shadow:0 3px 12px #0000000a;cursor:pointer}.market-shop-cover{width:100%;height:165px;object-fit:cover;background:#eee;display:block}.market-shop-info{padding:12px 13px}.market-shop-info h3{font-size:16px;margin:0 0 5px}.market-shop-meta{font-size:11px;color:#777;display:flex;gap:10px;flex-wrap:wrap}.market-shop-tag{display:inline-block;margin-top:8px;padding:5px 8px;background:#eaf7ee;color:#087a43;border-radius:20px;font-size:10px;font-weight:800}.market-loading,.market-empty{padding:25px;text-align:center;color:#777;background:white;border-radius:14px}
+.market-page-head{display:flex;justify-content:space-between;align-items:center;padding:14px;background:white;position:sticky;top:0;z-index:5}.market-page-head button{border:0;background:#fff0e9;color:#b84d38;padding:9px 12px;border-radius:10px;font-weight:800}
+.market-detail-cover{width:100%;height:190px;object-fit:cover;background:#eee}.market-detail-info{background:white;padding:16px;margin-bottom:12px}.market-detail-info h1{font-size:23px;margin:0 0 7px}.market-menu-group{padding:0 13px}.market-menu-group h3{margin:19px 2px 10px}.market-menu-item{display:flex;gap:12px;background:white;border-radius:14px;padding:12px;margin-bottom:10px;align-items:center}.market-menu-item img{width:100px;height:96px;object-fit:cover;border-radius:11px;background:#eee}.market-menu-copy{flex:1;min-width:0}.market-menu-copy b{font-size:14px}.market-menu-copy p{font-size:11px;color:#777;margin:5px 0}.market-menu-price{font-weight:900;margin-top:7px}.market-add{border:1px solid #d96b55;color:#d96b55;background:white;border-radius:9px;padding:7px 15px;font-weight:900;margin-top:7px}.market-qty{display:flex;gap:12px;align-items:center;margin-top:7px}.market-qty button{border:0;background:#fff0e9;color:#c65d47;border-radius:8px;padding:6px 11px;font-weight:900}
+.market-cart-body{padding:14px}.market-cart-item{display:flex;gap:12px;padding:13px;background:white;border-radius:14px;margin-bottom:11px}.market-cart-item img{width:88px;height:88px;object-fit:cover;border-radius:10px}.market-cart-item>div{flex:1}.market-cart-item small{display:block;color:#777;margin-top:4px}.market-notes,.market-bill{background:white;border-radius:15px;padding:16px;margin:13px 0}.market-bill .rowline{font-size:13px}.market-checkout{background:white;border-radius:15px;padding:16px;margin-top:13px}.market-checkout input,.market-checkout textarea{margin:5px 0 10px}.market-place{width:100%;background:#d96b55;color:white;border:0;border-radius:12px;padding:15px;font-weight:900;margin-top:10px}.market-sticky-total{position:sticky;bottom:0;background:#fff;padding:12px 15px;border-top:1px solid #eee}
+.market-footnote{text-align:center;color:#999;font-size:11px;padding:25px}
+@media(min-width:760px){.market-top,.market-search,.market-banner,.market-categories,.market-send,.market-section-head,.market-shop-list{max-width:760px;margin-left:auto;margin-right:auto}.market-shop-list{grid-template-columns:repeat(2,1fr)}.market-banner{min-height:240px}.market-categories{grid-template-columns:repeat(8,1fr)}}
+</style>
 </head>
 <body>
 
@@ -327,82 +349,29 @@ footer{text-align:center;padding:25px 15px;color:var(--muted);font-size:12px}
 </div>
 <main>
 <section class="page active" id="home">
- <div class="tifo-home-hero">
-  <div class="tifo-home-copy">
-   <div class="tifo-home-kicker">🛵 FAST • FRESH • RELIABLE</div>
-   <div class="tifo-home-brand">TIFO <span>PURE VEG</span></div>
-   <h1>Ghar Jaisa Khana.<br><em>Delivery bhi aasaan!</em></h1>
-   <p>Daily tiffin ho, monthly khana ya parcel bhejna ho — TIFO se ghar baithe order karein.</p>
-   <div class="tifo-home-actions">
-    <button class="btn" onclick="openPage('daily')">🍱 Order Food</button>
-    <button class="btn secondary" onclick="openPage('parcel')">📦 Send a Parcel</button>
-   </div>
-   <div class="tifo-home-trust"><span>⚡ Easy Ordering</span><span>📍 Order Tracking</span><span>💬 Help & Support</span></div>
-  </div>
-  <div class="tifo-home-food">
-   <img src="./images - 2026-12-01T140940.166.jfif" alt="Fresh Aloo Paratha">
-   <div class="tifo-food-sticker">100%<br><b>PURE VEG</b></div>
-   <div class="tifo-food-caption"><b>Ghar jaisa swaad</b><small>Freshly prepared meals</small></div>
-  </div>
+ <div class="market-top">
+  <div><div class="market-brand">TIFO <small>GHAR JAISA KHANA</small></div><div class="market-location">📍 <span id="marketLocation">Delivery location set karein</span> <button onclick="marketSetAddress()">Change</button></div></div>
+  <button class="market-cart" onclick="openPage('market-cart')">🛒 <span id="marketCartCount">0</span></button>
  </div>
-
- <div class="tifo-service-heading">
-  <div><span class="eyebrow">TIFO SERVICES</span><h2>What can we deliver for you?</h2></div>
-  <span class="tifo-service-note">Choose a service to get started →</span>
+ <div class="market-search"><span>⌕</span><input id="marketSearch" placeholder="Search restaurants, dishes..." oninput="marketRenderShops()"><span>☘</span></div>
+ <div class="market-banner"><div><small>TIFO FOOD DELIVERY</small><h1>What are you<br>craving today?</h1><p>Discover local restaurants and order your favourites.</p><button onclick="document.getElementById('marketRestaurants').scrollIntoView({behavior:'smooth'})">Explore Restaurants →</button></div><div class="market-banner-art">🍕<br>🍔<br>🍛</div></div>
+ <div class="market-section-head"><div><small>EXPLORE BY CATEGORY</small><h2>What would you like?</h2></div></div>
+ <div class="market-categories">
+  <button onclick="marketCategory('All')"><span>🍽️</span>All</button><button onclick="marketCategory('Pizza')"><span>🍕</span>Pizza</button><button onclick="marketCategory('Burger')"><span>🍔</span>Burger</button><button onclick="marketCategory('Biryani')"><span>🍚</span>Biryani</button><button onclick="marketCategory('Chinese')"><span>🥡</span>Chinese</button><button onclick="marketCategory('South Indian')"><span>🥞</span>South Indian</button><button onclick="marketCategory('Sweets')"><span>🍨</span>Sweets</button><button onclick="marketCategory('Pure Veg')"><span>🥗</span>Pure Veg</button>
  </div>
- <div class="tifo-service-grid">
-  <button class="tifo-service-card tifo-orange" onclick="openPage('breakfast')">
-   <span class="tifo-service-icon">🌅</span><b>Breakfast Combo</b><small>8 options mein se apni pasand ke koi bhi 2 items</small><strong>2 Items · ₹150 →</strong>
-  </button>
-  <button class="tifo-service-card tifo-orange" onclick="openPage('daily')">
-   <span class="tifo-service-icon">🍱</span><b>Daily Tiffin</b><small>Ghar jaisa swaad, rozana taaza khana</small><strong>Order Now →</strong>
-  </button>
-  <button class="tifo-service-card tifo-green" onclick="openPage('monthly')">
-   <span class="tifo-service-icon">🗓️</span><b>Monthly Plans</b><small>Roz ke khane ki planning, ek hi baar</small><strong>View Plans →</strong>
-  </button>
-  <button class="tifo-service-card tifo-purple" onclick="openPage('parcel')">
-   <span class="tifo-service-icon">📦</span><b>Send Anything</b><small>Parcel, documents aur zaroori samaan bhejein</small><strong>Book Delivery →</strong>
-  </button>
-  <button class="tifo-service-card tifo-red" onclick="openPage('track')">
-   <span class="tifo-service-icon">📍</span><b>Live Order Tracking</b><small>Apne order ka status yahin check karein</small><strong>Track Order →</strong>
-  </button>
-  <button class="tifo-service-card tifo-dark" onclick="toggleTifoHelp(true)">
-   <span class="tifo-service-icon">🎧</span><b>Help & Support</b><small>Koi sawal ya dikkat? TIFO team se baat karein</small><strong>Chat Now →</strong>
-  </button>
- </div>
-
- <div class="tifo-home-promise">
-  <div><span>⚡</span><b>Simple Ordering</b><small>Phone se aasaan order</small></div>
-  <div><span>🛡️</span><b>Safe & Secure</b><small>Order details protected</small></div>
-  <div><span>🥬</span><b>100% Pure Veg</b><small>Fresh vegetarian meals</small></div>
- </div>
-
- <h2 class="section-title">Hamare Menu Mein</h2>
- <div class="food-grid">
-  <div class="card"><img src="./images (3).jpeg" alt="Aloo Matar"><div class="card-body"><h3>Aloo Matar</h3><span class="muted">Fresh sabzi</span></div></div>
-  <div class="card"><img src="./images.jpeg" alt="Matar Paneer"><div class="card-body"><h3>Matar Paneer</h3><span class="muted">Special sabzi</span></div></div>
-  <div class="card"><img src="./images (2).jpeg" alt="Dal Tadka"><div class="card-body"><h3>Dal Tadka</h3><span class="muted">Homemade dal</span></div></div>
-  <div class="card"><img src="./images (1).jpeg" alt="Mix Veg"><div class="card-body"><h3>Mix Veg</h3><span class="muted">Fresh vegetables</span></div></div>
- </div>
- <div class="section-head"><h2 class="section-title">Breakfast Menu 🌅</h2><span class="badge">Choose Any 2 · ₹150</span></div>
- <p class="muted">Kisi bhi real food photo par tap karein — Breakfast page khulega aur item select ho jayega.</p>
- <div class="food-grid breakfast-home-grid">
-  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Aloo Paratha')"><img src="./images - 2026-12-01T140940.166.jfif" alt="Aloo Paratha"><span class="card-body"><b>Aloo Paratha</b><small>Tap to choose</small></span></button>
-  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Paneer Paratha')"><img src="./images - 2026-12-01T141041.567.jfif" alt="Paneer Paratha"><span class="card-body"><b>Paneer Paratha</b><small>Tap to choose</small></span></button>
-  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Pyaz Paratha')"><img src="./images - 2026-12-01T141238.909.jfif" alt="Pyaaz Paratha"><span class="card-body"><b>Pyaaz Paratha</b><small>Tap to choose</small></span></button>
-  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Dahi Paratha')"><div class="food-photo-pending">Dahi Paratha photo upload pending</div><span class="card-body"><b>Dahi Paratha</b><small>Tap to choose</small></span></button>
-  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Fried Chana with Vegetables')"><img src="./images - 2026-12-01T141347.328.jfif" alt="Roasted Chana with Vegetables"><span class="card-body"><b>Roasted Chana with Vegetables</b><small>Tap to choose</small></span></button>
-  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Mix Fruit')"><img src="./images - 2026-12-01T141834.275.jfif" alt="Mix Fruit"><span class="card-body"><b>Mix Fruit</b><small>Tap to choose</small></span></button>
-  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Protein Shake')"><img src="./images - 2026-12-01T141950.752.jfif" alt="Protein Shake"><span class="card-body"><b>Protein Shake</b><small>Tap to choose</small></span></button>
-  <button type="button" class="card home-food-card" onclick="chooseBreakfastItem('Poha')"><img src="./images - 2026-12-01T142022.876.jfif" alt="Poha"><span class="card-body"><b>Poha</b><small>Tap to choose</small></span></button>
- </div>
- <div class="panel">
-  <h3>Daily Tiffin – ₹150</h3>
-  <p class="muted">2 sabzi, rice, boondi raita, salad, pickle aur aapki choice ki roti.</p>
-  <button class="btn" onclick="openPage('daily')">Order Now</button>
- </div>
+ <button class="market-send" onclick="openPage('parcel')"><span>📦</span><span><b>Send Anything</b><small>Parcel · Documents · Lunch Box · Anything</small></span><strong>Book now →</strong></button>
+ <div class="market-section-head" id="marketRestaurants"><div><small>LOCAL FAVOURITES</small><h2>Restaurants near you</h2><p>Verified TIFO merchant partners</p></div><span id="marketShopCount"></span></div>
+ <div id="marketShopList" class="market-shop-list"><div class="market-loading">Nearby restaurants load ho rahe hain...</div></div>
+ <div class="market-footnote">TIFO • Food delivery & Send Anything</div>
 </section>
-
+<section class="page" id="market-shop">
+ <div class="market-page-head"><button onclick="openPage('home')">← Back</button><button onclick="openPage('market-cart')">🛒 Cart <span id="marketCartCount2">0</span></button></div>
+ <div id="marketShopDetail"></div>
+</section>
+<section class="page" id="market-cart">
+ <div class="market-page-head"><button onclick="openPage('market-shop')">← Back to shop</button><b>My Cart</b><button onclick="marketClearCart()">Clear</button></div>
+ <div id="marketCartBody"></div>
+</section>
 <section class="page" id="breakfast">
  <div class="section-head"><h1>Breakfast Combo 🌅</h1><span class="badge">Any 2 Items · ₹150</span></div>
  <p class="muted">Neeche diye gaye 8 options mein se apni pasand ke koi bhi 2 items select karein. Har combination ₹150 ka hai.</p>
@@ -1484,6 +1453,74 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(err => console.warn("TIFO app install support:", err));
   });
 }
+</script>
+
+<script id="tifo-marketplace-app">
+let marketShops=[],marketMenu=[],marketActiveShop=null,marketCart=JSON.parse(localStorage.getItem("tifoMarketCart")||"[]"),marketFilter="All";
+function marketEsc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function marketSave(){localStorage.setItem("tifoMarketCart",JSON.stringify(marketCart));marketUpdateCount();}
+function marketUpdateCount(){const n=marketCart.reduce((a,x)=>a+x.qty,0);["marketCartCount","marketCartCount2"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n;});}
+function marketCategory(c){marketFilter=c;marketRenderShops();document.getElementById("marketRestaurants").scrollIntoView({behavior:"smooth"});}
+async function marketLoadShops(){
+ const host=document.getElementById("marketShopList");if(!window.tifoDb){host.innerHTML='<div class="market-empty">Firebase connect nahi hua. Thodi der baad refresh karein.</div>';return;}
+ try{const snap=await tifoDb.collection("merchants").where("status","==","approved").get();marketShops=snap.docs.map(d=>({id:d.id,...d.data()}));marketRenderShops();}
+ catch(e){host.innerHTML='<div class="market-empty">Shops load nahi hui. Firestore permissions check karein.<br><small>'+marketEsc(e.message)+'</small></div>';}
+}
+function marketRenderShops(){
+ const host=document.getElementById("marketShopList");if(!host)return;
+ const q=(document.getElementById("marketSearch")?.value||"").trim().toLowerCase();
+ const list=marketShops.filter(x=>{const hay=[x.shopName,x.shopType,x.city,x.address].join(" ").toLowerCase();const cat=marketFilter==="All"||hay.includes(marketFilter.toLowerCase())||(marketFilter==="Pure Veg"&&String(x.shopType||"").toLowerCase().includes("veg"));return cat&&(!q||hay.includes(q));});
+ document.getElementById("marketShopCount").textContent=list.length+" shops";
+ host.innerHTML=list.length?list.map(x=>'<article class="market-shop-card" onclick="marketOpenShop(\''+marketEsc(x.id)+'\')"><img class="market-shop-cover" src="'+marketEsc(x.coverUrl||x.logoUrl||"")+'" alt="'+marketEsc(x.shopName||"Restaurant")+'" onerror="this.style.display=\'none\'"><div class="market-shop-info"><h3>'+marketEsc(x.shopName||"Restaurant")+'</h3><div class="market-shop-meta"><span>🏪 '+marketEsc(x.shopType||"Restaurant")+'</span><span>📍 '+marketEsc([x.city,x.pin].filter(Boolean).join(", "))+'</span></div><span class="market-shop-tag">✓ TIFO verified partner</span></div></article>').join(""):'<div class="market-empty">Abhi approved restaurants available nahi hain. Merchant approval ke baad shops yahan dikhengi.</div>';
+}
+async function marketOpenShop(id){
+ const shop=marketShops.find(x=>x.id===id);if(!shop)return;marketActiveShop=shop;
+ openPage("market-shop");const host=document.getElementById("marketShopDetail");host.innerHTML='<div class="market-loading">Menu load ho raha hai...</div>';
+ try{const snap=await tifoDb.collection("merchantMenu").where("merchantId","==",id).get();marketMenu=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.available!==false);
+ const items=marketMenu.map(x=>'<article class="market-menu-item"><img src="'+marketEsc(x.photoUrl||"")+'" alt="'+marketEsc(x.name)+'" onerror="this.style.visibility=\'hidden\'"><div class="market-menu-copy"><b>'+marketEsc(x.name||"Food item")+'</b><p>'+marketEsc(x.description||x.category||"Freshly prepared")+'</p><div class="market-menu-price">₹'+Number(x.price||0).toFixed(2)+'</div><div id="marketQty-'+marketEsc(x.id)+'">'+marketQtyControl(x.id)+'</div></div></article>').join("");
+ host.innerHTML='<img class="market-detail-cover" src="'+marketEsc(shop.coverUrl||shop.logoUrl||"")+'" onerror="this.style.display=\'none\'"><div class="market-detail-info"><h1>'+marketEsc(shop.shopName)+'</h1><div class="market-shop-meta">✓ Verified · '+marketEsc(shop.shopType||"Restaurant")+' · '+marketEsc(shop.address||shop.city||"")+'</div></div><div class="market-menu-group"><h3>Menu & Dishes</h3>'+(items||'<div class="market-empty">Is shop ka menu abhi add nahi hua hai.</div>')+'</div>';
+ }catch(e){host.innerHTML='<div class="market-empty">Menu load nahi hua: '+marketEsc(e.message)+'</div>';}
+}
+function marketQtyControl(id){const x=marketCart.find(i=>i.id===id);return x?'<div class="market-qty"><button onclick="marketChangeQty(\''+id+'\',-1)">−</button><b>'+x.qty+'</b><button onclick="marketChangeQty(\''+id+'\',1)">+</button></div>':'<button class="market-add" onclick="marketAdd(\''+id+'\')">ADD +</button>';}
+function marketAdd(id){
+ const item=marketMenu.find(x=>x.id===id);if(!item||!marketActiveShop)return;
+ if(marketCart.length&&marketCart[0].merchantId!==marketActiveShop.id){if(!confirm("Aapke cart mein doosri shop ka item hai. Cart clear karke is shop se order karein?"))return;marketCart=[];}
+ const found=marketCart.find(x=>x.id===id);if(found)found.qty++;else marketCart.push({id:item.id,merchantId:marketActiveShop.id,shopName:marketActiveShop.shopName,name:item.name,category:item.category||"",price:Number(item.price||0),photoUrl:item.photoUrl||"",description:item.description||"",qty:1});
+ marketSave();marketOpenShop(marketActiveShop.id);
+}
+function marketChangeQty(id,d){const x=marketCart.find(i=>i.id===id);if(!x)return;x.qty+=d;if(x.qty<=0)marketCart=marketCart.filter(i=>i.id!==id);marketSave();if(marketActiveShop)marketOpenShop(marketActiveShop.id);else marketRenderCart();}
+function marketClearCart(){if(!marketCart.length)return;if(!confirm("Cart ke saare items hata dein?"))return;marketCart=[];marketSave();marketRenderCart();}
+function marketRenderCart(){
+ const host=document.getElementById("marketCartBody");if(!host)return;
+ if(!marketCart.length){host.innerHTML='<div class="market-empty">🛒<h3>Your cart is empty</h3><button class="market-place" onclick="openPage(\'home\')">Explore Restaurants</button></div>';return;}
+ const itemTotal=marketCart.reduce((a,x)=>a+x.price*x.qty,0),delivery=20,total=itemTotal+delivery;
+ host.innerHTML='<div class="market-cart-body"><div class="market-detail-info"><b>'+marketEsc(marketCart[0].shopName)+'</b><small style="display:block;color:#777;margin-top:4px">Your selected restaurant</small></div>'+marketCart.map(x=>'<div class="market-cart-item"><img src="'+marketEsc(x.photoUrl)+'" onerror="this.style.visibility=\'hidden\'"><div><b>'+marketEsc(x.name)+'</b><small>'+marketEsc(x.description||x.category)+'</small><b style="display:block;margin-top:8px">₹'+(x.price*x.qty).toFixed(2)+'</b><div class="market-qty"><button onclick="marketChangeQty(\''+x.id+'\',-1)">−</button><b>'+x.qty+'</b><button onclick="marketChangeQty(\''+x.id+'\',1)">+</button></div></div></div>').join("")+'<div class="market-notes"><b>📝 Order Notes (Optional)</b><textarea id="marketNotes" placeholder="Any instructions for delivery or store..."></textarea></div><div class="market-notes"><b>Offers & Coupons</b><p class="muted">Coupon offers will appear here when TIFO activates them.</p></div><div class="market-bill"><b>Billing details</b><div class="rowline"><span>Item Total</span><b>₹'+itemTotal.toFixed(2)+'</b></div><div class="rowline"><span>Delivery Fee</span><b>₹'+delivery.toFixed(2)+'</b></div><div class="rowline"><span>Taxes & other charges</span><b>As applicable</b></div><div class="rowline" style="border:0;font-size:18px"><b>Total Amount*</b><b>₹'+total.toFixed(2)+'</b></div><small class="muted">*Taxes, if applicable, will be confirmed before payment.</small></div><div class="market-checkout"><h3>Delivering to</h3><label>Customer Name</label><input id="marketCustomerName" placeholder="Your full name"><label>Mobile Number</label><input id="marketCustomerPhone" inputmode="numeric" maxlength="10" placeholder="10 digit mobile number"><label>Delivery Address</label><textarea id="marketCustomerAddress" placeholder="House, area, landmark, city and PIN code"></textarea><p class="muted">Payment: UPI prepaid. TIFO verifies payment before the shop processes the order.</p><button class="market-place" onclick="marketPlaceOrder()">Continue to UPI Payment · ₹'+total.toFixed(2)+'</button></div></div>';
+}
+async function marketPlaceOrder(){
+ const name=document.getElementById("marketCustomerName").value.trim(),phone=document.getElementById("marketCustomerPhone").value.trim(),address=document.getElementById("marketCustomerAddress").value.trim();
+ if(!name||!/^[0-9]{10}$/.test(phone)||!address){toast("Name, 10-digit mobile aur complete address bharein.");return;}
+ if(!marketCart.length||!tifoDb||!tifoAuth){toast("Cart ya Firebase connection check karein.");return;}
+ const itemTotal=marketCart.reduce((a,x)=>a+x.price*x.qty,0),delivery=20,total=itemTotal+delivery;
+ let user=tifoAuth.currentUser;if(!user){try{user=(await tifoAuth.signInAnonymously()).user;}catch(e){toast("Customer session nahi bana: "+e.message);return;}}
+ const orderId="TIFO"+Date.now().toString().slice(-8),items=marketCart.map(x=>({type:x.name,name:x.name,category:x.category,price:x.price,quantity:x.qty,total:x.price*x.qty,merchantId:x.merchantId}));
+ const order={orderId,merchantId:marketCart[0].merchantId,shopName:marketCart[0].shopName,customerUid:user.uid,name,phone,address,items,itemTotal,deliveryFee:delivery,total,totalAmount:total,notes:document.getElementById("marketNotes")?.value||"",status:"Pending Payment Confirmation",paymentMethod:"UPI",paymentStatus:"pending",source:"TIFO Marketplace",createdAtISO:new Date().toISOString(),createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+ const upi="upi://pay?pa=9458834146%40ybl&pn=TIFO&am="+total.toFixed(2)+"&cu=INR&tn="+encodeURIComponent("TIFO "+orderId);
+ try{localStorage.setItem("tifoPendingMarketOrder",JSON.stringify(order));window.location.href=upi;setTimeout(()=>{if(confirm("UPI app khulne ke baad payment complete kiya? OK dabane par order verification ke liye submit hoga.")){marketSaveOrder(order);} },1200);}
+ catch(e){toast("UPI payment open nahi hua: "+e.message);}
+}
+async function marketSaveOrder(order){
+ try{const batch=tifoDb.batch(),id=order.orderId;const clean={...order};batch.set(tifoDb.collection("orders").doc(id),clean);batch.set(tifoDb.collection("merchantOrders").doc(id),clean);await batch.commit();localStorage.removeItem("tifoPendingMarketOrder");marketCart=[];marketSave();toast("Order payment verification ke liye submit ho gaya.");openPage("track");}
+ catch(e){toast("Order save nahi hua: "+e.message);}
+}
+function marketSetAddress(){const v=prompt("Apna delivery area / city likhein:");if(v){document.getElementById("marketLocation").textContent=v;localStorage.setItem("tifoMarketLocation",v);}}
+window.openPage=function(page){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const target=document.getElementById(page);if(!target){toast("Page nahi mili.");return;}target.classList.add("active");
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+ if(page==="market-cart")marketRenderCart();if(page==="cart"&&typeof renderCart==="function")renderCart();if(page==="payment"&&typeof renderPayment==="function")renderPayment();
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+window.addEventListener("load",()=>{marketUpdateCount();const saved=localStorage.getItem("tifoMarketLocation");if(saved)document.getElementById("marketLocation").textContent=saved;marketLoadShops();const pending=localStorage.getItem("tifoPendingMarketOrder");if(pending&&confirm("Pichhla UPI order submit karna hai? Sirf payment complete kiya ho tab OK dabayein.")){try{marketSaveOrder(JSON.parse(pending));}catch(e){console.error(e);}}});
 </script>
 </body>
 </html>
