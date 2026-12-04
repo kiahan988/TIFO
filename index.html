@@ -1462,7 +1462,7 @@ function marketSave(){localStorage.setItem("tifoMarketCart",JSON.stringify(marke
 function marketUpdateCount(){const n=marketCart.reduce((a,x)=>a+x.qty,0);["marketCartCount","marketCartCount2"].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent=n;});}
 function marketCategory(c){marketFilter=c;marketRenderShops();document.getElementById("marketRestaurants").scrollIntoView({behavior:"smooth"});}
 async function marketLoadShops(){
- const host=document.getElementById("marketShopList");if(!window.tifoDb){host.innerHTML='<div class="market-empty">Firebase connect nahi hua. Thodi der baad refresh karein.</div>';return;}
+ const host=document.getElementById("marketShopList");if(typeof tifoDb==="undefined"||!tifoDb){host.innerHTML='<div class="market-empty">Firebase connect nahi hua. Thodi der baad refresh karein.</div>';return;}
  try{const snap=await tifoDb.collection("merchants").where("status","==","approved").get();marketShops=snap.docs.map(d=>({id:d.id,...d.data()}));marketRenderShops();}
  catch(e){host.innerHTML='<div class="market-empty">Shops load nahi hui. Firestore permissions check karein.<br><small>'+marketEsc(e.message)+'</small></div>';}
 }
